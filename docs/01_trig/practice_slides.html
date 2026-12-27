@@ -715,12 +715,14 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal .results li { margin-block:.35em; padding:.2em .6em; border-radius:8px; }
 .reveal .results li.right { background:var(--green-soft); }
 .reveal .results li.wrong { background:var(--red-soft); }
-.reveal .quiz svg { max-height:200px; }
+.reveal .quiz svg { max-height:165px; }
 .reveal .quiz .results svg { max-height:140px; margin:0; }
 
 @media (max-width:600px) and (orientation:portrait) {
 .reveal math[display=block] { font-size:.85em; }
 }
+
+.slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -2853,6 +2855,8 @@ window.QuartoSupport = function () {
       const fit = () => Reveal.configure(phone.matches ? { width: 560, height: 1100 } : { width: 1050, height: 700 });
       phone.addEventListener('change', fit);
       fit();
+      // 82 = R, the scroll-view key; Quarto's YAML only takes true/false here.
+      Reveal.configure({ keyboard: { 82: null } });
     })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">

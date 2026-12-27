@@ -66,10 +66,13 @@
 .reveal .results li { margin-block:.35em; padding:.2em .6em; border-radius:8px; }
 .reveal .results li.right { background:var(--green-soft); }
 .reveal .results li.wrong { background:var(--red-soft); }
-.reveal .quiz svg { max-height:200px; }
+.reveal .quiz svg { max-height:165px; }
 .reveal .quiz .results svg { max-height:140px; margin:0; }
 
 /* portrait phones, see phone.html */
 @media (max-width:600px) and (orientation:portrait) {
   .reveal math[display=block] { font-size:.85em; }
 }
+
+/* Scroll view kills widgets and quiz, so its menu entry is hidden. */
+.slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
