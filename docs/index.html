@@ -6,94 +6,92 @@
 <title>Grade 10 Mathematics</title>
 <meta name="description" content="Grade 10 mathematics lessons and practice.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:0 16px;background:#fff;color:#1f2933;font:16px/1.5 "DM Sans",Roboto,Arial,sans-serif}
-a{color:#2b6cb0;text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:2px solid #2b6cb0;outline-offset:3px}
-.wrap{max-width:1200px;margin:0 auto}
-header{padding:16px 0;font-weight:700;font-size:1.15rem;color:#1b3a5c}
-h1{font-weight:500;font-size:clamp(2.6rem,7vw,4.5rem);letter-spacing:-.03em;line-height:1.05;margin:40px 0 12px}
-.sub{color:#52606d;font-size:1.15rem;max-width:36em;margin:0 0 32px}
-.tabs{display:flex;gap:28px;border-bottom:1px solid #dadce0;position:sticky;top:0;background:#fff;z-index:1}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:14px 0 11px;font:inherit;font-weight:500;color:#52606d;cursor:pointer}
-.tabs button[aria-pressed="true"]{color:#2b6cb0;border-bottom-color:#2b6cb0}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding:32px 0}
-.card{display:flex;flex-direction:column;background:#f1f3f4;border-radius:28px;padding:20px 20px 26px}
-.card[hidden]{display:none}
-.tag{align-self:flex-start;font-size:.8rem;font-weight:500;color:#2b6cb0;background:#eef4fb;border-radius:999px;padding:3px 12px}
-svg{display:block;width:100%;aspect-ratio:3/2;margin:10px 0 14px}
-h2{font-weight:500;font-size:1.25rem;line-height:1.25;margin:0 0 4px}
-.card p{margin:0;flex:1;color:#52606d;font-size:.93rem}
-.links,.soon{margin-top:14px;font-weight:500;font-size:.93rem}
-.links{display:flex;gap:20px}
-.soon{color:#52606d}
-.s{stroke:#2b6cb0;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.o{stroke:#dd6b20}
-.ax{stroke:#bdc1c6;stroke-width:1.5}
-.dash{stroke-dasharray:6 6}
-.f{fill:#2b6cb0}
-.of{fill:#dd6b20}
-.hole{fill:#f1f3f4;stroke:#2b6cb0;stroke-width:2.5}
-footer{border-top:1px solid #dadce0;padding:24px 0 48px;color:#52606d;font-size:.9rem}
+:root { --ink:#1f2933; --soft:#52606d; --navy:#1b3a5c; --accent:#2b6cb0; --warm:#dd6b20; --panel:#f0f2f5; --rule:#d7dce2; }
+html { font-family:system-ui, "Segoe UI", Roboto, sans-serif; line-height:1.45; color:var(--ink); background:#fff; }
+body { max-width:74rem; margin:auto; padding:0 1.25rem; }
+.brand { margin:0; padding-top:1.1rem; color:var(--navy); font-weight:700; }
+h1 { margin:2.5rem 0 .5rem; font-size:clamp(2.25rem, 1rem + 5.5vw, 4.25rem); font-weight:500; line-height:1.1; letter-spacing:-.02em; }
+.lead { margin:0 0 2rem; font-size:1.1rem; color:var(--soft); }
+nav { position:sticky; top:0; display:flex; gap:1.75rem; background:#fff; box-shadow:inset 0 -1px var(--rule); }
+nav button { border:0; background:none; padding:.85rem .1rem; font-family:inherit; font-size:.95rem; font-weight:600; color:var(--soft); cursor:pointer; }
+nav button[aria-pressed="true"] { color:var(--accent); box-shadow:inset 0 -3px var(--accent); }
+main { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap:1.1rem; margin-block:1.75rem 2.5rem; }
+main[data-show="algebra"] [data-branch="geometry"],
+main[data-show="geometry"] [data-branch="algebra"] { display:none; }
+.topic { display:grid; grid-template-rows:auto auto auto 1fr auto; justify-items:start; padding:1.1rem 1.35rem 1.35rem; background:var(--panel); border-radius:1.5rem; }
+.branch { padding:.15rem .7rem; border:1px solid var(--accent); border-radius:2rem; color:var(--accent); font-size:.75rem; font-weight:600; }
+.topic svg { width:100%; height:auto; margin-block:.5rem .75rem; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.topic h2 { margin:0 0 .35rem; font-size:1.2rem; font-weight:600; line-height:1.3; }
+.topic p { margin:0; color:var(--soft); font-size:.92rem; }
+.status { display:flex; gap:1.25rem; margin-top:1rem; font-size:.92rem; font-weight:600; color:var(--soft); }
+.status a { color:var(--accent); }
+.line { stroke:var(--accent); }
+.hot { stroke:var(--warm); }
+.guide { stroke:#b8c0ca; stroke-width:1.5; }
+.broken { stroke-dasharray:5 7; }
+.pin { fill:var(--accent); }
+.pin.warm { fill:var(--warm); }
+.gap { fill:var(--panel); stroke:var(--accent); }
+:focus-visible { outline:3px solid var(--warm); outline-offset:2px; }
+footer { border-top:1px solid var(--rule); padding-block:1.25rem 2.5rem; color:var(--soft); font-size:.85rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>MathHelper</header>
+<p class="brand">MathHelper</p>
 <h1>Grade 10 Mathematics</h1>
-<p class="sub">Read a lesson, play with the graphs, then test yourself.</p>
-<div class="tabs" role="group" aria-label="Filter topics">
-  <button type="button" data-g="all" aria-pressed="true">All</button>
-  <button type="button" data-g="a" aria-pressed="false">Algebra</button>
-  <button type="button" data-g="g" aria-pressed="false">Geometry</button>
-</div>
-<main>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M30 100H270M60 25V175"/><path class="s" d="M70 170C110 20 160 40 180 100S240 170 265 40"/></svg>
-<h2>Functions</h2><p>Domain, range and how graphs behave.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M20 100H280"/><path class="s" d="M25 100Q56 20 87 100T150 100T212 100T275 100"/><path class="s o" d="M25 100Q40 70 56 100T87 100T118 100T150 100T181 100T212 100T243 100T275 100"/></svg>
-<h2>Trigonometric functions</h2><p>Unit circle, graphs of sin, cos and tan, shifts and stretches.</p><div class="links"><a href="01_trig/topic_slides.html">Lesson ›</a><a href="01_trig/practice_slides.html">Practice ›</a></div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M30 100H270M150 20V180"/><path class="s" d="M75 170C80 120 120 115 150 100S220 80 225 30"/><circle class="f" cx="75" cy="170" r="6"/><circle class="f" cx="225" cy="30" r="6"/></svg>
-<h2>Inverse trigonometric functions</h2><p>arcsin, arccos, arctan and their graphs.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M20 100H280"/><path class="s" d="M25 100Q56 20 87 100T150 100T212 100T275 100"/><path class="s o" d="M20 75H280"/><circle class="of" cx="39" cy="75" r="6"/><circle class="of" cx="73" cy="75" r="6"/><circle class="of" cx="164" cy="75" r="6"/><circle class="of" cx="198" cy="75" r="6"/></svg>
-<h2>Trigonometric equations and inequalities</h2><p>Find every angle that works.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M25 100H275"/><path class="s" d="M45 180C80 -40 120 60 150 110S220 210 255 20"/><circle class="f" cx="59" cy="100" r="6"/><circle class="f" cx="145" cy="100" r="6"/><circle class="f" cx="230" cy="100" r="6"/></svg>
-<h2>Polynomials</h2><p>Roots, factors and division.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M30 100H270M60 25V175"/><path class="s" d="M70 160Q120 90 165 80"/><path class="s" d="M165 135Q210 110 260 50"/><circle class="hole" cx="165" cy="80" r="7"/><circle class="f" cx="165" cy="135" r="6"/></svg>
-<h2>Limits and continuity</h2><p>What a function approaches, and where it breaks.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s ax" d="M30 100H270M60 25V175"/><path class="s" d="M75 175Q150 -35 245 160"/><path class="s o" d="M100 70H210"/><circle class="of" cx="156" cy="70" r="7"/></svg>
-<h2>Derivative and its use</h2><p>Slopes, tangents, maxima and minima.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="a"><span class="tag">Algebra</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><rect class="s" x="55" y="55" width="80" height="80" rx="14"/><rect class="s o" x="165" y="75" width="80" height="80" rx="14"/><circle class="f" cx="75" cy="75" r="6"/><circle class="f" cx="95" cy="95" r="6"/><circle class="f" cx="115" cy="115" r="6"/><circle class="of" cx="185" cy="95" r="6"/><circle class="of" cx="185" cy="135" r="6"/><circle class="of" cx="225" cy="95" r="6"/><circle class="of" cx="225" cy="135" r="6"/></svg>
-<h2>Combinatorics and probability</h2><p>Counting arrangements and measuring chance.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="g"><span class="tag">Geometry</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s" d="M40 150L100 70H265L205 150Z"/><path class="s o" d="M150 110V30"/><circle class="of" cx="150" cy="110" r="6"/><circle class="f" cx="100" cy="130" r="6"/><circle class="f" cx="215" cy="90" r="6"/></svg>
-<h2>Axioms of solid geometry</h2><p>Points, lines and planes in space.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="g"><span class="tag">Geometry</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s" d="M40 80L90 40H260L210 80Z"/><path class="s" d="M40 160L90 120H260L210 160Z"/><path class="s o" d="M95 60H205M95 140H205"/></svg>
-<h2>Parallel lines and planes</h2><p>When things in space never meet.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="g"><span class="tag">Geometry</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s" d="M35 165L95 105H265L205 165Z"/><path class="s o" d="M150 135V25"/><path class="s o" d="M150 115H170V135"/><circle class="f" cx="150" cy="135" r="6"/></svg>
-<h2>Perpendicularity</h2><p>Right angles between lines and planes.</p><div class="soon">Coming soon</div></article>
-<article class="card" data-g="g"><span class="tag">Geometry</span>
-<svg viewBox="0 0 300 200" aria-hidden="true"><path class="s" d="M40 160H260M40 160L220 40"/><path class="s dash o" d="M220 40V160"/><path class="s o" d="M90 160Q89 142 80 133"/><path class="s" d="M220 145H205V160"/><circle class="of" cx="220" cy="40" r="6"/><circle class="f" cx="220" cy="160" r="6"/></svg>
-<h2>Angles and distances</h2><p>Measuring in three dimensions.</p><div class="soon">Coming soon</div></article>
+<p class="lead">Read a lesson, play with the graphs, then test yourself.</p>
+<nav aria-label="Filter topics">
+  <button type="button" data-show="all" aria-pressed="true">All</button>
+  <button type="button" data-show="algebra" aria-pressed="false">Algebra</button>
+  <button type="button" data-show="geometry" aria-pressed="false">Geometry</button>
+</nav>
+<main data-show="all">
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M30 100H270M60 25V175"/><path class="line" d="M70 170C110 20 160 40 180 100S240 170 265 40"/></svg>
+<h2>Functions</h2><p>Domain, range and how graphs behave.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M20 100H280"/><path class="line" d="M25 100Q56 20 87 100T150 100T212 100T275 100"/><path class="hot" d="M25 100Q40 70 56 100T87 100T118 100T150 100T181 100T212 100T243 100T275 100"/></svg>
+<h2>Trigonometric functions</h2><p>Unit circle, graphs of sin, cos and tan, shifts and stretches.</p><div class="status"><a href="01_trig/topic_slides.html">Lesson ›</a><a href="01_trig/practice_slides.html">Practice ›</a></div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M30 100H270M150 20V180"/><path class="line" d="M75 170C80 120 120 115 150 100S220 80 225 30"/><circle class="pin" cx="75" cy="170" r="6"/><circle class="pin" cx="225" cy="30" r="6"/></svg>
+<h2>Inverse trigonometric functions</h2><p>arcsin, arccos, arctan and their graphs.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M20 100H280"/><path class="line" d="M25 100Q56 20 87 100T150 100T212 100T275 100"/><path class="hot" d="M20 75H280"/><circle class="pin warm" cx="39" cy="75" r="6"/><circle class="pin warm" cx="73" cy="75" r="6"/><circle class="pin warm" cx="164" cy="75" r="6"/><circle class="pin warm" cx="198" cy="75" r="6"/></svg>
+<h2>Trigonometric equations and inequalities</h2><p>Find every angle that works.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M25 100H275"/><path class="line" d="M45 180C80 -40 120 60 150 110S220 210 255 20"/><circle class="pin" cx="59" cy="100" r="6"/><circle class="pin" cx="145" cy="100" r="6"/><circle class="pin" cx="230" cy="100" r="6"/></svg>
+<h2>Polynomials</h2><p>Roots, factors and division.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M30 100H270M60 25V175"/><path class="line" d="M70 160Q120 90 165 80"/><path class="line" d="M165 135Q210 110 260 50"/><circle class="gap" cx="165" cy="80" r="7"/><circle class="pin" cx="165" cy="135" r="6"/></svg>
+<h2>Limits and continuity</h2><p>What a function approaches, and where it breaks.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="guide" d="M30 100H270M60 25V175"/><path class="line" d="M75 175Q150 -35 245 160"/><path class="hot" d="M100 66H210"/><circle class="pin warm" cx="158" cy="66" r="7"/></svg>
+<h2>Derivative and its use</h2><p>Slopes, tangents, maxima and minima.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="algebra"><span class="branch">Algebra</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="line" d="M55 100L135 55M55 100L135 145"/><path class="hot" d="M135 55L225 30M135 55L225 80M135 145L225 120M135 145L225 170"/><circle class="pin" cx="55" cy="100" r="7"/><circle class="pin" cx="135" cy="55" r="7"/><circle class="pin" cx="135" cy="145" r="7"/><circle class="pin warm" cx="225" cy="30" r="6"/><circle class="pin warm" cx="225" cy="80" r="6"/><circle class="pin warm" cx="225" cy="120" r="6"/><circle class="pin warm" cx="225" cy="170" r="6"/></svg>
+<h2>Combinatorics and probability</h2><p>Counting arrangements and measuring chance.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="geometry"><span class="branch">Geometry</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="line" d="M40 150L100 70H265L205 150Z"/><path class="hot" d="M150 110V30"/><circle class="pin warm" cx="150" cy="110" r="6"/><circle class="pin" cx="100" cy="130" r="6"/><circle class="pin" cx="215" cy="90" r="6"/></svg>
+<h2>Axioms of solid geometry</h2><p>Points, lines and planes in space.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="geometry"><span class="branch">Geometry</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="line" d="M40 80L90 40H260L210 80Z"/><path class="line" d="M40 160L90 120H260L210 160Z"/><path class="hot" d="M95 60H205M95 140H205"/></svg>
+<h2>Parallel lines and planes</h2><p>When things in space never meet.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="geometry"><span class="branch">Geometry</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="line" d="M35 165L95 105H265L205 165Z"/><path class="hot" d="M150 135V25"/><path class="hot" d="M150 115H170V135"/><circle class="pin" cx="150" cy="135" r="6"/></svg>
+<h2>Perpendicularity</h2><p>Right angles between lines and planes.</p><div class="status">Coming soon</div></article>
+<article class="topic" data-branch="geometry"><span class="branch">Geometry</span>
+<svg viewBox="0 0 300 200" aria-hidden="true"><path class="line" d="M40 160H260M40 160L220 40"/><path class="hot broken" d="M220 40V160"/><path class="hot" d="M90 160Q89 142 80 133"/><path class="line" d="M220 145H205V160"/><circle class="pin warm" cx="220" cy="40" r="6"/><circle class="pin" cx="220" cy="160" r="6"/></svg>
+<h2>Angles and distances</h2><p>Measuring in three dimensions.</p><div class="status">Coming soon</div></article>
 </main>
 <footer>Grade 10 Mathematics · Kazakhstan, natural-mathematical track</footer>
-</div>
 <script>
-const tabs = document.querySelectorAll('.tabs button');
-tabs.forEach(t => t.addEventListener('click', () => {
-  tabs.forEach(x => x.setAttribute('aria-pressed', x === t));
-  document.querySelectorAll('.card').forEach(c => c.hidden = t.dataset.g !== 'all' && c.dataset.g !== t.dataset.g);
-}));
+const list = document.querySelector('main');
+document.querySelector('nav').addEventListener('click', ({target}) => {
+  const {show} = target.dataset;
+  if (!show) return;
+  list.dataset.show = show;
+  for (const b of target.parentNode.children) b.setAttribute('aria-pressed', b === target);
+});
 </script>
 </body>
 </html>
