@@ -1,0 +1,104 @@
+const assert = require('node:assert');
+const { rng, generators, makeQuiz, wavePath } = require('../assets/trig.js');
+
+const near = (x, y) => Math.abs(x - y) < 1e-9;
+// Reads the text a student sees ("−√3/2", "2π/3") back into a number.
+const num = s => Function('return ' + s.replace(/−/g, '-').replace(/(\d)([π√])/g, '$1*$2')
+  .replace(/√(\d)/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI'))();
+// Reads "y = −2 cos(x/2) + 1" back into its parameters.
+function formula(s) {
+  const m = s.match(/y = (−?)(\(1\/2\)|\d*) ?(sin|cos)\((−?)(\d*)x(\/2)?\)(?: ([+−]) (\d+))?/);
+  assert(m, 'unreadable formula: ' + s);
+  return {
+    a: (m[1] ? -1 : 1) * (m[2] === '(1/2)' ? 0.5 : Number(m[2] || 1)), fn: m[3],
+    b: (m[4] ? -1 : 1) * Number(m[5] || 1) / (m[6] ? 2 : 1),
+    d: (m[7] === '−' ? -1 : 1) * Number(m[8] || 0),
+  };
+}
+const curve = ({ fn, a, b, d }) => x => a * Math[fn](b * x) + d;
+const distance = (f, g) => {
+  let max = 0;
+  for (let i = 0; i <= 720; i++) {
+    const x = -2 * Math.PI + i * Math.PI / 180;
+    max = Math.max(max, Math.abs(f(x) - g(x)));
+  }
+  return max;
+};
+
+function common(q, label) {
+  assert.strictEqual(q.options.length, 4, label);
+  assert.strictEqual(q.value.length, 4, label);
+  assert.strictEqual(new Set(q.options).size, 4, label + ' repeated option ' + q.options);
+  q.value.forEach((v, i) => {
+    assert(Number.isFinite(v), label);
+    q.value.slice(i + 1).forEach(w => assert(!near(v, w), label + ' equal values ' + q.options));
+  });
+  assert([0, 1, 2, 3].includes(q.answer), label);
+  assert(q.solution.length > 0, label);
+  const text = [q.prompt, q.figure || '', ...q.options, ...q.solution].join(' ');
+  assert(!/NaN|Infinity|undefined|null/.test(text), label + ' ' + text);
+}
+
+const checks = {
+  exact(q, label) {
+    assert(['sin', 'cos', 'tan'].includes(q.fn), label);
+    assert(!(q.fn === 'tan' && q.deg % 180 === 90), label + ' tan is not defined there');
+    const [, fn, angle] = q.prompt.match(/(sin|cos|tan)\((.+?)\)/);
+    assert.strictEqual(fn, q.fn, label);
+    assert(near(num(angle), q.deg * Math.PI / 180), label + ' ' + q.prompt);
+    assert(near(q.value[q.answer], Math[q.fn](q.deg * Math.PI / 180)), label + ' wrong key');
+    q.options.forEach((o, i) => assert(near(num(o), q.value[i]), label + ' option text ' + o));
+  },
+  period(q, label) {
+    const f = formula(q.prompt);
+    assert.strictEqual(f.a, q.a, label);
+    assert.strictEqual(f.b, q.b, label);
+    assert(['period', 'amplitude'].includes(q.ask), label);
+    assert(q.prompt.includes(q.ask), label);
+    const want = q.ask === 'period' ? 2 * Math.PI / Math.abs(q.b) : Math.abs(q.a);
+    assert(near(q.value[q.answer], want), label + ' wrong key');
+    q.options.forEach((o, i) => assert(near(num(o), q.value[i]), label + ' option text ' + o));
+  },
+  match(q, label) {
+    assert.strictEqual(q.value[q.answer], 0, label);
+    q.value.forEach((v, i) => { if (i !== q.answer) assert(v > 0.5, label); });
+    const right = curve(formula(q.options[q.answer]));
+    q.options.forEach((o, i) =>
+      assert(near(distance(curve(formula(o)), right), q.value[i]), label + ' option text ' + o));
+    const { a, b, c, d } = q.curve;
+    assert(distance(x => a * Math.sin(b * x + c) + d, right) < 1e-9, label + ' drawn curve');
+    assert(q.figure.startsWith('<svg') && q.figure.includes(wavePath(a, b, c, d, 400, 240)), label);
+  },
+};
+
+assert.deepStrictEqual(Object.keys(generators), ['exact', 'period', 'match']);
+const seen = new Set();
+for (let seed = 1; seed <= 500; seed++) {
+  for (const [name, make] of Object.entries(generators)) {
+    const q = make(rng(seed)), label = `${name} seed ${seed}`;
+    common(q, label);
+    checks[name](q, label);
+    seen.add(q.fn).add(q.ask);
+  }
+  const quiz = makeQuiz(rng(seed));
+  assert.strictEqual(quiz.length, 5);
+  quiz.forEach((q, i) => common(q, `quiz seed ${seed} #${i}`));
+  assert.strictEqual(new Set(quiz.map(q => q.prompt + q.figure)).size, 5, 'repeated quiz question ' + seed);
+}
+for (const k of ['sin', 'cos', 'tan', 'period', 'amplitude']) assert(seen.has(k), 'never asked ' + k);
+
+const r = rng(7), first = [r(), r(), r()], again = rng(7);
+assert.deepStrictEqual([again(), again(), again()], first);
+assert(first.every(x => x >= 0 && x < 1));
+
+// y = 0 runs along the middle; x spans the full width; 6 is the top edge.
+assert.match(wavePath(0, 1, 0, 0, 400, 240), /^M0,120 L.* L400,120$/);
+assert.match(wavePath(0, 1, 0, 6, 400, 240), /^M0,0 /);
+
+// Plain <script> in a browser: no `module`, names land on the page.
+const page = {};
+page.window = page;
+require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname + '/../assets/trig.js', 'utf8'), page);
+for (const k of ['rng', 'generators', 'makeQuiz', 'wavePath']) assert(page[k], 'browser global ' + k);
+
+console.log('trig: all checks passed');
