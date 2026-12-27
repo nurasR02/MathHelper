@@ -704,7 +704,7 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal button.wrong { border-color:var(--red); background:var(--red-soft); }
 .reveal .timer { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
 .reveal .widget output { min-inline-size:2.6em; margin-inline-start:-1.2em; font-variant-numeric:tabular-nums; }
-.reveal .plot svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
+.reveal :is(.plot, .inverse-plot) svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
 .reveal table { margin-block:.3em .8em; font-size:.85em; }
 .reveal .wave-widget .ctl input[type=range] { inline-size:7.5em; }
 .reveal .quiz p { margin-block:.2em; }
@@ -1709,23 +1709,26 @@ margin-right: 0; }
 
   const generators = { exact, period, match };
 
-  function makeQuiz(rand) {
+  // One question per name, in mixed order, no two alike.
+  function quizOf(rand, set, names) {
     const quiz = [];
-    for (const name of shuffle(rand, ['exact', 'exact', 'period', 'period', 'match'])) {
+    for (const name of shuffle(rand, names)) {
       let q;
-      do q = generators[name](rand);
+      do q = set[name](rand);
       while (quiz.some(o => o.prompt === q.prompt && o.figure === q.figure));
       quiz.push(q);
     }
     return quiz;
   }
+  const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
 
-  const api = { rng, generators, makeQuiz, wavePath, piFrac };
+  // tools: what the other topics' generators share.
+  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT } };
   if (typeof module === 'object') module.exports = api;
   else Object.assign(window, api);
 })();
 </script>
-<script>// Graphs and sliders for the trigonometry lesson deck. Needs trig.js first; also require()-able for tests.
+<script>// Graphs and sliders for the lesson decks. Needs trig.js first; also require()-able for tests.
 (function () {
   const { wavePath, piFrac } = typeof module === 'object' ? require('./trig.js') : window;
   const NAVY = '#1b3a5c', BLUE = '#2b6cb0', ORANGE = '#dd6b20', MUTED = '#52606d', GRID = '#b8c4d4';
@@ -1746,7 +1749,12 @@ margin-right: 0; }
       range: `[${plain(d - Math.abs(a))}, ${plain(d + Math.abs(a))}]`,
     };
   }
-  if (typeof module === 'object') { module.exports = { circleValues, waveFacts }; return; }
+  // arcsin a and arccos a in degrees, for the inverse-functions widget.
+  function inverseValues(a) {
+    const deg = t => num(t * 180 / Math.PI, 1) + '°';
+    return { asin: deg(Math.asin(a)), acos: deg(Math.acos(a)) };
+  }
+  if (typeof module === 'object') { module.exports = { circleValues, waveFacts, inverseValues }; return; }
 
   const svg = (box, w, h, label, body) =>
     `<svg viewBox="${box}" width="${w}" height="${h}" role="img" aria-label="${label}">${body}</svg>`;
@@ -1830,6 +1838,64 @@ margin-right: 0; }
         + ` · range ${f.range}`;
     };
     sliders.forEach(s => s.addEventListener('input', draw));
+    draw();
+  }
+
+  // y = arcsin x, arccos x or arctan x; y ticks every π/2.
+  const INVERSE = {
+    asin: { fn: Math.asin, x: 1.5, lo: -2, hi: 2, ticks: [-1, 1], ends: [-1, 1] },
+    acos: { fn: Math.acos, x: 1.5, lo: -0.5, hi: 3.6, ticks: [-1, 1], ends: [-1, 1] },
+    atan: { fn: Math.atan, x: 8, lo: -2.2, hi: 2.2, ticks: [-6, -4, -2, 2, 4, 6], ends: [] },
+  };
+  for (const el of document.querySelectorAll('.inverse-plot')) {
+    const name = el.dataset.fn, { fn, x: r, lo, hi, ticks, ends } = INVERSE[name], w = 800, h = 280;
+    const X = x => w * (x + r) / (2 * r), Y = y => h * (hi - y) / (hi - lo);
+    let grid = '', text = '', poles = '';
+    for (const x of ticks) {
+      grid += `M${X(x)},0v${h}`;
+      text += `<text x="${X(x)}" y="${Y(0) + 20}">${plain(x)}</text>`;
+    }
+    for (const k of [-1, 1, 2]) {
+      const y = k * Math.PI / 2;
+      if (y < lo || y > hi) continue;
+      grid += `M0,${Y(y)}h${w}`;
+      // arccos crosses the y-axis at π/2 falling, so its labels go on the right.
+      text += `<text x="${w / 2 + (name === 'acos' ? 24 : -24)}" y="${Y(y) - 5}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+      if (name === 'atan') poles += `M0,${Y(y)}h${w}`;
+    }
+    const from = ends.length ? ends[0] : -r, to = ends.length ? ends[1] : r;
+    const points = [];
+    for (let i = 0; i <= 400; i++) {
+      // Cosine spacing puts more points near the ends, where arcsin and arccos are steep.
+      const x = (from + to) / 2 - (to - from) / 2 * Math.cos(Math.PI * i / 400);
+      points.push(`${X(x)},${Y(fn(x))}`);
+    }
+    el.innerHTML = svg(`0 0 ${w} ${h}`, w, h, `Graph of y = arc${name.slice(1)} x`, line(grid, GRID)
+      + line(`M0,${Y(0)}H${w}M${w / 2},0V${h}`, MUTED, 2) + line(poles, ORANGE, 2, 'stroke-dasharray="7 6"')
+      + line('M' + points.join(' L'), BLUE, 3)
+      + ends.map(x => `<circle cx="${X(x)}" cy="${Y(fn(x))}" r="6" fill="${BLUE}"/>`).join('')
+      + `<g font-size="18" fill="${NAVY}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">${text}</g>`);
+  }
+
+  for (const el of document.querySelectorAll('.inverse-widget')) {
+    const slider = el.querySelector('input');
+    const draw = () => {
+      const a = +slider.value, b = Math.sqrt(1 - a * a), R = 150, v = inverseValues(a);
+      // Angle arc from 0 to t at radius r; SVG y points down.
+      const arc = (t, r, color) => line(`M${r},0A${r},${r} 0 0 ${t > 0 ? 0 : 1} ${r * Math.cos(t)},${-r * Math.sin(t)}`, color, 5);
+      const dot = (x, y, color) => line(`M0,0L${x},${y}`, color, 3) + `<circle cx="${x}" cy="${y}" r="8" fill="${color}"/>`;
+      el.querySelector('.figure').innerHTML = svg('-190 -180 380 360', 400, 370, `Unit circle: arcsin and arccos of ${num(a, 2)}`,
+        line('M-175,0H175M0,-175V175', MUTED, 2) + `<circle r="${R}" fill="none" stroke="${NAVY}" stroke-width="2"/>`
+        + line(`M-175,${-a * R}H175`, ORANGE, 2, 'stroke-dasharray="7 6"') + line(`M${a * R},-175V175`, BLUE, 2, 'stroke-dasharray="7 6"')
+        + arc(Math.asin(a), 45, ORANGE) + arc(Math.acos(a), 62, BLUE)
+        + dot(b * R, -a * R, ORANGE) + dot(a * R, -b * R, BLUE)
+        + `<g font-size="14" fill="${NAVY}"><text x="156" y="16">1</text><text x="6" y="-156">1</text></g>`);
+      el.querySelector('output').textContent = num(a, 2);
+      slider.setAttribute('aria-valuetext', `a = ${num(a, 2)}`);
+      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">arcsin a = ${v.asin}</span> &emsp; `
+        + `<span style="color:${BLUE}">arccos a = ${v.acos}</span> &emsp; sum = 90°`;
+    };
+    slider.addEventListener('input', draw);
     draw();
   }
 })();

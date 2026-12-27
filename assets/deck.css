@@ -55,7 +55,7 @@
 .reveal .timer { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
 
 .reveal .widget output { min-inline-size:2.6em; margin-inline-start:-1.2em; font-variant-numeric:tabular-nums; }
-.reveal .plot svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
+.reveal :is(.plot, .inverse-plot) svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
 .reveal table { margin-block:.3em .8em; font-size:.85em; }
 .reveal .wave-widget .ctl input[type=range] { inline-size:7.5em; }
 .reveal .quiz p { margin-block:.2em; }

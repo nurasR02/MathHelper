@@ -1,7 +1,9 @@
-// Fills <div data-practice="..."> and <div data-quiz> using the generators from trig.js.
+// Fills <div data-practice="..."> and <div data-quiz> using the generators from trig.js,
+// or from another topic's script named by data-set="...".
 (function () {
   const LIMIT = 5 * 60 * 1000;
   const random = () => rng(Math.random() * 4294967296);
+  const setOf = root => root.dataset.set ? window[root.dataset.set] : window;
 
   function el(tag, props, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -28,7 +30,7 @@
   }
 
   function practice(root) {
-    const make = generators[root.dataset.practice];
+    const make = setOf(root).generators[root.dataset.practice];
     let q;
     const body = el('div');
     const status = el('div', { className: 'status' });
@@ -63,7 +65,7 @@
     }
 
     function start() {
-      questions = makeQuiz(random());
+      questions = setOf(root).makeQuiz(random());
       answers = [];
       at = 0;
       deadline = Date.now() + LIMIT;

@@ -704,7 +704,7 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal button.wrong { border-color:var(--red); background:var(--red-soft); }
 .reveal .timer { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
 .reveal .widget output { min-inline-size:2.6em; margin-inline-start:-1.2em; font-variant-numeric:tabular-nums; }
-.reveal .plot svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
+.reveal :is(.plot, .inverse-plot) svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
 .reveal table { margin-block:.3em .8em; font-size:.85em; }
 .reveal .wave-widget .ctl input[type=range] { inline-size:7.5em; }
 .reveal .quiz p { margin-block:.2em; }
@@ -1430,26 +1430,31 @@ margin-right: 0; }
 
   const generators = { exact, period, match };
 
-  function makeQuiz(rand) {
+  // One question per name, in mixed order, no two alike.
+  function quizOf(rand, set, names) {
     const quiz = [];
-    for (const name of shuffle(rand, ['exact', 'exact', 'period', 'period', 'match'])) {
+    for (const name of shuffle(rand, names)) {
       let q;
-      do q = generators[name](rand);
+      do q = set[name](rand);
       while (quiz.some(o => o.prompt === q.prompt && o.figure === q.figure));
       quiz.push(q);
     }
     return quiz;
   }
+  const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
 
-  const api = { rng, generators, makeQuiz, wavePath, piFrac };
+  // tools: what the other topics' generators share.
+  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT } };
   if (typeof module === 'object') module.exports = api;
   else Object.assign(window, api);
 })();
 </script>
-<script>// Fills <div data-practice="..."> and <div data-quiz> using the generators from trig.js.
+<script>// Fills <div data-practice="..."> and <div data-quiz> using the generators from trig.js,
+// or from another topic's script named by data-set="...".
 (function () {
   const LIMIT = 5 * 60 * 1000;
   const random = () => rng(Math.random() * 4294967296);
+  const setOf = root => root.dataset.set ? window[root.dataset.set] : window;
 
   function el(tag, props, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -1476,7 +1481,7 @@ margin-right: 0; }
   }
 
   function practice(root) {
-    const make = generators[root.dataset.practice];
+    const make = setOf(root).generators[root.dataset.practice];
     let q;
     const body = el('div');
     const status = el('div', { className: 'status' });
@@ -1511,7 +1516,7 @@ margin-right: 0; }
     }
 
     function start() {
-      questions = makeQuiz(random());
+      questions = setOf(root).makeQuiz(random());
       answers = [];
       at = 0;
       deadline = Date.now() + LIMIT;

@@ -176,18 +176,21 @@
 
   const generators = { exact, period, match };
 
-  function makeQuiz(rand) {
+  // One question per name, in mixed order, no two alike.
+  function quizOf(rand, set, names) {
     const quiz = [];
-    for (const name of shuffle(rand, ['exact', 'exact', 'period', 'period', 'match'])) {
+    for (const name of shuffle(rand, names)) {
       let q;
-      do q = generators[name](rand);
+      do q = set[name](rand);
       while (quiz.some(o => o.prompt === q.prompt && o.figure === q.figure));
       quiz.push(q);
     }
     return quiz;
   }
+  const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
 
-  const api = { rng, generators, makeQuiz, wavePath, piFrac };
+  // tools: what the other topics' generators share.
+  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT } };
   if (typeof module === 'object') module.exports = api;
   else Object.assign(window, api);
 })();
