@@ -1460,7 +1460,10 @@ margin-right: 0; }
     root.setAttribute('data-prevent-swipe', 'true');
     // Reveal uses Space to change slides; on a button it must press the button.
     root.addEventListener('keydown', e => {
-      if (e.target.matches('button') && (e.key === ' ' || e.key === 'Enter')) e.stopPropagation();
+      if (!e.target.matches('button, [tabindex]') || (e.key !== ' ' && e.key !== 'Enter')) return;
+      e.stopPropagation();
+      // A held key must not press whatever button gets focus next.
+      if (e.repeat) e.preventDefault();
     });
   }
 
@@ -1562,9 +1565,11 @@ margin-right: 0; }
       const again = button('Try again', start, { className: 'act' });
       const heading = el('p', { textContent: `${timeUp ? 'Time is up. ' : ''}Score: ${score}/${questions.length}` });
       heading.setAttribute('role', 'status');
+      // Focus lands on the score, not "Try again": a stray Enter must not wipe the results.
+      heading.tabIndex = -1;
       root.replaceChildren(heading, el('ol', { className: 'results' }, ...rows), el('div', { className: 'ctl' }, again));
       // Do not pull focus to a slide the student has left.
-      if (!root.closest('section').hidden) again.focus();
+      if (!root.closest('section').hidden) heading.focus();
     }
     intro();
   }
