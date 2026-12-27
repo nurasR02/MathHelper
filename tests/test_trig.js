@@ -67,7 +67,16 @@ const checks = {
       assert(near(distance(curve(formula(o)), right), q.value[i]), label + ' option text ' + o));
     const { a, b, c, d } = q.curve;
     assert(distance(x => a * Math.sin(b * x + c) + d, right) < 1e-9, label + ' drawn curve');
-    assert(q.figure.startsWith('<svg') && q.figure.includes(wavePath(a, b, c, d, 400, 240)), label);
+    assert(q.figure.startsWith('<svg'), label);
+    // The curve on screen: map its pixels back to x, y and compare with the keyed formula.
+    const points = [...q.figure.match(/d="(M[^"]*)" stroke="#2b6cb0"/)[1].matchAll(/([\d.-]+),([\d.-]+)/g)];
+    assert(points.length > 200, label);
+    assert.strictEqual(Number(points[0][1]), 0, label);
+    assert.strictEqual(Number(points[points.length - 1][1]), 400, label);
+    for (const [, px, py] of points) {
+      const x = -2 * Math.PI + 4 * Math.PI * px / 400, y = 6 - 12 * py / 240;
+      assert(Math.abs(y - right(x)) < 0.01, label + ' plotted graph differs from the key');
+    }
   },
 };
 
