@@ -186,7 +186,7 @@
     return quiz;
   }
 
-  const api = { rng, generators, makeQuiz, wavePath };
+  const api = { rng, generators, makeQuiz, wavePath, piFrac };
   if (typeof module === 'object') module.exports = api;
   else Object.assign(window, api);
 })();

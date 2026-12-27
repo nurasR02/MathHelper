@@ -111,3 +111,12 @@ require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname + '
 for (const k of ['rng', 'generators', 'makeQuiz', 'wavePath']) assert(page[k], 'browser global ' + k);
 
 console.log('trig: all checks passed');
+
+// Lesson widget readouts.
+const { circleValues, waveFacts } = require('../assets/widgets.js');
+assert.strictEqual(circleValues(90).tan, 'undefined');
+assert.strictEqual(circleValues(270).tan, 'undefined');
+assert.deepStrictEqual(circleValues(180), { sin: '0.000', cos: '−1.000', tan: '0.000' });
+assert.deepStrictEqual(waveFacts(-2, 0.5, 2, 1), { amplitude: '2', period: '4π', shift: '2π/3 left', range: '[−1, 3]' });
+assert.deepStrictEqual(waveFacts(3, 2, -2, -1), { amplitude: '3', period: 'π', shift: 'π/6 right', range: '[−4, 2]' });
+console.log('widget readouts ok');

@@ -1,0 +1,266 @@
+---
+title: "Trigonometric functions"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. The unit circle](#unit-circle)
+:::
+::: {.box}
+[2. Graphs of sin, cos and tan](#graphs)
+:::
+::: {.box}
+[3. Properties: domain, range, period, parity](#properties)
+:::
+::: {.box}
+[4. Shifts and stretches](#shifts-and-stretches)
+:::
+::::
+
+# Unit circle {.section-slide}
+
+One circle that gives sine, cosine and tangent for any angle.
+
+## Degrees and radians
+
+::: {.box}
+[Definition]{.tag}
+**1 radian** is the central angle whose arc is as long as the radius. A full turn is $2\pi$ radians, so $180^\circ = \pi$.
+:::
+
+::: {.box .key .fragment}
+[Converting]{.tag}
+Degrees to radians: multiply by $\dfrac{\pi}{180}$. Radians to degrees: multiply by $\dfrac{180}{\pi}$.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$120^\circ = 120 \cdot \dfrac{\pi}{180} = \dfrac{2\pi}{3}$ and $\dfrac{5\pi}{4} = \dfrac{5 \cdot 180^\circ}{4} = 225^\circ$.
+:::
+
+## Sine, cosine, tangent
+
+::: {.box}
+[Definition]{.tag}
+Turn the point $(1, 0)$ by the angle $\theta$ around the origin: counterclockwise if $\theta > 0$, clockwise if $\theta < 0$. If it lands at $P(x, y)$ on the circle $x^2 + y^2 = 1$, then
+$$\cos\theta = x, \qquad \sin\theta = y, \qquad \tan\theta = \frac{y}{x} = \frac{\sin\theta}{\cos\theta}.$$
+:::
+
+::: {.box .key .fragment}
+[Main identity]{.tag}
+$\sin^2\theta + \cos^2\theta = 1$ for every $\theta$, because $P$ is on the circle.
+:::
+
+::: {.box .warn .fragment}
+[Warning]{.tag}
+$\tan\theta$ is undefined when $\cos\theta = 0$, that is at $90^\circ$, $270^\circ$ and every $180^\circ$ after them.
+:::
+
+## Move the point
+
+::: {.widget .circle-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Angle θ <input type="range" min="0" max="360" step="5" value="30"></label><output></output></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Signs and special angles
+
+Signs in quadrants I, II, III, IV:
+
+| | I | II | III | IV |
+|---|:-:|:-:|:-:|:-:|
+| $\sin$ | + | + | − | − |
+| $\cos$ | + | − | − | + |
+| $\tan$ | + | − | + | − |
+
+::: {.fragment}
+| $\theta$ | $0$ | $\pi/6$ | $\pi/4$ | $\pi/3$ | $\pi/2$ |
+|---|:-:|:-:|:-:|:-:|:-:|
+| $\sin\theta$ | $0$ | $1/2$ | $\sqrt2/2$ | $\sqrt3/2$ | $1$ |
+| $\cos\theta$ | $1$ | $\sqrt3/2$ | $\sqrt2/2$ | $1/2$ | $0$ |
+| $\tan\theta$ | $0$ | $\sqrt3/3$ | $1$ | $\sqrt3$ | undefined |
+:::
+
+## Worked example
+
+Find $\cos 225^\circ$.
+
+::: {.incremental}
+1. $225^\circ$ is between $180^\circ$ and $270^\circ$: quadrant III.
+2. Cosine is negative there.
+3. The reference angle (to the x-axis) is $225^\circ - 180^\circ = 45^\circ$.
+4. So $\cos 225^\circ = -\cos 45^\circ = -\dfrac{\sqrt2}{2}$.
+:::
+
+# Graphs {.section-slide}
+
+Plot the value against the angle $x$, in radians.
+
+## y = sin x
+
+::: {.plot data-fn="sin"}
+:::
+
+::: {.box}
+[Key points]{.tag}
+Zeros at $x = \pi n$. Maximum $1$ at $x = \dfrac{\pi}{2} + 2\pi n$, minimum $-1$ at $x = -\dfrac{\pi}{2} + 2\pi n$, where $n$ is any integer.
+:::
+
+## y = cos x
+
+::: {.plot data-fn="cos"}
+:::
+
+::: {.box}
+[Key points]{.tag}
+Zeros at $x = \dfrac{\pi}{2} + \pi n$. Maximum $1$ at $x = 2\pi n$, minimum $-1$ at $x = \pi + 2\pi n$, where $n$ is any integer.
+:::
+
+::: {.box .good .fragment}
+The cosine graph is the sine graph moved $\pi/2$ to the left: $\cos x = \sin\left(x + \dfrac{\pi}{2}\right)$.
+:::
+
+## y = tan x
+
+::: {.plot data-fn="tan"}
+:::
+
+::: {.box .warn}
+[Asymptotes]{.tag}
+The dashed lines $x = \dfrac{\pi}{2} + \pi n$ are not part of the graph: tan is undefined there. Zeros are at $x = \pi n$, and tan increases on each branch.
+:::
+
+# Properties {.section-slide}
+
+Domain, range, period and parity.
+
+## Domain and range
+
+::: {.box}
+[Definition]{.tag}
+The **domain** is the set of allowed $x$. The **range** is the set of values $y$ the function takes.
+:::
+
+| Function | Domain | Range |
+|---|---|---|
+| $\sin x$ | all real $x$ | $[-1, 1]$ |
+| $\cos x$ | all real $x$ | $[-1, 1]$ |
+| $\tan x$ | $x \ne \dfrac{\pi}{2} + \pi n$, $n \in \mathbb{Z}$ | all real numbers |
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$y = 3\cos x + 1$: since $-1 \le \cos x \le 1$, we get $-2 \le y \le 4$.
+:::
+
+## Period
+
+::: {.box}
+[Definition]{.tag}
+$T \ne 0$ is a **period** of $f$ if $x + T$ and $x - T$ are in the domain whenever $x$ is, and $f(x + T) = f(x)$. "The period" means the smallest positive one.
+:::
+
+::: {.box .key .fragment}
+$\sin$ and $\cos$ have period $2\pi$. $\tan$ has period $\pi$.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$\sin\dfrac{13\pi}{6} = \sin\left(\dfrac{\pi}{6} + 2\pi\right) = \sin\dfrac{\pi}{6} = \dfrac12$.
+:::
+
+## Parity
+
+::: {.cards}
+::: {.box}
+[Even]{.tag}
+$f(-x) = f(x)$. Graph is symmetric about the y-axis.
+
+$\cos(-x) = \cos x$
+:::
+::: {.box .key}
+[Odd]{.tag}
+$f(-x) = -f(x)$. Graph is symmetric about the origin.
+
+$\sin(-x) = -\sin x$<br>
+$\tan(-x) = -\tan x$
+:::
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$\sin(-30^\circ) = -\dfrac12$, while $\cos(-60^\circ) = \cos 60^\circ = \dfrac12$.
+:::
+
+::: {.box .warn .fragment}
+[Warning]{.tag}
+A function can be neither: $f(x) = \sin x + 1$ is not even and not odd.
+:::
+
+# Shifts and stretches {.section-slide}
+
+The graph of $y = a\sin(bx + c) + d$.
+
+## What a, b, c, d do
+
+Here $a \ne 0$ and $b > 0$.
+
+::: {.box}
+$|a|$ is the **amplitude** (vertical stretch). If $a < 0$, the wave is also flipped over its middle line.
+:::
+
+::: {.box .key .fragment}
+$b$ squeezes the graph horizontally: the **period** is $\dfrac{2\pi}{b}$.
+:::
+
+::: {.box .good .fragment}
+$c$ moves it sideways: the **shift** is $\dfrac{|c|}{b}$, left if $c > 0$, right if $c < 0$.
+:::
+
+::: {.box .fragment}
+$d$ moves it up or down: the **middle line** is $y = d$ and the **range** is $[d - |a|,\; d + |a|]$.
+:::
+
+## Try the sliders
+
+::: {.widget .wave-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl">
+<label>a <input type="range" min="-3" max="3" step="0.5" value="2"></label><output></output>
+<label>b <input type="range" min="0.5" max="3" step="0.5" value="1"></label><output></output>
+<label>c <input type="range" min="-6" max="6" step="1" value="0"></label><output></output>
+<label>d <input type="range" min="-3" max="3" step="1" value="0"></label><output></output>
+</div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.6em; text-align:center"}
+Blue: $y = a\sin(bx + c) + d$. Dashed: $y = \sin x$.
+:::
+
+## Worked example
+
+Describe $y = 3\sin\left(2x + \dfrac{\pi}{3}\right) - 1$.
+
+::: {.incremental}
+1. Amplitude: $|a| = 3$.
+2. Period: $\dfrac{2\pi}{2} = \pi$.
+3. $2x + \dfrac{\pi}{3} = 2\left(x + \dfrac{\pi}{6}\right)$, so the shift is $\dfrac{\pi}{6}$ to the left.
+4. Middle line $y = -1$, range $[-4, 2]$.
+:::
+
+::: {.box .warn .fragment}
+[Warning]{.tag}
+The shift is $c/b$, not $c$. Take $b$ out of the bracket first.
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/widgets.js"></script>
+```
