@@ -79,7 +79,9 @@
         + line(`M0,0L${x},${y}`, NAVY, 2) + line(`M0,0H${x}`, BLUE, 6) + line(`M${x},0V${y}`, ORANGE, 6)
         + `<circle cx="${x}" cy="${y}" r="7" fill="${NAVY}"/>`
         + `<g font-size="14" fill="${NAVY}"><text x="156" y="16">1</text><text x="6" y="-156">1</text></g>`);
-      el.querySelector('output').textContent = `${deg}° = ${piFrac(deg, 180)}`;
+      const angle = `${deg}° = ${piFrac(deg, 180)}`;
+      el.querySelector('output').textContent = angle;
+      slider.setAttribute('aria-valuetext', angle);
       el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">sin θ = ${v.sin}</span> &emsp; `
         + `<span style="color:${BLUE}">cos θ = ${v.cos}</span> &emsp; tan θ = ${v.tan}`;
     };
@@ -93,6 +95,7 @@
       const [a, b, k, d] = sliders.map(s => +s.value), c = k * Math.PI / 6, f = waveFacts(a, b, k, d);
       const shown = [plain(a), plain(b), (k < 0 ? '−' : '') + piFrac(Math.abs(k), 6), plain(d)];
       el.querySelectorAll('output').forEach((o, i) => { o.textContent = shown[i]; });
+      sliders.forEach((s, i) => s.setAttribute('aria-valuetext', shown[i]));
       el.querySelector('.figure').innerHTML = plot(6, 800, 340, `Graph with a = ${a}, b = ${b}, c = ${shown[2]}, d = ${d}`,
         full => line(wavePath(1, 1, 0, 0, 800, full), MUTED, 2, 'stroke-dasharray="6 5"')
           + line(wavePath(a, b, c, d, 800, full), BLUE, 3));
