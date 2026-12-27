@@ -19,13 +19,13 @@
 .reveal .section-slide > p { color:var(--muted); font-size:.9em; }
 
 /* boxes: blue by default; .key orange, .good green, .warn red */
-.reveal .box { --c:var(--blue); background:var(--blue-soft); border-left:8px solid var(--c); border-radius:8px;
-  padding:.5em .8em; margin:.5em 0; }
+.reveal .box { --c:var(--blue); margin-block:.6em; padding:.6em 1em .6em 1.15em; border-radius:14px;
+  background:var(--blue-soft); box-shadow:inset 6px 0 var(--c); }
 .reveal .box > p { margin-block:.25em; }
 .reveal .box.key  { --c:var(--orange); background:var(--orange-soft); }
 .reveal .box.good { --c:var(--green);  background:var(--green-soft); }
 .reveal .box.warn { --c:var(--red);    background:var(--red-soft); }
-.reveal .tag { display:block; color:var(--c, var(--blue)); font-size:.62em; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.reveal .tag { display:flex; margin-bottom:.2em; color:var(--c, var(--blue)); text-transform:uppercase; font-weight:700; font-size:.66em; letter-spacing:.05em; }
 
 .reveal .cards { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:.6em; margin-block:.5em; }
 .reveal .cards > * { margin-block:0; }
@@ -33,13 +33,13 @@
 
 /* contents list: <div class="cards stack toc"> of boxes holding one link each */
 .reveal .toc > .box { position:relative; font-size:.85em; }
-.reveal .toc > .box:hover { box-shadow:0 0 0 3px var(--blue); }
+.reveal .toc > .box:hover { box-shadow:inset 6px 0 var(--c), 0 0 0 3px var(--blue); }
 .reveal .toc a::after { content:""; position:absolute; inset:0; }
 
 /* widgets */
 .reveal .ctl { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:1.4em; font-size:.8em; }
-.reveal .ctl input[type=range] { width:190px; vertical-align:middle; accent-color:var(--blue); }
-.reveal .readout { min-height:1.4em; text-align:center; color:var(--muted); font-size:.8em; }
+.reveal .ctl input[type=range] { inline-size:11em; margin-inline:.4em; vertical-align:-.15em; accent-color:var(--blue); }
+.reveal .readout { margin-block:.4em 0; min-block-size:1.6em; font-size:.76em; text-align:center; color:var(--muted); }
 .reveal .widget svg, .reveal .quiz svg { display:block; max-width:100%; max-height:380px; margin:0 auto; }
 
 /* practice and quiz */
