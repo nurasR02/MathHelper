@@ -122,19 +122,20 @@
     for (let k = -4; k <= 4; k++) {
       const x = W * (k + 4) / 8;
       grid += `M${x},0V${H}`;
-      if (k && k % 2 === 0 && Math.abs(k) < 4) {
-        labels += `<text x="${x}" y="${H / 2 + 14}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+      if (k && Math.abs(k) < 4) {
+        labels += `<text x="${x}" y="${H / 2 + 18}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
       }
     }
     for (let y = -5; y <= 5; y++) {
       grid += `M0,${H * (6 - y) / 12}H${W}`;
-      if (y) labels += `<text x="${W / 2 - 8}" y="${H * (6 - y) / 12 + 4}">${signed(y)}</text>`;
+      if (y) labels += `<text x="${W / 2 - 12}" y="${H * (6 - y) / 12 + 5}">${signed(y)}</text>`;
     }
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Graph of a wave from −2π to 2π">`
       + `<path d="${grid}" stroke="#cbd5e0" fill="none"/>`
       + `<path d="M0,${H / 2}H${W}M${W / 2},0V${H}" stroke="#52606d" fill="none"/>`
-      + `<g font-size="11" fill="#52606d" text-anchor="middle">${labels}</g>`
-      + `<path d="${wavePath(a, b, c, d, W, H)}" stroke="#2b6cb0" stroke-width="3" fill="none"/></svg>`;
+      + `<path d="${wavePath(a, b, c, d, W, H)}" stroke="#2b6cb0" stroke-width="3" fill="none"/>`
+      // Labels last, with a white outline, so the curve never hides them.
+      + `<g font-size="16" fill="#1b3a5c" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">${labels}</g></svg>`;
   }
 
   const shape = p => ({ a: p.a, b: p.b, c: p.fn === 'cos' ? Math.PI / 2 : 0, d: p.d });

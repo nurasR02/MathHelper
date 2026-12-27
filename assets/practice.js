@@ -103,8 +103,13 @@
         const pressed = document.activeElement;
         at += step;
         draw();
-        // A button that just became disabled drops keyboard focus.
-        if (pressed.disabled) body.querySelector('button').focus();
+        // A button that just became disabled drops keyboard focus. Land on the
+        // question, not an option: a repeated Enter must not pick an answer.
+        if (pressed.disabled) {
+          const text = body.querySelector('p');
+          text.tabIndex = -1;
+          text.focus();
+        }
       }
       draw();
       tick = setInterval(clock, 250);
@@ -118,9 +123,11 @@
       const rows = questions.map((q, i) => {
         const ok = answers[i] === q.answer;
         const given = answers[i] === undefined ? 'no answer' : q.options[answers[i]];
-        return el('li', { className: ok ? 'right' : 'wrong' },
+        const li = el('li', { className: ok ? 'right' : 'wrong' },
           el('b', { textContent: ok ? '✓ Correct. ' : '✗ Wrong. ' }),
           `${q.prompt} Your answer: ${given}.` + (ok ? '' : ` Correct answer: ${q.options[q.answer]}.`));
+        if (q.figure) li.insertAdjacentHTML('beforeend', q.figure);
+        return li;
       });
       const again = button('Try again', start, { className: 'act' });
       const heading = el('p', { textContent: `${timeUp ? 'Time is up. ' : ''}Score: ${score}/${questions.length}` });

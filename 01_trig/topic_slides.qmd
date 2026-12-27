@@ -1,5 +1,8 @@
 ---
 title: "Trigonometric functions"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
 ---
 
 ## Contents
@@ -55,7 +58,7 @@ $\sin^2\theta + \cos^2\theta = 1$ for every $\theta$, because $P$ is on the circ
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}
-$\tan\theta$ is undefined when $\cos\theta = 0$, that is at $90^\circ$, $270^\circ$ and every $180^\circ$ after them.
+$\tan\theta$ is undefined when $\cos\theta = 0$, that is at $90^\circ + 180^\circ \cdot n$, where $n$ is any integer.
 :::
 
 ## Move the point
@@ -207,18 +210,18 @@ The graph of $y = a\sin(bx + c) + d$.
 
 ## What a, b, c, d do
 
-Here $a \ne 0$ and $b > 0$.
+Here $a \ne 0$ and $b \ne 0$.
 
 ::: {.box}
 $|a|$ is the **amplitude** (vertical stretch). If $a < 0$, the wave is also flipped over its middle line.
 :::
 
 ::: {.box .key .fragment}
-$b$ squeezes the graph horizontally: the **period** is $\dfrac{2\pi}{b}$.
+$b$ squeezes it horizontally: the **period** is $\dfrac{2\pi}{|b|}$ (for $\sin(-2x)$ it is $\pi$).
 :::
 
 ::: {.box .good .fragment}
-$c$ moves it sideways: the **shift** is $\dfrac{|c|}{b}$, left if $c > 0$, right if $c < 0$.
+$c$ moves it sideways. For $b > 0$ the **shift** is $\dfrac{|c|}{b}$, left if $c > 0$, right if $c < 0$.
 :::
 
 ::: {.box .fragment}
