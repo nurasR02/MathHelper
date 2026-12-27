@@ -37,6 +37,21 @@ const checks = {
     const [, fn, arc, x] = q.prompt.match(/^Find (sin|cos|tan)\((arcsin|arccos|arctan)\((.+)\)\)\.$/);
     assert.notStrictEqual('arc' + fn, arc, label + ' trivial question');
     assert(near(q.value[q.answer], Math[fn](ARC[arc](num(x)))), label + ' wrong key');
+    // The sign claim names an interval that really holds θ and fixes the sign of fn there.
+    const step = q.solution.find(l => l.includes('so θ is in'));
+    assert(step, label + ' no sign step');
+    const [, lo, hi, f, sign] = step.match(/so θ is in \((.+), (.+)\), where (sin|cos|tan) is (positive|negative)\.$/);
+    const theta = ARC[arc](num(x)), a = num(lo), b = num(hi);
+    assert(theta > a && theta < b, label + ' θ outside ' + step);
+    assert.strictEqual(f, fn, label);
+    for (let i = 1; i < 20; i++) {
+      assert.strictEqual(Math[fn](a + (b - a) * i / 20) > 0 ? 'positive' : 'negative', sign, label + ' ' + step);
+    }
+    // Sides of the reference triangle, named for the acute angle.
+    const [opp, adj, hyp] = q.solution.join(' ').match(/opposite (\d+), adjacent (\d+), hypotenuse (\d+)/).slice(1).map(Number);
+    assert(near(opp * opp + adj * adj, hyp * hyp), label);
+    const ratio = { arcsin: opp / hyp, arccos: adj / hyp, arctan: opp / adj }[arc];
+    assert(near(ratio, Math.abs(num(x))), label + ' sides do not match x');
     seen.add(`${fn} ${arc}`);
   },
 };
@@ -87,7 +102,7 @@ console.log('inverse trig: all checks passed');
 
 // Lesson widget readout.
 const { inverseValues } = require('../assets/widgets.js');
-assert.deepStrictEqual(inverseValues(0.5), { asin: '30.0°', acos: '60.0°' });
-assert.deepStrictEqual(inverseValues(-1), { asin: '−90.0°', acos: '180.0°' });
-assert.deepStrictEqual(inverseValues(0), { asin: '0.0°', acos: '90.0°' });
+assert.deepStrictEqual(inverseValues(0.5), { asin: '0.524 rad (30.0°)', acos: '1.047 rad (60.0°)' });
+assert.deepStrictEqual(inverseValues(-1), { asin: '−1.571 rad (−90.0°)', acos: '3.142 rad (180.0°)' });
+assert.deepStrictEqual(inverseValues(0), { asin: '0.000 rad (0.0°)', acos: '1.571 rad (90.0°)' });
 console.log('inverse widget readouts ok');

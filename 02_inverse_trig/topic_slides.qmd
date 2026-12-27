@@ -32,7 +32,7 @@ Many angles have sine $\tfrac12$. To get **one** answer, we keep sine only on $\
 
 ::: {.box .fragment}
 [Definition]{.tag}
-For $-1 \le a \le 1$, **$\arcsin a$** is the angle $\theta \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$ with $\sin\theta = a$.
+For $-1 \le a \le 1$, **$\arcsin\,a$** is the angle $\theta \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$ with $\sin\,\theta = a$.
 :::
 
 ::: {.box .good .fragment}
@@ -42,7 +42,7 @@ $\arcsin\dfrac12 = \dfrac{\pi}{6}$. The angle $\dfrac{5\pi}{6}$ also has sine $\
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}
-$\arcsin a$ is also written $\sin^{-1} a$. It does **not** mean $\dfrac{1}{\sin a}$.
+$\arcsin\,a$ is also written $\sin^{-1}\,a$. It does **not** mean $\dfrac{1}{\sin\,a}$.
 :::
 
 ## y = arcsin x
@@ -52,7 +52,7 @@ $\arcsin a$ is also written $\sin^{-1} a$. It does **not** mean $\dfrac{1}{\sin 
 
 ::: {.box}
 [Properties]{.tag}
-Domain $[-1, 1]$. Range $\left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$. Increasing and odd. Zero at $x = 0$. It is the graph of $\sin x$ on that interval, reflected in the line $y = x$.
+Domain $[-1, 1]$. Range $\left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$. Increasing and odd. Zero at $x = 0$. It is the graph of $\sin\,x$ on that interval, reflected in the line $y = x$.
 :::
 
 # Arccosine {.section-slide}
@@ -65,7 +65,7 @@ Cosine takes each value once on $[0, \pi]$, so we keep it there.
 
 ::: {.box .fragment}
 [Definition]{.tag}
-For $-1 \le a \le 1$, **$\arccos a$** is the angle $\theta \in [0, \pi]$ with $\cos\theta = a$.
+For $-1 \le a \le 1$, **$\arccos\,a$** is the angle $\theta \in [0, \pi]$ with $\cos\,\theta = a$.
 :::
 
 ::: {.box .good .fragment}
@@ -75,7 +75,7 @@ $\arccos\left(-\dfrac12\right) = \dfrac{2\pi}{3}$, because $\cos\dfrac{2\pi}{3} 
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}
-$\arccos a$ is never negative.
+$\arccos\,a$ is never negative.
 :::
 
 ## y = arccos x
@@ -85,12 +85,12 @@ $\arccos a$ is never negative.
 
 ::: {.box}
 [Properties]{.tag}
-Domain $[-1, 1]$. Range $[0, \pi]$. Decreasing, neither even nor odd. Zero at $x = 1$, and $\arccos 0 = \dfrac{\pi}{2}$.
+Domain $[-1, 1]$. Range $[0, \pi]$. Decreasing, neither even nor odd. Zero at $x = 1$, and $\arccos\,0 = \dfrac{\pi}{2}$.
 :::
 
 ## Exact values
 
-| $x$ | $\arcsin x$ | $\arccos x$ |
+| $x$ | $\arcsin\,x$ | $\arccos\,x$ |
 |:-:|:-:|:-:|
 | $-1$ | $-\pi/2$ | $\pi$ |
 | $-\sqrt3/2$ | $-\pi/3$ | $5\pi/6$ |
@@ -113,7 +113,7 @@ Domain $[-1, 1]$. Range $[0, \pi]$. Decreasing, neither even nor odd. Zero at $x
 :::
 
 ::: {style="font-size:.6em; text-align:center"}
-Orange: the point at angle $\arcsin a$ has height $a$. Blue: the point at angle $\arccos a$ has x-coordinate $a$.
+Orange: the point at angle $\arcsin\,a$ has height $a$. Blue: the point at angle $\arccos\,a$ has x-coordinate $a$.
 :::
 
 # Arctangent {.section-slide}
@@ -126,12 +126,12 @@ Tangent takes every real value once on $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\ri
 
 ::: {.box .fragment}
 [Definition]{.tag}
-For any real $a$, **$\arctan a$** is the angle $\theta \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$ with $\tan\theta = a$.
+For any real $a$, **$\arctan\,a$** is the angle $\theta \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$ with $\tan\,\theta = a$.
 :::
 
 ::: {.box .good .fragment}
 [Example]{.tag}
-$\arctan 1 = \dfrac{\pi}{4}$ and $\arctan(-\sqrt3) = -\dfrac{\pi}{3}$.
+$\arctan\,1 = \dfrac{\pi}{4}$ and $\arctan(-\sqrt3) = -\dfrac{\pi}{3}$.
 :::
 
 ## y = arctan x
@@ -146,7 +146,7 @@ Domain all real $x$. Range $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$. Incre
 
 ## Exact values of arctan
 
-| $x$ | $\arctan x$ |
+| $x$ | $\arctan\,x$ |
 |:-:|:-:|
 | $-\sqrt3$ | $-\pi/3$ |
 | $-1$ | $-\pi/4$ |
@@ -164,41 +164,41 @@ Rules that save work.
 
 ::: {.box}
 [Negative values]{.tag}
-$\arcsin(-x) = -\arcsin x$
+$\arcsin(-x) = -\arcsin\,x$
 
-$\arccos(-x) = \pi - \arccos x$
+$\arccos(-x) = \pi - \arccos\,x$
 
-$\arctan(-x) = -\arctan x$
+$\arctan(-x) = -\arctan\,x$
 :::
 
 ::: {.box .key .fragment}
 [Sum]{.tag}
-$\arcsin x + \arccos x = \dfrac{\pi}{2}$ for every $x \in [-1, 1]$.
+$\arcsin\,x + \arccos\,x = \dfrac{\pi}{2}$ for every $x \in [-1, 1]$.
 :::
 
 ::: {.box .good .fragment}
 [Example]{.tag}
-If $\arcsin x = \dfrac{\pi}{5}$, then $\arccos x = \dfrac{\pi}{2} - \dfrac{\pi}{5} = \dfrac{3\pi}{10}$.
+If $\arcsin\,x = \dfrac{\pi}{5}$, then $\arccos\,x = \dfrac{\pi}{2} - \dfrac{\pi}{5} = \dfrac{3\pi}{10}$.
 :::
 
 ## Function, then inverse back
 
 ::: {.box}
 [Always true where defined]{.tag}
-$\sin(\arcsin x) = x$ for $x \in [-1, 1]$
+$\sin(\arcsin\,x) = x$ for $x \in [-1, 1]$
 
-$\cos(\arccos x) = x$ for $x \in [-1, 1]$
+$\cos(\arccos\,x) = x$ for $x \in [-1, 1]$
 
-$\tan(\arctan x) = x$ for every real $x$
+$\tan(\arctan\,x) = x$ for every real $x$
 :::
 
 ::: {.box .warn .fragment}
 [Warning: the other order]{.tag}
-$\arcsin(\sin x) = x$ only for $x \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$.
+$\arcsin(\sin\,x) = x$ only for $x \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$.
 
-$\arccos(\cos x) = x$ only for $x \in [0, \pi]$.
+$\arccos(\cos\,x) = x$ only for $x \in [0, \pi]$.
 
-$\arctan(\tan x) = x$ only for $x \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$.
+$\arctan(\tan\,x) = x$ only for $x \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$.
 :::
 
 ## Outside the range
@@ -218,9 +218,9 @@ $\arccos\left(\cos\dfrac{4\pi}{3}\right) = \arccos\left(-\dfrac12\right) = \dfra
 Find $\cos\left(\arcsin\left(-\dfrac35\right)\right)$.
 
 ::: {.incremental}
-1. Let $\theta = \arcsin\left(-\dfrac35\right)$, so $\sin\theta = -\dfrac35$.
+1. Let $\theta = \arcsin\left(-\dfrac35\right)$, so $\sin\,\theta = -\dfrac35$.
 2. $\theta \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$, where cosine is not negative.
-3. $\cos\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - \dfrac{9}{25}}$.
+3. $\cos\,\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - \dfrac{9}{25}}$.
 4. So $\cos\left(\arcsin\left(-\dfrac35\right)\right) = \dfrac45$.
 :::
 

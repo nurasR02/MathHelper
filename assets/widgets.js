@@ -19,10 +19,10 @@
       range: `[${plain(d - Math.abs(a))}, ${plain(d + Math.abs(a))}]`,
     };
   }
-  // arcsin a and arccos a in degrees, for the inverse-functions widget.
+  // arcsin a and arccos a in radians (and degrees), for the inverse-functions widget.
   function inverseValues(a) {
-    const deg = t => num(t * 180 / Math.PI, 1) + '°';
-    return { asin: deg(Math.asin(a)), acos: deg(Math.acos(a)) };
+    const angle = t => `${num(t)} rad (${num(t * 180 / Math.PI, 1)}°)`;
+    return { asin: angle(Math.asin(a)), acos: angle(Math.acos(a)) };
   }
   if (typeof module === 'object') { module.exports = { circleValues, waveFacts, inverseValues }; return; }
 
@@ -162,8 +162,8 @@
         + `<g font-size="14" fill="${NAVY}"><text x="156" y="16">1</text><text x="6" y="-156">1</text></g>`);
       el.querySelector('output').textContent = num(a, 2);
       slider.setAttribute('aria-valuetext', `a = ${num(a, 2)}`);
-      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">arcsin a = ${v.asin}</span> &emsp; `
-        + `<span style="color:${BLUE}">arccos a = ${v.acos}</span> &emsp; sum = 90°`;
+      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE};white-space:nowrap">arcsin a = ${v.asin}</span> &emsp; `
+        + `<span style="color:${BLUE};white-space:nowrap">arccos a = ${v.acos}</span> &emsp; sum = π/2`;
     };
     slider.addEventListener('input', draw);
     draw();

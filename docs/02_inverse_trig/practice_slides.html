@@ -1515,11 +1515,14 @@ margin-right: 0; }
     const others = shuffle(rand, [[p, h], [q, h], [p, q], [q, p]]).flatMap(([a, b]) => [frac(a, b), frac(-a, b)]);
     const choices = four([frac(top, bottom), frac(-top, bottom), ...others]);
     const x = t.x[0], right = choices[0][0];
+    // The sign of x narrows the principal range to one quadrant.
+    const quadrant = s > 0 ? '(0, π/2)' : arc === 'arccos' ? '(π/2, π)' : '(−π/2, 0)';
+    const [opp, adj] = arc === 'arccos' ? [q, p] : [p, q];
     return pack(rand, choices, {
       prompt: `Find ${fn}(${arc}(${x})).`,
       solution: [`Let θ = ${arc}(${x}). Then ${FN[arc]} θ = ${x} and θ is in ${RANGE[arc]}.`,
-        `The reference triangle has sides ${triple.join(', ')}.`,
-        `In that range ${fn} θ is ${top < 0 ? 'negative' : 'positive'}.`,
+        `Reference triangle: opposite ${opp}, adjacent ${adj}, hypotenuse ${h}.`,
+        `${x} is ${s > 0 ? 'positive' : 'negative'}, so θ is in ${quadrant}, where ${fn} is ${top < 0 ? 'negative' : 'positive'}.`,
         `So ${fn}(${arc}(${x})) = ${right}.`],
     });
   }
