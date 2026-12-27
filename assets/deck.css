@@ -58,3 +58,12 @@
 .reveal .plot svg { display:block; max-width:100%; margin:0 auto; }
 .reveal table { margin-block:.3em .8em; font-size:.85em; }
 .reveal .wave-widget .ctl input[type=range] { inline-size:7.5em; }
+.reveal .quiz p { margin-block:.2em; }
+.reveal button:disabled { opacity:.45; cursor:default; }
+.reveal .quiz .status { min-block-size:1.4em; font-size:.7em; text-align:center; }
+.reveal .quiz ol { display:block; margin-inline-start:1.4em; font-size:.66em; }
+.reveal .quiz ol[hidden] { display:none; }
+.reveal .results li { margin-block:.35em; padding:.2em .6em; border-radius:8px; }
+.reveal .results li.right { background:var(--green-soft); }
+.reveal .results li.wrong { background:var(--red-soft); }
+.reveal .quiz svg { max-height:220px; }

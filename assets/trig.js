@@ -131,7 +131,7 @@
       if (y) labels += `<text x="${W / 2 - 8}" y="${H * (6 - y) / 12 + 4}">${signed(y)}</text>`;
     }
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Graph of a wave from −2π to 2π">`
-      + `<path d="${grid}" stroke="#eef4fb" fill="none"/>`
+      + `<path d="${grid}" stroke="#cbd5e0" fill="none"/>`
       + `<path d="M0,${H / 2}H${W}M${W / 2},0V${H}" stroke="#52606d" fill="none"/>`
       + `<g font-size="11" fill="#52606d" text-anchor="middle">${labels}</g>`
       + `<path d="${wavePath(a, b, c, d, W, H)}" stroke="#2b6cb0" stroke-width="3" fill="none"/></svg>`;

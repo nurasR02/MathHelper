@@ -707,6 +707,15 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal .plot svg { display:block; max-width:100%; margin:0 auto; }
 .reveal table { margin-block:.3em .8em; font-size:.85em; }
 .reveal .wave-widget .ctl input[type=range] { inline-size:7.5em; }
+.reveal .quiz p { margin-block:.2em; }
+.reveal button:disabled { opacity:.45; cursor:default; }
+.reveal .quiz .status { min-block-size:1.4em; font-size:.7em; text-align:center; }
+.reveal .quiz ol { display:block; margin-inline-start:1.4em; font-size:.66em; }
+.reveal .quiz ol[hidden] { display:none; }
+.reveal .results li { margin-block:.35em; padding:.2em .6em; border-radius:8px; }
+.reveal .results li.right { background:var(--green-soft); }
+.reveal .results li.wrong { background:var(--red-soft); }
+.reveal .quiz svg { max-height:220px; }
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1648,7 +1657,7 @@ margin-right: 0; }
       if (y) labels += `<text x="${W / 2 - 8}" y="${H * (6 - y) / 12 + 4}">${signed(y)}</text>`;
     }
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Graph of a wave from −2π to 2π">`
-      + `<path d="${grid}" stroke="#eef4fb" fill="none"/>`
+      + `<path d="${grid}" stroke="#cbd5e0" fill="none"/>`
       + `<path d="M0,${H / 2}H${W}M${W / 2},0V${H}" stroke="#52606d" fill="none"/>`
       + `<g font-size="11" fill="#52606d" text-anchor="middle">${labels}</g>`
       + `<path d="${wavePath(a, b, c, d, W, H)}" stroke="#2b6cb0" stroke-width="3" fill="none"/></svg>`;
