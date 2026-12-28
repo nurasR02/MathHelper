@@ -1846,7 +1846,10 @@ margin-right: 0; }
       .map(([text, v]) => ({ prompt: `Put the point at θ = ${arc}(${text}).`, deg: Math.round(f(v) * 180 / Math.PI), arc }))
       .filter(r => r.deg)),
   };
-  function checkAngle(round, deg) {
+  function checkAngle(round, point) {
+    // Name the point with a negative angle only when the round does: inverse answers, or a negative target.
+    const d = (point % 360 + 360) % 360;
+    const deg = (round.arc ? d > 180 : round.deg < 0 && d >= 180) ? d - 360 : d;
     const diff = ((deg - round.deg) % 360 + 360) % 360;
     const here = `${plain(deg)}° = ${signedFrac(deg)}`;
     if (!round.arc) {
@@ -1868,7 +1871,7 @@ margin-right: 0; }
     return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
   }
   function zigzagInfo(x) {
-    const trend = x === -1 ? 'maximum' : x === 2 ? 'minimum' : x > -1 && x < 2 ? 'decreasing' : 'increasing';
+    const trend = x === -1 ? 'maximum' : x === 2 || x === -4 ? 'minimum' : x > -1 && x < 2 ? 'decreasing' : 'increasing';
     return { y: zigzag(x), trend, zero: Math.abs(zigzag(x)) < 1e-9 };
   }
   // y = a·f(x − h) + k for f(x) = x², |x| or √x.
@@ -1889,8 +1892,9 @@ margin-right: 0; }
     ['odd', 'y = x³/4', x => x ** 3 / 4], ['odd', 'y = x³/4 − x', x => x ** 3 / 4 - x],
     ['odd', 'y = 1/x', x => 1 / x], ['odd', 'y = −2x', x => -2 * x],
     ['neither', 'y = x + 1', x => x + 1], ['neither', 'y = (x − 1)²', x => (x - 1) ** 2],
-    ['neither', 'y = √x', x => Math.sqrt(x)], ['neither', 'y = |x − 2|', x => Math.abs(x - 2)],
-  ].map(([kind, text, fn]) => ({ kind, text, fn }));
+    ['neither', 'y = √x', x => Math.sqrt(x), 'The domain [0, ∞) is not symmetric about 0, so f is neither even nor odd.'],
+    ['neither', 'y = |x − 2|', x => Math.abs(x - 2)],
+  ].map(([kind, text, fn, why]) => ({ kind, text, fn, why }));
   // The function machine: f(x) = 2x − 1 and g(x) = x², applied inner first.
   const MACHINE = { f: x => 2 * x - 1, g: x => x * x };
   function machineSteps(order, x) {
@@ -2005,7 +2009,7 @@ margin-right: 0; }
   const R = 150;
   const unitCircle = () => line('M-150,-170V170M-75,-170V170M75,-170V170M150,-170V170M-170,-150H170M-170,-75H170M-170,75H170M-170,150H170', GRID)
     + line('M-175,0H175M0,-175V175', MUTED, 2) + `<circle r="${R}" fill="none" stroke="${NAVY}" stroke-width="2"/>`
-    + `<g font-size="14" fill="${NAVY}"><text x="156" y="16">1</text><text x="6" y="-156">1</text></g>`;
+    + `<g font-size="14" fill="${NAVY}"><text x="164" y="18">1</text><text x="18" y="-156">1</text></g>`;
   // The draggable point: a halo marks it as something to grab.
   const knob = (x, y, color = NAVY) => `<circle cx="${x}" cy="${y}" r="18" fill="${color}" opacity=".2"/>`
     + `<circle cx="${x}" cy="${y}" r="8" fill="${color}"/>`;
@@ -2213,7 +2217,6 @@ margin-right: 0; }
     const rounds = ROUNDS[el.dataset.game], signed = el.dataset.game === 'inverse';
     const [check, next] = el.querySelectorAll('button'), result = el.querySelector('.readout');
     let round, deg, score = 0, solved;
-    const shownDeg = () => deg > 180 || (!signed && round.deg < 0 && deg === 180) ? deg - 360 : deg;
     const sync = draggable(el.querySelector('.figure'), {
       label: 'Your point on the unit circle', min: 0, max: 360, step: 15, wrap: true, at: angleAt,
       get: () => deg, set: v => { deg = v % 360; result.textContent = ''; draw(); },
@@ -2236,7 +2239,7 @@ margin-right: 0; }
       draw();
     };
     check.addEventListener('click', () => {
-      const r = checkAngle(round, shownDeg());
+      const r = checkAngle(round, deg);
       if (r.ok && !solved) { score++; solved = true; }
       el.querySelector('.score').textContent = `Solved: ${score}`;
       result.textContent = r.message;
@@ -2269,8 +2272,12 @@ margin-right: 0; }
     }
     return d;
   }
+  // Curves run a unit past the grid; the svg box can be wider than the viewBox, so clip them.
+  let clips = 0;
+  const clipped = (r, s, body) => `<clipPath id="clip${++clips}"><rect x="${-r * s}" y="${-r * s}" width="${2 * r * s}" height="${2 * r * s}"/></clipPath>`
+    + `<g clip-path="url(#clip${clips})">${body}</g>`;
   const frame = (r, s, label, body) => svg(`${-r * s} ${-r * s} ${2 * r * s} ${2 * r * s}`, 2 * r * s, 2 * r * s, label,
-    axes(r, s) + body);
+    axes(r, s) + clipped(r, s, body));
   const press = (buttons, on) => buttons.forEach(b => {
     b.setAttribute('aria-pressed', b === on);
     b.classList.toggle('act', b === on);
@@ -2328,7 +2335,7 @@ margin-right: 0; }
   const WHY = {
     even: 'f(−x) = f(x): the y-axis mirrors the graph onto itself.',
     odd: 'f(−x) = −f(x): a half-turn about the origin keeps the graph.',
-    neither: 'f(−x) is not always f(x) or −f(x).',
+    neither: 'Neither f(−x) = f(x) nor f(−x) = −f(x) holds for all x of a symmetric domain.',
   };
   for (const el of document.querySelectorAll('.parity-game')) {
     const buttons = [...el.querySelectorAll('[data-kind]')], next = el.querySelector('.next');
@@ -2356,7 +2363,7 @@ margin-right: 0; }
       tried = true;
       b.classList.add(ok ? 'right' : 'wrong');
       el.querySelector('.score').textContent = `Score: ${score}`;
-      result.textContent = ok ? `✓ ${round.kind}. ${WHY[round.kind]} Dashed: y = f(−x).` : '✗ Not that one. Try again.';
+      result.textContent = ok ? `✓ ${round.kind}. ${round.why || WHY[round.kind]} Dashed: y = f(−x).` : '✗ Not that one. Try again.';
       if (ok) draw(true);
     }));
     next.addEventListener('click', start);
@@ -2510,12 +2517,12 @@ margin-right: 0; }
     const [check, next] = el.querySelectorAll('button'), result = el.querySelector('.readout');
     const figure = el.querySelector('.figure'), picks = new Set();
     let round, score = 0, solved;
-    figure.innerHTML = svg('-190 -180 380 360', 400, 380, 'Unit circle: choose the solutions', unitCircle()
+    figure.innerHTML = svg('-190 -190 380 380', 400, 380, 'Unit circle: choose the solutions', unitCircle()
       + tools.ANGLES.map(d => {
         const x = R * Math.cos(d * Math.PI / 180), y = -R * Math.sin(d * Math.PI / 180);
         return `<g class="spot" role="button" tabindex="0" data-deg="${d}" aria-label="${piFrac(d, 180)}">`
           + `<circle cx="${x}" cy="${y}" r="19.5" fill="transparent"/><circle class="mark" cx="${x}" cy="${y}" r="12"/>`
-          + `<text x="${x * 1.22}" y="${y * 1.18 + 5}" font-size="13" text-anchor="middle">${piFrac(d, 180)}</text></g>`;
+          + `<text x="${d % 180 === 90 ? 30 : x * 1.22}" y="${y * 1.18 + 5}" font-size="13" text-anchor="middle">${piFrac(d, 180)}</text></g>`;
       }).join(''));
     const spots = [...figure.querySelectorAll('.spot')];
     const show = () => spots.forEach(s => s.setAttribute('aria-pressed', picks.has(+s.dataset.deg)));
@@ -2672,7 +2679,7 @@ margin-right: 0; }
     const draw = () => {
       const px = round.x * S, py = -round.f(round.x) * S;
       el.querySelector('.figure').innerHTML = svg('-200 -200 400 400', 400, 400, `Graph of ${round.name} with your line`,
-        axes(4, S) + line(curve(round.f, 4, S), BLUE, 4) + (shown ? through(px, py, round.m, 150 / Math.hypot(1, round.m), GREEN) : '')
+        axes(4, S) + clipped(4, S, line(curve(round.f, 4, S), BLUE, 4)) + (shown ? through(px, py, round.m, 150 / Math.hypot(1, round.m), GREEN) : '')
         + through(px, py, m, 110 / Math.hypot(1, m), ORANGE, 'stroke-dasharray="10 6"') + knob(px, py));
       el.querySelector('.prompt').textContent = `${round.name}: turn the line to match the tangent at x = ${plain(round.x)}. Your slope: ${plain(m)}`;
       sync();

@@ -93,7 +93,8 @@ assert.strictEqual(Math.max(...XZ.map(zigzag)), 4);
 assert.deepStrictEqual(XZ.filter(x => Math.abs(zigzag(x)) < 1e-9), [-3, 1, 3]);
 for (let x = -4; x <= 4; x += 0.5) {
   const info = zigzagInfo(x), before = x > -4 ? zigzag(x) - zigzag(x - 0.01) : null, after = x < 4 ? zigzag(x + 0.01) - zigzag(x) : null;
-  const want = before > 0 && after < 0 ? 'maximum' : before < 0 && after > 0 ? 'minimum' : (after ?? before) > 0 ? 'increasing' : 'decreasing';
+  // The left end is where f takes its minimum value, as the lesson says.
+  const want = x === -4 ? 'minimum' : before > 0 && after < 0 ? 'maximum' : before < 0 && after > 0 ? 'minimum' : (after ?? before) > 0 ? 'increasing' : 'decreasing';
   assert.strictEqual(info.trend, want, 'trend at ' + x);
   assert.strictEqual(info.zero, Math.abs(zigzag(x)) < 1e-9, 'zero at ' + x);
 }

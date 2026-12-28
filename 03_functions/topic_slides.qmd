@@ -142,7 +142,7 @@ One graph, many functions.
 | $f(x - h)$ | right by $h$ (left if $h < 0$) |
 | $a\,f(x)$ | vertical stretch by factor $\lvert a \rvert$, flip if $a < 0$ |
 | $f(-x)$ | reflection in the y-axis |
-| $f(bx),\ b > 0$ | horizontal squeeze by factor $b$ |
+| $f(bx),\ b > 0$ | horizontal scaling by factor $\dfrac1b$: squeeze if $b > 1$, stretch if $b < 1$ |
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}

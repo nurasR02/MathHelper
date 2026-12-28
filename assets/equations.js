@@ -18,7 +18,7 @@
   function solutionText({ kind, b, P }) {
     if (kind === 'none') return 'no solution';
     if (kind === 'alt') return `x = (−1)ᵏ·${b < 0 ? `(${angle(b)})` : angle(b)} + πk`;
-    return kind === 'pm' ? `x = ±${angle(b)} + ${turn(P)}` : `x = ${term(b, P)}`;
+    return kind === 'pm' ? `x = ±${angle(Math.abs(b))} + ${turn(P)}` : `x = ${term(b, P)}`;
   }
   // Which of the 24 angles in one turn belong to the set: equal keys mean equal solution sets.
   function solutionKey({ kind, b, P }) {
@@ -82,11 +82,12 @@
     const cousin = { sin: 'cos', cos: 'sin', tan: 'tan' }[fn];
     const near = shuffle(rand, [
       inside(fn, -a, lo, hi), inside(cousin, a, lo, hi), right.slice(0, 1), right.slice(1),
-      right.map(t => t + (t + 12 <= hi ? 12 : -12)).sort((x, y) => x - y),
+      right.map(t => t + (t + 12 <= hi ? 12 : -12)),
     ]);
     // Single angles fill up the list when the slips above give the same sets.
     const spare = shuffle(rand, [2, 3, 4, 6, 8, 9, 10]).map(t => [lo + t]);
-    const choices = distinct([right, ...near, ...spare].map(listText).map(t => [t, t]));
+    const set = ts => [...new Set(ts)].sort((x, y) => x - y);
+    const choices = distinct([right, ...near, ...spare].map(ts => listText(set(ts))).map(t => [t, t]));
     const all = general => general.kind === 'none' ? [] : [`All solutions: ${solutionText(general)}.`];
     return pack(rand, choices, {
       prompt: `Solve ${fn} x = ${text} on [${angle(lo)}, ${angle(hi)}].`,
@@ -126,7 +127,7 @@
     ]);
     const choices = distinct([right, ...near].map(r => [rangeText(r), rangeKey(r)]));
     const how = fn === 'tan'
-      ? [`tan x increases on each branch, from one asymptote to the next.`, `It equals ${text} at x = ${angle(arc(fn, a))} + πk.`]
+      ? [`tan x increases on each branch, from one asymptote to the next.`, `It equals ${text} at x = ${term(arc(fn, a), 12)}.`]
       : [`On the unit circle, draw the line ${fn === 'sin' ? 'y' : 'x'} = ${text}.`,
         `It cuts the circle at x = ${angle(right.lo)} and x = ${angle(right.hi)}: keep the arc between them.`];
     return pack(rand, choices, {

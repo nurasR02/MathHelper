@@ -138,5 +138,8 @@ for (const r of ROUNDS.radians) {
 }
 // A 400×200 viewBox drawn in an 800×800 box is centred with bars above and below.
 assert.deepStrictEqual(toView({ left: 10, top: 20, width: 800, height: 800 }, { x: -200, y: -100, width: 400, height: 200 }, 410, 420), [0, 0]);
+// A positive target keeps the positive name of the point.
+assert.match(checkAngle(ROUNDS.radians.find(r => r.deg === 30), 225).message, /225° = 5π\/4/);
+assert.match(checkAngle(ROUNDS.radians.find(r => r.deg === -30), 225).message, /−135° = −3π\/4/);
 console.log('trig widget interactions ok');
 assert.strictEqual(checkAngle(ROUNDS.radians.find(r => r.deg === -30), -30).message, '✓ Correct: −π/6 = −30°.');

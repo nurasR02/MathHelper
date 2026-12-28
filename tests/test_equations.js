@@ -69,6 +69,7 @@ const checks = {
     // Sets as whole numbers of π/24.
     const key = xs => xs.map(x => Math.round(x * 24 / PI)).join();
     q.options.forEach(o => assert.deepStrictEqual(list(o), [...list(o)].sort((x, y) => x - y), label + ' unsorted ' + o));
+    q.options.forEach(o => assert.strictEqual(new Set(list(o)).size, list(o).length, label + ' repeated entry ' + o));
     keyed(q, q.options.map(o => key(list(o))), key(want), label);
     seen.add(`[${lo}, ${hi}]`);
   },
@@ -84,6 +85,7 @@ function common(q, label) {
   assert.strictEqual(new Set(q.options).size, 4, label + ' repeated option ' + q.options);
   assert([0, 1, 2, 3].includes(q.answer), label);
   const text = [q.prompt, ...q.options, ...q.solution].join(' ');
+  assert(!/±−|(^|[^0-9π])0 \+ (2?)πk/.test(text), label + ' ' + text);
   assert(!/NaN|Infinity|undefined|null|\+ −|− −/.test(text), label + ' ' + text);
   assert(q.solution.at(-1).endsWith(` ${q.options[q.answer]}.`), label + ' solution ' + q.solution.at(-1));
 }
