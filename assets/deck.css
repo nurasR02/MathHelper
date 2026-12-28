@@ -79,6 +79,8 @@
 /* portrait phones, see phone.html */
 @media (max-width:600px) and (orientation:portrait) {
   .reveal math[display=block] { font-size:.85em; }
+  .reveal .columns { flex-wrap:wrap; }
+  .reveal .columns > .column { width:100% !important; }
 }
 
 /* Scroll view kills widgets and quiz, so its menu entry is hidden. */

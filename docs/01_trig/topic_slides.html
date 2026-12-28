@@ -726,6 +726,8 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 
 @media (max-width:600px) and (orientation:portrait) {
 .reveal math[display=block] { font-size:.85em; }
+.reveal .columns { flex-wrap:wrap; }
+.reveal .columns > .column { width:100% !important; }
 }
 
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
@@ -1878,8 +1880,47 @@ margin-right: 0; }
       ? `✗ This angle has the right ${fn}, but ${round.arc} must be in ${range}.`
       : `✗ Not yet: at ${here}, ${fn} θ is ${fn === 'tan' && Math.abs(deg) === 90 ? 'undefined' : num(value(deg))}.` };
   }
+  // The explorer graph: straight pieces through these points, so zeros and turning points are whole numbers.
+  const ZIGZAG = [[-4, -2], [-1, 4], [2, -2], [4, 2]];
+  function zigzag(x) {
+    const i = ZIGZAG.findIndex((p, k) => k && x <= p[0]);
+    const [[x0, y0], [x1, y1]] = [ZIGZAG[i - 1], ZIGZAG[i]];
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+  function zigzagInfo(x) {
+    const trend = x === -1 ? 'maximum' : x === 2 ? 'minimum' : x > -1 && x < 2 ? 'decreasing' : 'increasing';
+    return { y: zigzag(x), trend, zero: Math.abs(zigzag(x)) < 1e-9 };
+  }
+  // y = a·f(x − h) + k for f(x) = x², |x| or √x.
+  function transformFacts(base, a, h, k) {
+    const inside = h ? `x ${h > 0 ? '−' : '+'} ${Math.abs(h)}` : 'x';
+    const core = base === 'square' ? (h ? `(${inside})²` : 'x²') : base === 'abs' ? `|${inside}|` : h ? `√(${inside})` : '√x';
+    const lead = a === 1 ? '' : a === -1 ? '−' : a === 0 ? '0·' : plain(a) + (base === 'square' && !h ? '·' : '');
+    return {
+      formula: `y = ${lead}${core}${k ? (k > 0 ? ' + ' : ' − ') + Math.abs(k) : ''}`,
+      domain: base === 'sqrt' ? `[${plain(h)}, ∞)` : 'all real x',
+      range: a > 0 ? `[${plain(k)}, ∞)` : a < 0 ? `(−∞, ${plain(k)}]` : `{${plain(k)}}`,
+    };
+  }
+  // Rounds of the even / odd / neither game.
+  const PARITY = [
+    ['even', 'y = x² − 2', x => x * x - 2], ['even', 'y = |x| − 1', x => Math.abs(x) - 1],
+    ['even', 'y = x⁴/8 − x²', x => x ** 4 / 8 - x * x], ['even', 'y = 3 − |x|', x => 3 - Math.abs(x)],
+    ['odd', 'y = x³/4', x => x ** 3 / 4], ['odd', 'y = x³/4 − x', x => x ** 3 / 4 - x],
+    ['odd', 'y = 1/x', x => 1 / x], ['odd', 'y = −2x', x => -2 * x],
+    ['neither', 'y = x + 1', x => x + 1], ['neither', 'y = (x − 1)²', x => (x - 1) ** 2],
+    ['neither', 'y = √x', x => Math.sqrt(x)], ['neither', 'y = |x − 2|', x => Math.abs(x - 2)],
+  ].map(([kind, text, fn]) => ({ kind, text, fn }));
+  // The function machine: f(x) = 2x − 1 and g(x) = x², applied inner first.
+  const MACHINE = { f: x => 2 * x - 1, g: x => x * x };
+  function machineSteps(order, x) {
+    const [second, first] = order, middle = MACHINE[first](x);
+    return { first, second, middle, out: MACHINE[second](middle) };
+  }
+
   if (typeof module === 'object') {
-    module.exports = { circleValues, waveFacts, inverseValues, angleAt, traceText, mirrorValues, ROUNDS, checkAngle };
+    module.exports = { circleValues, waveFacts, inverseValues, angleAt, traceText, mirrorValues, ROUNDS, checkAngle,
+      zigzag, zigzagInfo, transformFacts, PARITY, machineSteps };
     return;
   }
   const { keepKeys, draggable } = window.interact;
@@ -2173,6 +2214,177 @@ margin-right: 0; }
     });
     next.addEventListener('click', start);
     start();
+  }
+
+  // Square grid from −r to r, s pixels per unit, origin in the middle, y up.
+  const PINK = '#c53030', GREEN = '#2f855a';
+  function axes(r, s, step = 1) {
+    let grid = '', text = '';
+    for (let k = -r; k <= r; k++) {
+      grid += `M${k * s},${-r * s}V${r * s}M${-r * s},${k * s}H${r * s}`;
+      if (k && Math.abs(k) < r && k % step === 0) {
+        text += `<text x="${k * s}" y="17" text-anchor="middle">${plain(k)}</text><text x="-7" y="${-k * s + 5}" text-anchor="end">${plain(k)}</text>`;
+      }
+    }
+    return line(grid, GRID) + line(`M${-r * s},0H${r * s}M0,${-r * s}V${r * s}`, MUTED, 2)
+      + `<g font-size="15" fill="${NAVY}" paint-order="stroke" stroke="#fff" stroke-width="3">${text}</g>`;
+  }
+  // Path of y = fn(x) on [−r, r]; breaks where fn is undefined or leaves the picture.
+  function curve(fn, r, s) {
+    let d = '', pen = 'M';
+    for (let i = -20 * r; i <= 20 * r; i++) {
+      const x = i / 20, y = fn(x);
+      if (!Number.isFinite(y) || Math.abs(y) > r + 1) { pen = 'M'; continue; }
+      d += `${pen}${x * s},${-y * s}`;
+      pen = 'L';
+    }
+    return d;
+  }
+  const frame = (r, s, label, body) => svg(`${-r * s} ${-r * s} ${2 * r * s} ${2 * r * s}`, 2 * r * s, 2 * r * s, label,
+    axes(r, s) + body);
+  const press = (buttons, on) => buttons.forEach(b => {
+    b.setAttribute('aria-pressed', b === on);
+    b.classList.toggle('act', b === on);
+  });
+
+  // Drag along the zigzag: the value, the trend and the zeros.
+  for (const el of document.querySelectorAll('.explore-widget')) {
+    const S = 40;
+    let x = 0;
+    const COLOR = { increasing: GREEN, decreasing: PINK, maximum: ORANGE, minimum: ORANGE };
+    const sync = draggable(el.querySelector('.figure'), {
+      label: 'Point on the graph of f', min: -4, max: 4, step: 0.5,
+      get: () => x, set: v => { x = v; draw(); }, at: px => px / S,
+      text: v => `x ${v}, f of x ${zigzagInfo(v).y}, ${zigzagInfo(v).trend}`,
+    });
+    const draw = () => {
+      const i = zigzagInfo(x), px = x * S, py = -i.y * S;
+      const piece = (a, b) => `M${a * S},${-zigzag(a) * S}L${b * S},${-zigzag(b) * S}`;
+      el.querySelector('.figure').innerHTML = svg(`${-5 * S} ${-5 * S} ${10 * S} ${8.5 * S}`, 470, 400,
+        'Graph of f made of three straight pieces, x from −4 to 4',
+        axes(5, S) + line(piece(-4, -1) + piece(2, 4), GREEN, 4) + line(piece(-1, 2), PINK, 4, 'stroke-dasharray="11 5"')
+        + [-3, 1, 3].map(z => `<circle cx="${z * S}" cy="0" r="5" fill="${NAVY}"/>`).join('')
+        + [-4, 4].map(e => `<circle cx="${e * S}" cy="${-zigzag(e) * S}" r="6" fill="${NAVY}"/>`).join('')
+        + line(`M${px},0V${py}H0`, COLOR[i.trend], 2, 'stroke-dasharray="4 4"') + knob(px, py, COLOR[i.trend]));
+      el.querySelector('.readout').innerHTML = `x = ${plain(x)} &emsp; f(x) = ${plain(i.y)} &emsp; `
+        + `<b style="color:${COLOR[i.trend]}">${i.trend}</b>${i.zero ? ' &emsp; <b>a zero of f</b>' : ''}`;
+      sync();
+    };
+    draw();
+  }
+
+  // Sliders shift, stretch and flip a parent graph.
+  const BASES = { square: x => x * x, abs: Math.abs, sqrt: Math.sqrt };
+  for (const el of document.querySelectorAll('.transform-widget')) {
+    const sliders = [...el.querySelectorAll('input')], buttons = [...el.querySelectorAll('button')];
+    let base = 'square';
+    const draw = () => {
+      const [a, h, k] = sliders.map(s => +s.value), f = BASES[base], facts = transformFacts(base, a, h, k);
+      el.querySelectorAll('output').forEach((o, i) => { o.textContent = plain([a, h, k][i]); });
+      sliders.forEach((s, i) => s.setAttribute('aria-valuetext', plain([a, h, k][i])));
+      const moved = x => a * f(x - h) + k;
+      el.querySelector('.figure').innerHTML = frame(6, 28, `Graph of ${facts.formula}`,
+        line(curve(f, 6, 28), MUTED, 2, 'stroke-dasharray="6 5"') + line(curve(moved, 6, 28), BLUE, 4)
+        + (Math.abs(k) <= 6 ? `<circle cx="${h * 28}" cy="${-k * 28}" r="6" fill="${ORANGE}"/>` : ''));
+      el.querySelector('.readout').innerHTML = `<b style="color:${BLUE}">${facts.formula}</b> &emsp; `
+        + `<span style="white-space:nowrap">domain ${facts.domain}</span> &emsp; <span style="white-space:nowrap">range ${facts.range}</span>`;
+    };
+    sliders.forEach(s => s.addEventListener('input', draw));
+    buttons.forEach(b => b.addEventListener('click', () => { base = b.dataset.base; press(buttons, b); draw(); }));
+    press(buttons, buttons[0]);
+    draw();
+  }
+
+  // Game: is the graph even, odd or neither? Answering shows f(−x).
+  const WHY = {
+    even: 'f(−x) = f(x): the y-axis mirrors the graph onto itself.',
+    odd: 'f(−x) = −f(x): a half-turn about the origin keeps the graph.',
+    neither: 'f(−x) is not always f(x) or −f(x).',
+  };
+  for (const el of document.querySelectorAll('.parity-game')) {
+    const buttons = [...el.querySelectorAll('[data-kind]')], next = el.querySelector('.next');
+    const result = el.querySelector('.readout');
+    let round, score = 0, tried;
+    const draw = reveal => {
+      el.querySelector('.figure').innerHTML = frame(4, 40, `Graph of ${round.text}`
+        + (reveal ? ', with its mirror image in the y-axis dashed' : ''),
+        line(curve(round.fn, 4, 40), BLUE, 4)
+        + (reveal ? line(curve(x => round.fn(-x), 4, 40), ORANGE, 3, 'stroke-dasharray="10 7"') : ''));
+    };
+    const start = () => {
+      let pick;
+      do pick = tools.pick(Math.random, PARITY); while (pick === round);
+      round = pick;
+      tried = false;
+      el.querySelector('.prompt').textContent = `${round.text}: even, odd or neither?`;
+      buttons.forEach(b => b.classList.remove('right', 'wrong'));
+      result.textContent = '';
+      draw(false);
+    };
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.kind === round.kind;
+      if (ok && !tried) score++;
+      tried = true;
+      b.classList.add(ok ? 'right' : 'wrong');
+      el.querySelector('.score').textContent = `Score: ${score}`;
+      result.textContent = ok ? `✓ ${round.kind}. ${WHY[round.kind]} Dashed: y = f(−x).` : '✗ Not that one. Try again.';
+      if (ok) draw(true);
+    }));
+    next.addEventListener('click', start);
+    start();
+  }
+
+  // Animation: a number travels through two function machines.
+  for (const el of document.querySelectorAll('.machine-widget')) {
+    const slider = el.querySelector('input'), [swap, play] = el.querySelectorAll('button');
+    const readout = el.querySelector('.readout'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const RULE = { f: '2x − 1', g: 'x²' }, TINT = { f: BLUE, g: ORANGE };
+    let order = 'fg', t = 0, running = 0, last;
+    const draw = () => {
+      const x = +slider.value, m = machineSteps(order, x);
+      // t runs 0..1; the ball changes its number inside each box.
+      const value = t < 0.3 ? x : t < 0.7 ? m.middle : m.out, cx = 50 + 700 * t;
+      const box = (at, name) => `<rect x="${at - 75}" y="30" width="150" height="120" rx="16" fill="#fff" stroke="${TINT[name]}" stroke-width="4"/>`
+        + `<text x="${at}" y="60" font-size="22" text-anchor="middle" fill="${TINT[name]}">${name}(x) = ${RULE[name]}</text>`;
+      el.querySelector('.figure').innerHTML = svg('0 0 800 180', 800, 180, `x = ${x} goes through ${m.first} and then ${m.second}`,
+        line('M20,110H780', GRID, 6) + box(260, m.first) + box(540, m.second)
+        + `<circle cx="${cx}" cy="110" r="30" fill="${NAVY}"/><text x="${cx}" y="118" font-size="24" fill="#fff" text-anchor="middle">${plain(value)}</text>`);
+      el.querySelector('output').textContent = plain(x);
+      slider.setAttribute('aria-valuetext', plain(x));
+      swap.textContent = `Order: ${order[0]}(${order[1]}(x))`;
+      readout.setAttribute('aria-live', running ? 'off' : 'polite');
+      readout.textContent = t < 1 ? `Press Play to find ${order[0]}(${order[1]}(${plain(x)})).`
+        : `${m.first}(${plain(x)}) = ${plain(m.middle)}, then ${m.second}(${plain(m.middle)}) = ${plain(m.out)}. `
+          + `So ${order[0]}(${order[1]}(${plain(x)})) = ${plain(m.out)}.`;
+    };
+    const stop = () => { cancelAnimationFrame(running); running = 0; play.textContent = 'Play'; draw(); };
+    const tick = now => {
+      // Three seconds end to end; leaving the slide stops.
+      t = Math.min(1, t + (last ? (now - last) / 3000 : 0));
+      last = now;
+      if (t === 1 || !el.closest('section').classList.contains('present')) return stop();
+      running = requestAnimationFrame(tick);
+      draw();
+    };
+    play.addEventListener('click', () => {
+      if (running) return stop();
+      if (still.matches) { t = 1; return draw(); }
+      if (t === 1) t = 0;
+      last = 0;
+      play.textContent = 'Pause';
+      running = requestAnimationFrame(tick);
+    });
+    const reset = () => { t = 0; stop(); };
+    swap.addEventListener('click', () => { order = order === 'fg' ? 'gf' : 'fg'; reset(); });
+    slider.addEventListener('input', reset);
+    draw();
+  }
+
+  // y = 2x + 1 and its inverse, mirrored in y = x.
+  for (const el of document.querySelectorAll('.inverse-pair')) {
+    el.innerHTML = frame(5, 30, 'y = 2x + 1 and its inverse y = (x − 1)/2, mirror images in the line y = x',
+      line(curve(x => x, 5, 30), MUTED, 2, 'stroke-dasharray="3 6"') + line(curve(x => 2 * x + 1, 5, 30), BLUE, 4)
+      + line(curve(x => (x - 1) / 2, 5, 30), ORANGE, 4, 'stroke-dasharray="12 5"'));
   }
 })();
 </script>

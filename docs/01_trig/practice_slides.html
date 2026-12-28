@@ -726,6 +726,8 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 
 @media (max-width:600px) and (orientation:portrait) {
 .reveal math[display=block] { font-size:.85em; }
+.reveal .columns { flex-wrap:wrap; }
+.reveal .columns > .column { width:100% !important; }
 }
 
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
