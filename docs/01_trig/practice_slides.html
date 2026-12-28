@@ -699,6 +699,15 @@ background:var(--blue-soft); box-shadow:inset 6px 0 var(--c); }
 .reveal .widget .prompt { margin:0; text-align:center; }
 .reveal .angle-game svg { max-height:330px; }
 
+.reveal .spot { cursor:pointer; outline:none; }
+.reveal .spot .mark { fill:#fff; stroke:var(--blue); stroke-width:2.5; }
+.reveal .spot[aria-pressed="true"] .mark { fill:var(--orange); stroke:var(--navy); }
+.reveal .spot:focus-visible .mark { stroke:var(--orange); stroke-width:6; }
+.reveal .spot text { fill:var(--navy); }
+.reveal .level-widget .figure { width:100%; }
+.reveal .level-widget svg { width:100%; height:auto; max-height:390px; }
+.reveal .level-widget .ctl { margin-block-end:.2em; }
+
 .reveal .opts { display:grid; grid-template-columns:1fr 1fr; gap:.5em; margin:.6em 0; }
 .reveal button { font:inherit; font-size:.85em; border:2px solid var(--blue); border-radius:9px; background:#fff;
 color:var(--ink); padding:.3em .8em; cursor:pointer; }
@@ -728,6 +737,7 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal math[display=block] { font-size:.85em; }
 .reveal .columns { flex-wrap:wrap; }
 .reveal .columns > .column { width:100% !important; }
+.reveal .level-widget svg { max-height:760px; }
 }
 
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
@@ -1452,7 +1462,7 @@ margin-right: 0; }
   const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
 
   // tools: what the other topics' generators share.
-  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT } };
+  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT, ANGLES } };
   if (typeof module === 'object') module.exports = api;
   else Object.assign(window, api);
 })();

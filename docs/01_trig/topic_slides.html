@@ -699,6 +699,15 @@ background:var(--blue-soft); box-shadow:inset 6px 0 var(--c); }
 .reveal .widget .prompt { margin:0; text-align:center; }
 .reveal .angle-game svg { max-height:330px; }
 
+.reveal .spot { cursor:pointer; outline:none; }
+.reveal .spot .mark { fill:#fff; stroke:var(--blue); stroke-width:2.5; }
+.reveal .spot[aria-pressed="true"] .mark { fill:var(--orange); stroke:var(--navy); }
+.reveal .spot:focus-visible .mark { stroke:var(--orange); stroke-width:6; }
+.reveal .spot text { fill:var(--navy); }
+.reveal .level-widget .figure { width:100%; }
+.reveal .level-widget svg { width:100%; height:auto; max-height:390px; }
+.reveal .level-widget .ctl { margin-block-end:.2em; }
+
 .reveal .opts { display:grid; grid-template-columns:1fr 1fr; gap:.5em; margin:.6em 0; }
 .reveal button { font:inherit; font-size:.85em; border:2px solid var(--blue); border-radius:9px; background:#fff;
 color:var(--ink); padding:.3em .8em; cursor:pointer; }
@@ -728,6 +737,7 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal math[display=block] { font-size:.85em; }
 .reveal .columns { flex-wrap:wrap; }
 .reveal .columns > .column { width:100% !important; }
+.reveal .level-widget svg { max-height:760px; }
 }
 
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
@@ -1754,7 +1764,7 @@ margin-right: 0; }
   const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
 
   // tools: what the other topics' generators share.
-  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT } };
+  const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT, ANGLES } };
   if (typeof module === 'object') module.exports = api;
   else Object.assign(window, api);
 })();
@@ -1918,8 +1928,43 @@ margin-right: 0; }
     return { first, second, middle, out: MACHINE[second](middle) };
   }
 
+  // Trigonometric equations: the heights the dragged line stops at.
+  const HEIGHTS = [['0', 0], ['1/2', 0.5], ['√2/2', Math.SQRT1_2], ['√3/2', Math.sqrt(3) / 2], ['1', 1], ['3/2', 1.5]];
+  const mirrored = list => [...list.slice(1).reverse().map(([t, v]) => ['−' + t, -v]), ...list];
+  const STOPS = { sin: mirrored(HEIGHTS), cos: mirrored(HEIGHTS),
+    tan: mirrored([['0', 0], ['√3/3', Math.sqrt(3) / 3], ['1', 1], ['√3', Math.sqrt(3)]]) };
+  // Only that deck loads equations.js, so look it up when needed.
+  const equations = () => typeof module === 'object' ? require('./equations.js') : window.equationSet;
+  // The solution of fn x = a, or of fn x op a, for stop number i.
+  function levelText(fn, i, op) {
+    const { solve, solutionText, range, rangeText } = equations(), a = STOPS[fn][i][1];
+    if (!op) return solutionText(solve(fn, a));
+    if (fn === 'tan' || Math.abs(a) < 1) return rangeText(range(fn, op, a));
+    const above = op === '>' || op === '≥', loose = op === '≥' || op === '≤';
+    // At a = ±1 and beyond, the line no longer splits the circle into two arcs.
+    if (Math.abs(a) > 1) return above === a < 0 ? 'every x' : 'no solution';
+    if (above === a < 0) return loose ? 'every x' : `every x except ${solutionText(solve(fn, a))}`;
+    return loose ? solutionText(solve(fn, a)) : 'no solution';
+  }
+  const OP = { '>': (p, a) => p > a + 1e-9, '<': (p, a) => p < a - 1e-9, '≥': (p, a) => p > a - 1e-9, '≤': (p, a) => p < a + 1e-9 };
+  const satisfies = (fn, x, op, a) => !(fn === 'tan' && Math.abs(Math.cos(x)) < 1e-9) && OP[op](Math[fn](x), a);
+  // Rounds of the click-the-solutions game.
+  const ROUND_SPECS = [['sin', '1/2'], ['sin', '−√2/2'], ['sin', '√3/2'], ['sin', '1'], ['sin', '0'], ['cos', '1/2'],
+    ['cos', '−√3/2'], ['cos', '−1'], ['cos', '0'], ['tan', '1'], ['tan', '−√3'], ['tan', '√3/3']].map(([fn, text]) => ({
+    fn, a: STOPS[fn].find(s => s[0] === text)[1], prompt: `Click every x in [0, 2π) with ${fn} x = ${text}.`,
+  }));
+  const solves = (round, deg) => Math.abs(Math[round.fn](deg * Math.PI / 180) - round.a) < 1e-9;
+  function checkPicks(round, picks) {
+    const wrong = picks.filter(d => !solves(round, d)).length;
+    const missing = tools.ANGLES.filter(d => solves(round, d) && !picks.includes(d)).length;
+    if (!wrong && !missing) return { ok: true, message: '✓ Correct: you found every solution.' };
+    const parts = [wrong && `${wrong} chosen ${wrong > 1 ? 'points are' : 'point is'} not a solution`,
+      missing && `${missing} ${missing > 1 ? 'solutions are' : 'solution is'} still missing`];
+    return { ok: false, message: `✗ ${parts.filter(Boolean).join('; ')}.` };
+  }
+
   if (typeof module === 'object') {
-    module.exports = { circleValues, waveFacts, inverseValues, angleAt, traceText, mirrorValues, ROUNDS, checkAngle,
+    module.exports = { STOPS, levelText, satisfies, ROUND_SPECS, checkPicks, circleValues, waveFacts, inverseValues, angleAt, traceText, mirrorValues, ROUNDS, checkAngle,
       zigzag, zigzagInfo, transformFacts, PARITY, machineSteps };
     return;
   }
@@ -2385,6 +2430,144 @@ margin-right: 0; }
     el.innerHTML = frame(5, 30, 'y = 2x + 1 and its inverse y = (x − 1)/2, mirror images in the line y = x',
       line(curve(x => x, 5, 30), MUTED, 2, 'stroke-dasharray="3 6"') + line(curve(x => 2 * x + 1, 5, 30), BLUE, 4)
       + line(curve(x => (x - 1) / 2, 5, 30), ORANGE, 4, 'stroke-dasharray="12 5"'));
+  }
+
+  // Drag the line y = a (x = a for cosine) over the circle and the graph. With signs, it solves an inequality.
+  const tall = matchMedia('(max-width: 600px) and (orientation: portrait)');
+  for (const el of document.querySelectorAll('.level-widget')) {
+    const fns = [...el.querySelectorAll('[data-fn]')], signs = [...el.querySelectorAll('[data-op]')];
+    const figure = el.querySelector('.figure'), readout = el.querySelector('.readout');
+    const R = 90;
+    let fn = 'sin', op = signs.length ? '>' : '', i = 6, a;
+    // Graph panel: beside the circle, or under it on a portrait phone. (gx, gy) is its origin.
+    const layout = () => tall.matches ? { gx: 0, gy: 390, half: 170, box: '-180 -200 360 790', w: 360, h: 790 }
+      : { gx: 400, gy: 0, half: 240, box: '-130 -190 780 380', w: 780, h: 380 };
+    const sync = draggable(figure, {
+      label: 'Height of the line', min: 0, max: 10, step: 1,
+      get: () => i, set: v => { i = Math.min(v, STOPS[fn].length - 1); draw(); },
+      at: (x, y) => {
+        const { gx, gy, half } = layout();
+        const onCircle = tall.matches ? y < 200 : x < gx - half - 10;
+        const v = fn === 'cos' && onCircle ? x / R : ((onCircle ? 0 : gy) - y) / R;
+        return STOPS[fn].reduce((best, s, k) => Math.abs(s[1] - v) < Math.abs(STOPS[fn][best][1] - v) ? k : best, 0);
+      },
+      text: () => `a = ${STOPS[fn][i][0]}: ${levelText(fn, i, op)}`,
+    });
+    const draw = () => {
+      const [name, value] = STOPS[fn][i], f = Math[fn], { gx, gy, half, box, w, h } = layout();
+      a = value;
+      const X = x => gx + half * x / (2 * Math.PI), Y = y => gy - R * y;
+      // Path through the points where keep() holds, lifting the pen elsewhere.
+      const path = (from, to, n, keep, at) => {
+        let d = '', pen = 'M';
+        for (let k = 0; k <= n; k++) {
+          const x = from + (to - from) * k / n;
+          if (!keep(x)) { pen = 'M'; continue; }
+          d += `${pen}${at(x)}`;
+          pen = 'L';
+        }
+        return d;
+      };
+      const shown = x => fn !== 'tan' || Math.abs(Math.tan(x)) < 1.95;
+      const good = x => op && satisfies(fn, x, op, a);
+      const graphAt = x => `${X(x)},${Y(f(x))}`, circleAt = x => `${R * Math.cos(x)},${-R * Math.sin(x)}`;
+      const loose = !op || op === '≥' || op === '≤';
+      const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="${loose ? ORANGE : '#fff'}" stroke="${ORANGE}" stroke-width="3"/>`;
+      const at = k => k * Math.PI / 12;
+      const cuts = Array.from({ length: 49 }, (_, k) => at(k - 24)).filter(x => Math.abs(f(x) - a) < 1e-9);
+      let grid = '', text = '', poles = '';
+      for (let k = -4; k <= 4; k++) {
+        const x = X(k * Math.PI / 2);
+        grid += `M${x},${gy - 180}v360`;
+        if (k && k % 2 === 0) text += `<text x="${x}" y="${gy + 22}" text-anchor="middle">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+        if (fn === 'tan' && k % 2) poles += `M${x},${gy - 180}v360`;
+      }
+      for (const y of [-1, 1]) {
+        grid += `M${gx - half},${Y(y)}h${2 * half}`;
+        text += `<text x="${gx + 6}" y="${Y(y) - 5}">${plain(y)}</text>`;
+      }
+      const level = fn === 'cos' ? `M${a * R},-160V160M${gx - half},${Y(a)}h${2 * half}`
+        : fn === 'sin' ? `M-125,${-a * R}H125M${gx - half},${Y(a)}h${2 * half}` : `M${gx - half},${Y(a)}h${2 * half}`;
+      // Tangent is read on the line x = 1: join its point at height a to the origin and beyond.
+      const tangent = fn === 'tan' ? line(`M${R},-175V175`, MUTED, 2) + line(`M${R},${-a * R}L${-R},${a * R}`, NAVY, 2, 'stroke-dasharray="6 5"')
+        + `<circle cx="${R}" cy="${-a * R}" r="5" fill="${NAVY}"/>` : '';
+      figure.innerHTML = svg(box, w, h, `Unit circle and graph of y = ${fn} x with the line at a = ${name}`,
+        line(grid, GRID) + line(`M-125,0H125M0,-125V125M${gx - half},${gy}h${2 * half}M${gx},${gy - 180}v360`, MUTED, 2)
+        + `<circle r="${R}" fill="none" stroke="${NAVY}" stroke-width="2"/>` + line(poles, MUTED, 1, 'stroke-dasharray="7 6"')
+        + tangent + line(path(-2 * Math.PI, 2 * Math.PI, 720, shown, graphAt), BLUE, 3)
+        + line(path(0, 2 * Math.PI, 360, good, circleAt), ORANGE, 9)
+        + line(path(-2 * Math.PI, 2 * Math.PI, 720, x => shown(x) && good(x), graphAt), ORANGE, 7)
+        + line(path(-2 * Math.PI, 2 * Math.PI, 720, good, x => `${X(x)},${gy}`), ORANGE, 6)
+        + line(level, PINK, 3)
+        + cuts.map(x => dot(X(x), Y(a))).join('')
+        + cuts.filter(x => x >= 0 && x < 2 * Math.PI - 1e-9).map(x => dot(R * Math.cos(x), -R * Math.sin(x))).join('')
+        + `<g font-size="18" fill="${NAVY}" paint-order="stroke" stroke="#fff" stroke-width="4">${text}</g>`);
+      readout.innerHTML = `<span style="color:${PINK}">a = ${name}</span> &emsp; `
+        + `<span style="white-space:nowrap">${fn} x ${op || '='} a:</span> <b style="white-space:nowrap">${levelText(fn, i, op)}</b>`;
+      sync();
+      figure.setAttribute('aria-valuemax', STOPS[fn].length - 1);
+    };
+    fns.forEach(b => b.addEventListener('click', () => {
+      // Keep the same height where the new function has it.
+      fn = b.dataset.fn;
+      i = STOPS[fn].reduce((best, s, k) => Math.abs(s[1] - a) < Math.abs(STOPS[fn][best][1] - a) ? k : best, 0);
+      press(fns, b);
+      draw();
+    }));
+    signs.forEach(b => b.addEventListener('click', () => { op = b.dataset.op; press(signs, b); draw(); }));
+    tall.addEventListener('change', draw);
+    press(fns, fns[0]);
+    if (signs.length) press(signs, signs[0]);
+    draw();
+  }
+
+  // Game: click every point of the unit circle that solves the equation.
+  for (const el of document.querySelectorAll('.solve-game')) {
+    const [check, next] = el.querySelectorAll('button'), result = el.querySelector('.readout');
+    const figure = el.querySelector('.figure'), picks = new Set();
+    let round, score = 0, solved;
+    figure.innerHTML = svg('-190 -180 380 360', 400, 380, 'Unit circle: choose the solutions', unitCircle()
+      + tools.ANGLES.map(d => {
+        const x = R * Math.cos(d * Math.PI / 180), y = -R * Math.sin(d * Math.PI / 180);
+        return `<g class="spot" role="button" tabindex="0" data-deg="${d}" aria-label="${piFrac(d, 180)}">`
+          + `<circle cx="${x}" cy="${y}" r="19" fill="transparent"/><circle class="mark" cx="${x}" cy="${y}" r="10"/>`
+          + `<text x="${x * 1.2}" y="${y * 1.17 + 5}" font-size="13" text-anchor="middle">${piFrac(d, 180)}</text></g>`;
+      }).join(''));
+    const spots = [...figure.querySelectorAll('.spot')];
+    const show = () => spots.forEach(s => s.setAttribute('aria-pressed', picks.has(+s.dataset.deg)));
+    const toggle = spot => {
+      const d = +spot.dataset.deg;
+      if (!picks.delete(d)) picks.add(d);
+      result.textContent = '';
+      show();
+    };
+    for (const spot of spots) {
+      spot.addEventListener('click', () => toggle(spot));
+      spot.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat) toggle(spot);
+      });
+    }
+    const start = () => {
+      let pick;
+      do pick = tools.pick(Math.random, ROUND_SPECS); while (pick === round);
+      round = pick;
+      solved = false;
+      picks.clear();
+      show();
+      el.querySelector('.prompt').textContent = round.prompt;
+      result.textContent = '';
+    };
+    check.addEventListener('click', () => {
+      const r = checkPicks(round, [...picks]);
+      if (r.ok && !solved) { score++; solved = true; }
+      el.querySelector('.score').textContent = `Solved: ${score}`;
+      result.textContent = r.message;
+    });
+    next.addEventListener('click', start);
+    start();
   }
 })();
 </script>

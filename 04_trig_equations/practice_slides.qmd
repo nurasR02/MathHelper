@@ -1,0 +1,32 @@
+---
+title: "Trigonometric equations and inequalities: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## General solutions
+
+::: {data-practice="general" data-set="equationSet"}
+:::
+
+## Solutions on an interval
+
+::: {data-practice="interval" data-set="equationSet"}
+:::
+
+## Inequalities
+
+::: {data-practice="inequality" data-set="equationSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="equationSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/equations.js"></script>
+<script src="../assets/practice.js"></script>
+```
