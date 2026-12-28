@@ -60,7 +60,7 @@ function corners(three) {
       else if (s * t < -1e-9) found.add(String(a.map((c, i) => +(c + (b[i] - c) * s / (s - t)).toFixed(6))));
     }
   }
-  return found.size;
+  return found;
 }
 const COUNT = { triangle: 3, quadrilateral: 4, pentagon: 5, hexagon: 6 };
 
@@ -95,7 +95,17 @@ const checks = {
       const ps = points(t);
       return t.startsWith('the vertex') ? ps[0] : ps[0].map((c, i) => (c + ps[1][i]) / 2);
     });
-    keyed(q, q.options.map(o => COUNT[o] === corners(three)), label);
+    keyed(q, q.options.map(o => COUNT[o] === corners(three).size), label);
+    // The points named in the solution are exactly where the plane meets the edges.
+    const named = q.solution[1].split(': ')[1].replace(/\.$/, '').split('; ').map(t => {
+      const ps = points(t);
+      if (ps.length === 1) return ps[0];
+      const part = t.match(/, (\d+)\/(\d+) of the way from/);
+      const k = part ? part[1] / part[2] : 0.5;
+      assert(part || t.startsWith('the midpoint of'), `${label} ${t}`);
+      return ps[0].map((c, i) => +(c + (ps[1][i] - c) * k).toFixed(6));
+    });
+    assert.deepStrictEqual(named.map(String).sort(), [...corners(three)].sort(), `${label} ${q.solution[1]}`);
     seen.add(q.options[q.answer]);
   },
 };
@@ -154,7 +164,7 @@ PLACES.forEach((_, place) => {
   for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) for (let k = 1; k < 10; k++) {
     const { three, corners: found } = cutCube(place, [i / 10, j / 10, k / 10]);
     // The same count from our own cut, in unit-cube coordinates.
-    assert.strictEqual(found.length, corners(three.map(p => p.map(v => (v + 1) / 2))), `place ${place} ${i} ${j} ${k}`);
+    assert.strictEqual(found.length, corners(three.map(p => p.map(v => (v + 1) / 2))).size, `place ${place} ${i} ${j} ${k}`);
     const { name } = shapeName(found);
     assert(name, `no name for ${found.length} corners`);
     names.add(`${place} ${name}`);

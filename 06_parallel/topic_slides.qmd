@@ -2,7 +2,7 @@
 title: "Parallel lines and planes"
 format:
   revealjs:
-    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Back: [Axioms of solid geometry](../10_axioms/topic_slides.html)"
 ---
 
 ## Contents
@@ -249,6 +249,7 @@ A₁C₁ ∥ AC and A₁B ∥ D₁C, so (A₁BC₁) ∥ (ACD₁).
 :::
 
 ```{=html}
+<style>@media (max-width:600px) and (orientation:portrait) { .reveal .footer { box-sizing:border-box; padding-inline:4em; } } .reveal .section-widget .ctl input[type=range] { block-size:44px; }</style>
 <script src="../assets/trig.js"></script>
 <script src="../assets/interact.js"></script>
 <script src="../assets/parallel.js"></script>

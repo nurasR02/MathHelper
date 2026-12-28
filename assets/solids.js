@@ -88,7 +88,7 @@
 
   // Makes the figure turn by dragging or arrow keys; a press that does not move is a tap.
   function turnable(el, draw, tap) {
-    const view = { yaw: -0.45, pitch: 0.4 };
+    const view = { yaw: -0.45, pitch: 0.6 };
     const turn = (dyaw, dpitch) => {
       view.yaw += dyaw;
       view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch + dpitch));

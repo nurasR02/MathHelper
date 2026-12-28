@@ -1342,10 +1342,7 @@ margin-right: 0; }
 <section id="properties" class="slide level2">
 <h2>Properties</h2>
 <div class="box">
-<p><span class="tag">Parallel lines</span> If one of two parallel lines is perpendicular to a plane, so is the other.</p>
-</div>
-<div class="box fragment">
-<p><span class="tag">The converse</span> Two lines perpendicular to the same plane are parallel.</p>
+<p><span class="tag">Parallel lines</span> If one of two parallel lines is perpendicular to a plane, so is the other. Conversely, two lines perpendicular to the same plane are parallel.</p>
 </div>
 <div class="box fragment">
 <p><span class="tag">Through a point</span> Through any point there passes exactly one line perpendicular to a given plane.</p>
@@ -1385,7 +1382,7 @@ margin-right: 0; }
 <p><span class="tag">Converse</span> If a line in the plane, through the foot of an oblique, is perpendicular to the oblique, it is perpendicular to its projection.</p>
 </div>
 <div class="box fragment">
-<p><span class="tag">Why</span> The line is perpendicular to PH and to one of HA, PA, two intersecting lines of the plane PHA. So it is perpendicular to the whole plane PHA.</p>
+<p><span class="tag">Why</span> The line is perpendicular to PH and to one of HA, PA, two intersecting lines of the plane PHA. So it is perpendicular to the whole plane PHA, and therefore to the other of HA, PA as well.</p>
 </div>
 </section>
 <section id="turn-the-line" class="slide level2">
@@ -1435,6 +1432,7 @@ margin-right: 0; }
 <div class="widget perpendicular-game" data-prevent-swipe="true">
 
 </div>
+<style>@media (max-width:600px) and (orientation:portrait) { .reveal .footer { box-sizing:border-box; padding-inline:4em; } }</style>
 <script>// Question generators for the trigonometry practice deck. Plain <script> or require().
 (function () {
   // mulberry32
@@ -1854,15 +1852,31 @@ margin-right: 0; }
     });
   }
 
+  // Where a point on an edge of the cube is, in words.
+  function placeOf(point) {
+    const same = (a, b) => zero(sub(a, b));
+    const vertex = Object.keys(CUBE).find(n => same(CUBE[n], point));
+    if (vertex) return `the vertex ${vertex}`;
+    for (const edge of EDGES) {
+      const [a, b] = ends(edge), t = dot(sub(point, a), sub(b, a)) / dot(sub(b, a), sub(b, a));
+      if (t < 0 || t > 1 || !same(along(a, b, t), point)) continue;
+      if (Math.abs(t - 0.5) < 1e-9) return `the midpoint of ${edge}`;
+      let d = 2;
+      while (Math.abs(t * d - Math.round(t * d)) > 1e-9) d++;
+      return `the point of ${edge}, ${Math.round(t * d)}/${d} of the way from ${names(edge)[0]}`;
+    }
+  }
+
   function cut(rand) {
     const count = +pick(rand, Object.keys(SHAPES));
     const { three } = pick(rand, allCuts()[count]);
     const right = SHAPES[count];
     const [p, q, r] = three.map(x => x.text);
+    const { corners } = allCuts()[count].find(c => c.three === three);
     return pack(rand, options(rand, right, [Object.values(SHAPES).filter(s => s !== right)]), {
       prompt: `${CUBE_TEXT} a plane passes through ${p}, ${q} and ${r}. What shape is the cross-section?`,
       solution: ['Join points that lie in one face; opposite faces are cut along parallel segments.',
-        `The plane meets the cube in a polygon with ${count} corners.`, `So the cross-section is a ${right}.`],
+        `The plane meets the edges of the cube at ${count} points: ${corners.map(placeOf).join('; ')}.`, `So the cross-section is a ${right}.`],
     });
   }
 
@@ -1964,7 +1978,7 @@ margin-right: 0; }
 
   // Makes the figure turn by dragging or arrow keys; a press that does not move is a tap.
   function turnable(el, draw, tap) {
-    const view = { yaw: -0.45, pitch: 0.4 };
+    const view = { yaw: -0.45, pitch: 0.6 };
     const turn = (dyaw, dpitch) => {
       view.yaw += dyaw;
       view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch + dpitch));
@@ -2336,8 +2350,10 @@ margin-right: 0; }
       const three = set.sets(at, 3).find(t => set.flatness(t) === 'plane');
       const polys = three && (kind === 'plane' || kind === 'none')
         ? [[section(VERTICES, EDGE_PAIRS, three).map(shift), ORANGE]] : [];
+      // Collinear picks: the segment between the two farthest apart covers them all.
+      const gap = ([a, b]) => Math.hypot(...set.sub(a, b));
       const far = picks.length > 1 && kind === 'line'
-        ? [[shift(at[0]), shift(at.reduce((a, b) => Math.hypot(...set.sub(b, at[0])) > Math.hypot(...set.sub(a, at[0])) ? b : a)), ORANGE, 5]] : [];
+        ? [[...set.sets(at, 2).reduce((a, b) => gap(b) > gap(a) ? b : a).map(shift), ORANGE, 5]] : [];
       return draw(view, 'Cube with the chosen points', { cube: true, polys, segs: far,
         dots: [...['K', 'O'].map(n => [shift(POINTS[n]), NAVY]), ...at.map(p => [shift(p), BLUE])],
         tags: ['K', 'O'].map(n => [shift(POINTS[n]), n]) });
@@ -2528,7 +2544,7 @@ margin-right: 0; }
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p><a href="../index.html">All topics</a> · <a href="practice_slides.html">Practice</a> · Next: <a href="../12_angles_distances/topic_slides.html">Angles</a></p>
+<p><a href="../index.html">All topics</a> · <a href="practice_slides.html">Practice</a> · Next: <a href="../12_angles_distances/topic_slides.html">Angles and distances</a></p>
 </div>
 </div></div>
 

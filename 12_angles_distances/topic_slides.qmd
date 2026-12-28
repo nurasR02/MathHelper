@@ -2,7 +2,7 @@
 title: "Angles and distances"
 format:
   revealjs:
-    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Back: [Right angles](../11_perpendicular/topic_slides.html)"
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Back: [Perpendicularity](../11_perpendicular/topic_slides.html)"
 ---
 
 ## Contents
@@ -52,7 +52,7 @@ Through any point draw lines parallel to both. The angle between these is the an
 
 ::: {.box}
 [Line and plane]{.tag}
-The angle between a line and its projection on the plane, from $0^\circ$ to $90^\circ$. It is $90^\circ$ for a perpendicular and $0^\circ$ for a parallel line.
+For a line not perpendicular to the plane, the angle between it and its projection; for a perpendicular it is $90^\circ$. From $0^\circ$ to $90^\circ$; $0^\circ$ for a line parallel to or lying in the plane.
 :::
 
 ::: {.box .good .fragment}
@@ -147,13 +147,13 @@ AB = 3, AD = 4, AA₁ = 12. Find the diagonal AC₁ and the distance from A₁ t
 
 ::: {.box}
 [Task]{.tag}
-SABCD has base side 6 and height SO = 4. Find the angle between a side face and the base, and the distance from O to that face.
+SABCD is a regular square pyramid with base side 6 and height SO = 4. Find the angle between a side face and the base, and the distance from O to that face.
 :::
 
 ::: {.incremental}
 1. Let $M$ be the middle of $BC$. Then $OM = 3$ and $SM = \sqrt{4^2 + 3^2} = 5$.
 2. $OM \perp BC$ and $SM \perp BC$, so the angle is $\angle SMO$, with $\tan = \frac43$.
-3. The height $OK$ of triangle $SOM$ is perpendicular to the face: $OK = \frac{4 \cdot 3}{5} = \frac{12}{5}$.
+3. Draw the height $OK$ of triangle $SOM$. $BC \perp (SOM)$, so $OK \perp BC$; also $OK \perp SM$. So $OK$ is perpendicular to the face: $OK = \frac{4 \cdot 3}{5} = \frac{12}{5}$.
 :::
 
 # Coordinates and vectors {#coords .section-slide}
@@ -164,7 +164,7 @@ A second method to check an answer.
 
 ::: {.box}
 [Distance]{.tag}
-$AB = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$
+$$AB = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$$
 :::
 
 ::: {.box .good .fragment}
@@ -195,6 +195,7 @@ $A_1B$ has direction $(1,0,-1)$, $B_1C$ has $(0,1,-1)$. So $\cos\varphi = \frac{
 :::
 
 ```{=html}
+<style>@media (max-width:600px) and (orientation:portrait) { .reveal .footer { box-sizing:border-box; padding-inline:4em; } }</style>
 <script src="../assets/trig.js"></script>
 <script src="../assets/interact.js"></script>
 <script src="../assets/parallel.js"></script>

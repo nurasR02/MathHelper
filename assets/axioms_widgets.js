@@ -88,8 +88,10 @@
       const three = set.sets(at, 3).find(t => set.flatness(t) === 'plane');
       const polys = three && (kind === 'plane' || kind === 'none')
         ? [[section(VERTICES, EDGE_PAIRS, three).map(shift), ORANGE]] : [];
+      // Collinear picks: the segment between the two farthest apart covers them all.
+      const gap = ([a, b]) => Math.hypot(...set.sub(a, b));
       const far = picks.length > 1 && kind === 'line'
-        ? [[shift(at[0]), shift(at.reduce((a, b) => Math.hypot(...set.sub(b, at[0])) > Math.hypot(...set.sub(a, at[0])) ? b : a)), ORANGE, 5]] : [];
+        ? [[...set.sets(at, 2).reduce((a, b) => gap(b) > gap(a) ? b : a).map(shift), ORANGE, 5]] : [];
       return draw(view, 'Cube with the chosen points', { cube: true, polys, segs: far,
         dots: [...['K', 'O'].map(n => [shift(POINTS[n]), NAVY]), ...at.map(p => [shift(p), BLUE])],
         tags: ['K', 'O'].map(n => [shift(POINTS[n]), n]) });

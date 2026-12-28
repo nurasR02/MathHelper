@@ -39,6 +39,7 @@ function run(set, names, check) {
     assert.strictEqual(new Set(q.options).size, 4, `${label} ${q.options}`);
     const text = [q.prompt, ...q.options, ...q.solution].join(' ');
     assert(!/NaN|undefined|null|Infinity/.test(text), `${label} ${text}`);
+    for (const [, n] of text.matchAll(/√(\d+)/g)) assert(!Number.isInteger(Math.sqrt(n)), `${label} unreduced root ${text}`);
     assert(q.solution.length >= 2 && q.solution.at(-1).endsWith(` ${q.options[q.answer]}.`), `${label} ${q.solution.at(-1)}`);
     check(q, name, label);
   };

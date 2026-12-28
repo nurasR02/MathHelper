@@ -1664,15 +1664,31 @@ margin-right: 0; }
     });
   }
 
+  // Where a point on an edge of the cube is, in words.
+  function placeOf(point) {
+    const same = (a, b) => zero(sub(a, b));
+    const vertex = Object.keys(CUBE).find(n => same(CUBE[n], point));
+    if (vertex) return `the vertex ${vertex}`;
+    for (const edge of EDGES) {
+      const [a, b] = ends(edge), t = dot(sub(point, a), sub(b, a)) / dot(sub(b, a), sub(b, a));
+      if (t < 0 || t > 1 || !same(along(a, b, t), point)) continue;
+      if (Math.abs(t - 0.5) < 1e-9) return `the midpoint of ${edge}`;
+      let d = 2;
+      while (Math.abs(t * d - Math.round(t * d)) > 1e-9) d++;
+      return `the point of ${edge}, ${Math.round(t * d)}/${d} of the way from ${names(edge)[0]}`;
+    }
+  }
+
   function cut(rand) {
     const count = +pick(rand, Object.keys(SHAPES));
     const { three } = pick(rand, allCuts()[count]);
     const right = SHAPES[count];
     const [p, q, r] = three.map(x => x.text);
+    const { corners } = allCuts()[count].find(c => c.three === three);
     return pack(rand, options(rand, right, [Object.values(SHAPES).filter(s => s !== right)]), {
       prompt: `${CUBE_TEXT} a plane passes through ${p}, ${q} and ${r}. What shape is the cross-section?`,
       solution: ['Join points that lie in one face; opposite faces are cut along parallel segments.',
-        `The plane meets the cube in a polygon with ${count} corners.`, `So the cross-section is a ${right}.`],
+        `The plane meets the edges of the cube at ${count} points: ${corners.map(placeOf).join('; ')}.`, `So the cross-section is a ${right}.`],
     });
   }
 

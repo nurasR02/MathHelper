@@ -57,7 +57,7 @@
       `In the regular square pyramid SABCD the base side is ${2 * k} and the height is ${h}. Find the angle between the ${part} and the base.`,
       [part === 'edge SA' ? `The projection of SA is OA, half the diagonal: OA = ${foot}.`
         : `Let M be the middle of BC: OM ⟂ BC and SM ⟂ BC, so ∠SMO is the linear angle, with OM = ${foot}.`,
-      `tan φ = SO / ${part === 'edge SA' ? 'OA' : 'OM'} = ${h} / ${foot}.`], 'angle');
+      `tan φ = SO / ${part === 'edge SA' ? 'OA' : 'OM'} = (${h}) : (${foot}).`], 'angle');
   }
 
   // Options for a length or cosine given by its square p/q; slips are other squares.

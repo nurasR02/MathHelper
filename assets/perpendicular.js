@@ -8,6 +8,7 @@
 
   // √(p/q) in lowest terms, such as 5√2, √3/2 or 12/5.
   function root(p, q = 1) {
+    if (!p) return '0';
     let inside = p * q, out = 1, under = q;
     for (let k = 2; k * k <= inside; k++) while (inside % (k * k) === 0) { inside /= k * k; out *= k; }
     for (let k = 2; k <= Math.min(out, under); k++) while (out % k === 0 && under % k === 0) { out /= k; under /= k; }

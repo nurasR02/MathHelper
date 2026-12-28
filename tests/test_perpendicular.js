@@ -39,6 +39,7 @@ run(set, ['plane', 'oblique', 'dihedral'], (q, name, label) => {
 for (const k of ['PH', 'PA', 'HA', '30°', '45°', '60°', '90°']) assert(seen.has(k), 'never ' + k);
 assert(browser(['trig.js', 'parallel.js', 'axioms.js', 'perpendicular.js']).perpendicularSet.makeQuiz);
 assert.strictEqual(set.root(50), '5√2');
+assert.strictEqual(set.root(0, 90), '0');
 assert.strictEqual(set.root(3, 4), '√3/2');
 assert.strictEqual(set.root(144, 25), '12/5');
 

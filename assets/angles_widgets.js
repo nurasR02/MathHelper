@@ -5,13 +5,20 @@
   const { sub, dot, len, LINES } = node ? require('./axioms.js') : window.axiomSet;
   const degrees = cos => Math.round(Math.acos(Math.min(1, Math.abs(cos))) * 180 / Math.PI);
   const direction = l => sub(...names(l).map(n => CUBE[n]));
-  const between = (a, b) => degrees(dot(direction(a), direction(b)) / len(direction(a)) / len(direction(b)));
+  const cosine = (a, b) => dot(direction(a), direction(b)) / len(direction(a)) / len(direction(b));
+  const between = (a, b) => degrees(cosine(a, b));
+  // "≈" before a rounded angle.
+  const shown = cos => {
+    const exact = Math.acos(Math.min(1, Math.abs(cos))) * 180 / Math.PI;
+    return `${Math.abs(exact - Math.round(exact)) < 1e-6 ? '' : '≈'}${degrees(cos)}°`;
+  };
 
   // A point above the line y = 0, and the segment from it to the point x of the line.
   const P = [1, 4];
   const foot = x => {
     const length = Math.hypot(P[0] - x, P[1]);
-    return { length, angle: degrees((P[0] - x) / length) };
+    const cos = (P[0] - x) / length;
+    return { length, angle: degrees(cos), shown: shown(cos) };
   };
   // X on A₁B and Y on B₁C in the unit cube.
   function skew(t, s) {
@@ -38,7 +45,7 @@
     const update = () => {
       const [a, b] = lists.map(l => l.value);
       readout.textContent = a === b ? 'The same line twice: choose two different lines.'
-        : `${a} and ${b}: ${relate(a, b).kind}, angle ${between(a, b)}°.`;
+        : `${a} and ${b}: ${relate(a, b).kind}, angle ${shown(cosine(a, b))}.`;
       redraw();
     };
     lists.forEach(l => l.addEventListener('change', update));
@@ -56,12 +63,12 @@
       set: v => { x = v; redraw(); }, at: px => px / 24,
     });
     function redraw() {
-      const { length, angle } = foot(x), best = x === P[0], color = best ? GREEN : ORANGE;
+      const { length, shown: angle } = foot(x), best = x === P[0], color = best ? GREEN : ORANGE;
       figure.innerHTML = svg('A point, a line and a segment between them', `<path d="M-150,60H150" stroke="${NAVY}" stroke-width="4"/>`
         + `<path d="M${at(P[0])},${60 - at(P[1])}L${at(x)},60" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`
         + `<circle cx="${at(P[0])}" cy="${60 - at(P[1])}" r="7" fill="${BLUE}"/><circle cx="${at(x)}" cy="60" r="14" fill="${color}"/>`
         + texts(label({ x: at(P[0]), y: 40 - at(P[1]) }, 'P') + label({ x: at(x), y: 90 }, 'X') + label({ x: 140, y: 45 }, 'a')));
-      readout.textContent = `PX = ${length.toFixed(2)}, angle with a = ${angle}°.`
+      readout.textContent = `PX = ${length.toFixed(2)}, angle with a = ${angle}.`
         + (best ? ' Shortest: PX ⟂ a. This is the distance.' : ' Drag X to make PX shorter.');
       sync();
     }

@@ -2,7 +2,7 @@
 title: "Axioms of solid geometry"
 format:
   revealjs:
-    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Next: [Parallel lines](../06_parallel/topic_slides.html)"
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Next: [Parallel lines and planes](../06_parallel/topic_slides.html)"
 ---
 
 ## Contents
@@ -190,6 +190,7 @@ In the cube ABCDA₁B₁C₁D₁, the points A and C₁ lie in both (ABC₁) and
 :::
 
 ```{=html}
+<style>@media (max-width:600px) and (orientation:portrait) { .reveal .footer { box-sizing:border-box; padding-inline:4em; } }</style>
 <script src="../assets/trig.js"></script>
 <script src="../assets/interact.js"></script>
 <script src="../assets/parallel.js"></script>

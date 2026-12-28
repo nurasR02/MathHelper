@@ -2,7 +2,7 @@
 title: "Perpendicularity"
 format:
   revealjs:
-    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Next: [Angles](../12_angles_distances/topic_slides.html)"
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Next: [Angles and distances](../12_angles_distances/topic_slides.html)"
 ---
 
 ## Contents
@@ -81,12 +81,7 @@ One line is not enough, and neither are two parallel lines.
 
 ::: {.box}
 [Parallel lines]{.tag}
-If one of two parallel lines is perpendicular to a plane, so is the other.
-:::
-
-::: {.box .fragment}
-[The converse]{.tag}
-Two lines perpendicular to the same plane are parallel.
+If one of two parallel lines is perpendicular to a plane, so is the other. Conversely, two lines perpendicular to the same plane are parallel.
 :::
 
 ::: {.box .fragment}
@@ -138,7 +133,7 @@ If a line in the plane, through the foot of an oblique, is perpendicular to the 
 
 ::: {.box .fragment}
 [Why]{.tag}
-The line is perpendicular to PH and to one of HA, PA, two intersecting lines of the plane PHA. So it is perpendicular to the whole plane PHA.
+The line is perpendicular to PH and to one of HA, PA, two intersecting lines of the plane PHA. So it is perpendicular to the whole plane PHA, and therefore to the other of HA, PA as well.
 :::
 
 ## Turn the line
@@ -200,6 +195,7 @@ In perpendicular planes, a line lying in one and perpendicular to their common l
 :::
 
 ```{=html}
+<style>@media (max-width:600px) and (orientation:portrait) { .reveal .footer { box-sizing:border-box; padding-inline:4em; } }</style>
 <script src="../assets/trig.js"></script>
 <script src="../assets/interact.js"></script>
 <script src="../assets/parallel.js"></script>

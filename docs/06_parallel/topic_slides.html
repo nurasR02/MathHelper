@@ -1472,6 +1472,7 @@ margin-right: 0; }
 <div class="figure"></div>
 <div class="readout" aria-live="polite"></div>
 </div>
+<style>@media (max-width:600px) and (orientation:portrait) { .reveal .footer { box-sizing:border-box; padding-inline:4em; } } .reveal .section-widget .ctl input[type=range] { block-size:44px; }</style>
 <script>// Question generators for the trigonometry practice deck. Plain <script> or require().
 (function () {
   // mulberry32
@@ -1891,15 +1892,31 @@ margin-right: 0; }
     });
   }
 
+  // Where a point on an edge of the cube is, in words.
+  function placeOf(point) {
+    const same = (a, b) => zero(sub(a, b));
+    const vertex = Object.keys(CUBE).find(n => same(CUBE[n], point));
+    if (vertex) return `the vertex ${vertex}`;
+    for (const edge of EDGES) {
+      const [a, b] = ends(edge), t = dot(sub(point, a), sub(b, a)) / dot(sub(b, a), sub(b, a));
+      if (t < 0 || t > 1 || !same(along(a, b, t), point)) continue;
+      if (Math.abs(t - 0.5) < 1e-9) return `the midpoint of ${edge}`;
+      let d = 2;
+      while (Math.abs(t * d - Math.round(t * d)) > 1e-9) d++;
+      return `the point of ${edge}, ${Math.round(t * d)}/${d} of the way from ${names(edge)[0]}`;
+    }
+  }
+
   function cut(rand) {
     const count = +pick(rand, Object.keys(SHAPES));
     const { three } = pick(rand, allCuts()[count]);
     const right = SHAPES[count];
     const [p, q, r] = three.map(x => x.text);
+    const { corners } = allCuts()[count].find(c => c.three === three);
     return pack(rand, options(rand, right, [Object.values(SHAPES).filter(s => s !== right)]), {
       prompt: `${CUBE_TEXT} a plane passes through ${p}, ${q} and ${r}. What shape is the cross-section?`,
       solution: ['Join points that lie in one face; opposite faces are cut along parallel segments.',
-        `The plane meets the cube in a polygon with ${count} corners.`, `So the cross-section is a ${right}.`],
+        `The plane meets the edges of the cube at ${count} points: ${corners.map(placeOf).join('; ')}.`, `So the cross-section is a ${right}.`],
     });
   }
 
@@ -2001,7 +2018,7 @@ margin-right: 0; }
 
   // Makes the figure turn by dragging or arrow keys; a press that does not move is a tap.
   function turnable(el, draw, tap) {
-    const view = { yaw: -0.45, pitch: 0.4 };
+    const view = { yaw: -0.45, pitch: 0.6 };
     const turn = (dyaw, dpitch) => {
       view.yaw += dyaw;
       view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch + dpitch));
@@ -2178,7 +2195,7 @@ margin-right: 0; }
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p><a href="../index.html">All topics</a> · <a href="practice_slides.html">Practice</a></p>
+<p><a href="../index.html">All topics</a> · <a href="practice_slides.html">Practice</a> · Back: <a href="../10_axioms/topic_slides.html">Axioms of solid geometry</a></p>
 </div>
 </div></div>
 
