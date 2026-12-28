@@ -1,0 +1,34 @@
+---
+title: "Perpendicularity: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Perpendicular to a plane
+
+::: {data-practice="plane" data-set="perpendicularSet"}
+:::
+
+## Perpendicular and oblique
+
+::: {data-practice="oblique" data-set="perpendicularSet"}
+:::
+
+## Dihedral angle
+
+::: {data-practice="dihedral" data-set="perpendicularSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="perpendicularSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/axioms.js"></script>
+<script src="../assets/perpendicular.js"></script>
+<script src="../assets/practice.js"></script>
+```

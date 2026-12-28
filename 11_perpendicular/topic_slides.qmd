@@ -1,0 +1,210 @@
+---
+title: "Perpendicularity"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Next: [Angles](../12_angles_distances/topic_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Perpendicular lines](#lines)
+:::
+::: {.box}
+[2. A line and a plane](#line-plane)
+:::
+::: {.box}
+[3. Perpendicular and oblique](#oblique)
+:::
+::: {.box}
+[4. Three perpendiculars](#three)
+:::
+::: {.box}
+[5. Dihedral angles and planes](#dihedral)
+:::
+::::
+
+# Perpendicular lines {#lines .section-slide}
+
+They need not even meet.
+
+## In space
+
+::: {.box}
+[Definition]{.tag}
+Two lines are perpendicular if the angle between them is $90^\circ$. For skew lines, measure the angle between intersecting lines parallel to them.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+In the cube ABCDA₁B₁C₁D₁: AB ⟂ AD (they meet) and AB ⟂ CC₁ (they are skew).
+:::
+
+::: {.box .key .fragment}
+[Theorem]{.tag}
+If one of two parallel lines is perpendicular to a third line, so is the other.
+:::
+
+# A line and a plane {#line-plane .section-slide}
+
+Upright, with no lean in any direction.
+
+## Definition and test
+
+::: {.box}
+[Definition]{.tag}
+A line is perpendicular to a plane if it is perpendicular to **every** line in the plane.
+:::
+
+::: {.box .key .fragment}
+[Test]{.tag}
+If a line is perpendicular to **two intersecting** lines of a plane, it is perpendicular to the plane.
+:::
+
+::: {.box .warn .fragment}
+[Warning]{.tag}
+One line is not enough, and neither are two parallel lines.
+:::
+
+## Tilt until perpendicular
+
+::: {.widget .solid-widget .tilt-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Lean towards a <input type="range" min="-60" max="60" step="5" value="0"></label><label>Lean towards b <input type="range" min="-60" max="60" step="5" value="30"></label><label><input type="checkbox" style="inline-size:42px"> Show line b</label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Properties
+
+::: {.box}
+[Parallel lines]{.tag}
+If one of two parallel lines is perpendicular to a plane, so is the other.
+:::
+
+::: {.box .fragment}
+[The converse]{.tag}
+Two lines perpendicular to the same plane are parallel.
+:::
+
+::: {.box .fragment}
+[Through a point]{.tag}
+Through any point there passes exactly one line perpendicular to a given plane.
+:::
+
+::: {.box .fragment}
+[Parallel planes]{.tag}
+A line perpendicular to one of two parallel planes is perpendicular to the other.
+:::
+
+# Perpendicular and oblique {#oblique .section-slide}
+
+Two ways down to a plane.
+
+## Three segments
+
+::: {.box}
+[Perpendicular]{.tag}
+From a point P outside the plane, PH is perpendicular to the plane. H is its foot.
+:::
+
+::: {.box .good .fragment}
+[Oblique and projection]{.tag}
+A segment PA to another point A of the plane is an oblique. HA is its projection, and PA² = PH² + HA².
+:::
+
+::: {.box .key .fragment}
+[Comparing]{.tag}
+From one point: the perpendicular is shorter than every oblique; equal obliques have equal projections; the longer oblique has the longer projection.
+:::
+
+# Three perpendiculars {#three .section-slide}
+
+A right angle that carries over.
+
+## The theorem
+
+::: {.box .key}
+[Theorem]{.tag}
+If a line **in the plane**, through the foot of an oblique, is perpendicular to the projection of the oblique, it is perpendicular to the oblique.
+:::
+
+::: {.box .good .fragment}
+[Converse]{.tag}
+If a line in the plane, through the foot of an oblique, is perpendicular to the oblique, it is perpendicular to its projection.
+:::
+
+::: {.box .fragment}
+[Why]{.tag}
+The line is perpendicular to PH and to one of HA, PA, two intersecting lines of the plane PHA. So it is perpendicular to the whole plane PHA.
+:::
+
+## Turn the line
+
+::: {.widget .solid-widget .three-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Turn line m <input type="range" min="0" max="180" step="5" value="40"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+# Dihedral angles and planes {#dihedral .section-slide}
+
+Measuring the opening between two faces.
+
+## Dihedral angle
+
+::: {.box}
+[Definition]{.tag}
+Two half-planes with a common edge form a dihedral angle.
+:::
+
+::: {.box .key .fragment}
+[Linear angle]{.tag}
+Take a point on the edge and draw, in each face, a ray perpendicular to the edge. The angle between the rays measures the dihedral angle, the same at every point.
+:::
+
+## Open and close it
+
+::: {.widget .solid-widget .dihedral-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Open <input type="range" min="0" max="180" step="5" value="60"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Perpendicular planes
+
+::: {.box}
+[Definition]{.tag}
+Two intersecting planes are perpendicular if the angle between them is $90^\circ$.
+:::
+
+::: {.box .key .fragment}
+[Test]{.tag}
+If a plane contains a line perpendicular to another plane, the two planes are perpendicular.
+:::
+
+::: {.box .good .fragment}
+[Property]{.tag}
+In perpendicular planes, a line lying in one and perpendicular to their common line is perpendicular to the other.
+:::
+
+## Decide
+
+::: {.widget .perpendicular-game data-prevent-swipe="true"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/solids.js"></script>
+<script src="../assets/axioms.js"></script>
+<script src="../assets/axioms_widgets.js"></script>
+<script src="../assets/perpendicular_widgets.js"></script>
+```
