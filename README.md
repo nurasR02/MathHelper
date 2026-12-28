@@ -1,5 +1,7 @@
 # MathHelper
 
+**Open the site: https://mathhelper-nu.vercel.app**
+
 Grade 10 mathematics: lesson and practice slides.
 
 ## Build
