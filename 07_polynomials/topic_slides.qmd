@@ -1,0 +1,266 @@
+---
+title: "Polynomials"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Terms, degree, operations](#terms)
+:::
+::: {.box}
+[2. Division and Horner's scheme](#division)
+:::
+::: {.box}
+[3. Roots and factors](#roots)
+:::
+::: {.box}
+[4. Vieta's formulas](#vieta)
+:::
+::: {.box}
+[5. Sign and inequalities](#sign)
+:::
+::::
+
+# Terms, degree, operations {#terms .section-slide}
+
+The building blocks.
+
+## Polynomial
+
+::: {.box .key}
+[Definition]{.tag}
+$$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad a_n \ne 0$$
+
+$n$ is the **degree**, $a_n$ the leading coefficient, $a_0$ the constant term.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$2x^4 - 5x + 7$ has degree $4$, leading coefficient $2$, constant term $7$.
+:::
+
+::: {.box .warn .fragment}
+[The zero polynomial]{.tag}
+The polynomial $0$ is given no degree.
+:::
+
+## Adding and multiplying
+
+::: {.box}
+[Add]{.tag}
+Combine like terms: $(x^2 + 3x) + (2x^2 - 5) = 3x^2 + 3x - 5$.
+:::
+
+::: {.box .fragment}
+[Multiply]{.tag}
+Every term by every term:
+
+$(x + 2)(x^2 - 3x + 1) = x^3 - x^2 - 5x + 2$
+:::
+
+::: {.box .key .fragment}
+[Degree of a product]{.tag}
+For non-zero $P$ and $Q$: $\deg(PQ) = \deg P + \deg Q$.
+:::
+
+# Division and Horner's scheme {#division .section-slide}
+
+Quotient and remainder.
+
+## Division with remainder
+
+::: {.box .key}
+[Theorem]{.tag}
+For polynomials $P$ and $D \ne 0$ there is exactly one pair $Q$, $R$ with
+
+$$P = D \cdot Q + R,$$
+
+where $R = 0$ or $\deg R < \deg D$.
+:::
+
+## Long division
+
+Divide $x^3 - 4x^2 + 2x + 5$ by $x - 3$.
+
+::: {.incremental}
+1. $x^3 : x = x^2$. Subtract $x^2(x - 3)$: left $-x^2 + 2x + 5$.
+2. $-x^2 : x = -x$. Subtract $-x(x - 3)$: left $-x + 5$.
+3. $-x : x = -1$. Subtract $-(x - 3)$: left $2$.
+4. $Q = x^2 - x - 1$, $R = 2$.
+:::
+
+## Horner's scheme
+
+::: {.widget .horner-widget data-prevent-swipe="true"}
+```{=html}
+<p class="prompt"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Next step</button><button type="button">Start again</button><button type="button">Another example</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+For division by $x - c$. Write $0$ for every missing power.
+:::
+
+# Roots and factors {#roots .section-slide}
+
+A root gives a factor.
+
+## Remainder and factor theorems
+
+::: {.box .key}
+[Remainder theorem]{.tag}
+The remainder of $P(x)$ divided by $x - c$ equals $P(c)$.
+:::
+
+::: {.box .good .fragment}
+[Factor theorem]{.tag}
+$x - c$ is a factor of $P(x)$ if and only if $P(c) = 0$.
+:::
+
+::: {.box .fragment}
+[How many roots]{.tag}
+A non-zero polynomial of degree $n$ has at most $n$ real roots.
+:::
+
+## Where to look for roots
+
+::: {.box .key}
+[Rational root theorem]{.tag}
+Let $P$ have **integer** coefficients, $a_n \ne 0$, $a_0 \ne 0$. If $\dfrac{p}{q}$ in lowest terms is a root, then $p$ divides $a_0$ and $q$ divides $a_n$.
+:::
+
+::: {.box .good .fragment}
+[Integer roots]{.tag}
+An integer root must divide the constant term $a_0$.
+:::
+
+## Game: root hunt
+
+::: {.widget .search-widget data-prevent-swipe="true"}
+```{=html}
+<p class="prompt"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button" class="next">Another polynomial</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Factoring
+
+::: {.box .good}
+[Example]{.tag}
+$P(x) = x^3 - 2x^2 - 5x + 6$. Since $P(1) = 0$, divide by $x - 1$:
+
+$P(x) = (x - 1)(x^2 - x - 6)$ $= (x - 1)(x + 2)(x - 3)$
+:::
+
+::: {.box .fragment}
+[Grouping]{.tag}
+$x^3 + 2x^2 - 9x - 18 = x^2(x + 2) - 9(x + 2)$ $= (x + 2)(x - 3)(x + 3)$
+:::
+
+# Vieta's formulas {#vieta .section-slide}
+
+Roots and coefficients.
+
+## Quadratic
+
+::: {.box .key}
+[Two roots]{.tag}
+
+If $ax^2 + bx + c$, $a \ne 0$, has roots $x_1$, $x_2$ (a double root counted twice):
+
+$$x_1 + x_2 = -\dfrac{b}{a}, \qquad x_1 x_2 = \dfrac{c}{a}$$
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$x^2 - 7x + 10$: sum $7$, product $10$, so the roots are $2$ and $5$.
+:::
+
+## Cubic
+
+::: {.box .key}
+[Three roots]{.tag}
+If $ax^3 + bx^2 + cx + d$, $a \ne 0$, has roots $x_1$, $x_2$, $x_3$ (counted with multiplicity):
+
+$$x_1 + x_2 + x_3 = -\dfrac{b}{a}$$
+$$x_1 x_2 + x_1 x_3 + x_2 x_3 = \dfrac{c}{a}$$
+$$x_1 x_2 x_3 = -\dfrac{d}{a}$$
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$x^3 - 6x^2 + 11x - 6$ has roots $1, 2, 3$: sum $6$, pairs $11$, product $6$.
+:::
+
+# Sign and inequalities {#sign .section-slide}
+
+The interval method.
+
+## Interval method
+
+For $P(x) > 0$ or $P(x) < 0$:
+
+::: {.incremental}
+1. Factor $P$ and mark its real zeros on a number line.
+2. Between neighbouring zeros the sign cannot change: find it on each interval.
+3. At a zero of **odd** multiplicity the sign changes; at **even** multiplicity it does not.
+4. Take the intervals with the sign you need.
+:::
+
+## Drag the roots
+
+::: {.widget .roots-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="ctl"><button type="button" data-root="0">Root 1</button><button type="button" data-root="1">Root 2</button><button type="button" data-root="2">Root 3</button><button type="button" data-flip>Flip the sign</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.5em; text-align:center"}
+Drag a root, or use the arrow keys. Put two roots together and watch the sign.
+:::
+
+## Example
+
+::: {.box .good}
+[Solve]{.tag}
+$(x + 2)(x - 1)^2(x - 4) < 0$
+:::
+
+::: {.incremental}
+- Zeros $-2$, $1$ (double), $4$.
+- Signs from left to right: $+, -, -, +$.
+- Answer: $(-2, 1) \cup (1, 4)$.
+:::
+
+::: {.box .fragment}
+[Next]{.tag}
+Polynomials are the easiest functions to [differentiate](../05_derivative/topic_slides.html).
+:::
+
+```{=html}
+<style>
+/* polynomial widgets */
+.reveal .roots-widget .figure { width:100%; }
+.reveal .roots-widget svg { width:100%; height:auto; max-height:380px; }
+.reveal table.horner { margin:.3em auto; font-size:1em; }
+.reveal table.horner :is(td, th) { min-inline-size:2.4em; height:1.5em; text-align:center; border:1px solid #cbd5e0; }
+.reveal table.horner tr.sum td { border-top:3px solid var(--navy); }
+.reveal table.horner td.now { background:var(--orange-soft); outline:3px solid var(--orange); outline-offset:-3px; }
+.reveal .search-widget .figure { display:flex; flex-wrap:wrap; justify-content:center; gap:.4em; margin-block:.5em; }
+.reveal .search-widget .figure button { min-inline-size:3.6em; }
+</style>
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/polynomials_widgets.js"></script>
+```

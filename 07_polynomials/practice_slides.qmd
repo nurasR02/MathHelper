@@ -1,0 +1,32 @@
+---
+title: "Polynomials: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Divide by x − c
+
+::: {data-practice="divide" data-set="polynomialSet"}
+:::
+
+## Find the roots
+
+::: {data-practice="roots" data-set="polynomialSet"}
+:::
+
+## Interval method
+
+::: {data-practice="inequality" data-set="polynomialSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="polynomialSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/polynomials.js"></script>
+<script src="../assets/practice.js"></script>
+```
