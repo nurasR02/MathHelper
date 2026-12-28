@@ -2,7 +2,7 @@ project:
   type: default
   output-dir: docs
   render:
-    - "0*/*.qmd"
+    - "[01]*/*.qmd"
 
 format:
   revealjs:
