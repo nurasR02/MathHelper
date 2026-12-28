@@ -247,7 +247,7 @@
       const ts = sliders.map(s => +s.value), { name, pairs } = shapeName(cutCube(place, ts).corners);
       sliders.forEach((s, i) => s.setAttribute('aria-valuetext', `${'MNK'[i]} on ${PLACES[place][i]}, ${ts[i]} of the way`));
       readout.innerHTML = `M on ${PLACES[place][0]}, N on ${PLACES[place][1]}, K on ${PLACES[place][2]} &emsp; `
-        + `<b style="color:${ORANGE}">Cross-section: ${name}</b>`
+        + `<b style="color:${ORANGE};white-space:nowrap">Cross-section: ${name}</b>`
         + (pairs ? ` &emsp; ${pairs} pair${pairs > 1 ? 's' : ''} of parallel sides` : '');
     };
     sliders.forEach(s => s.addEventListener('input', update));

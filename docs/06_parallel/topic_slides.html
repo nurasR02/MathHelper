@@ -1323,7 +1323,7 @@ margin-right: 0; }
 <p><span class="tag">Theorem</span> Two lines that are both parallel to a third line are parallel to each other.</p>
 </div>
 <div class="box key fragment">
-<p><span class="tag">Test for skew lines</span> If one line lies in a plane, and the other meets that plane at a point not on the first line, the lines are skew.</p>
+<p><span class="tag">Test for skew lines</span> If one line lies in a plane, and the other <strong>crosses</strong> that plane at a single point not on the first line, the lines are skew.</p>
 </div>
 </section>
 <section id="choose-two-edges" class="slide level2">
@@ -1395,7 +1395,7 @@ margin-right: 0; }
 <p><span class="tag">Example</span> In the cube: BD ∥ B₁D₁ and A₁B ∥ D₁C, so (A₁BD) ∥ (CB₁D₁).</p>
 </div>
 <div class="box warn fragment">
-<p><span class="tag">Warning</span> Two <strong>parallel</strong> lines are not enough: both can run along the line where the planes meet.</p>
+<p><span class="tag">Warning</span> Two <strong>parallel</strong> lines are not enough: both can be parallel to the line where the planes meet.</p>
 </div>
 </section>
 <section id="properties" class="slide level2">
@@ -1418,10 +1418,10 @@ margin-right: 0; }
 <section id="definitions" class="slide level2">
 <h2>Definitions</h2>
 <div class="box">
-<p><span class="tag">Tetrahedron</span> A surface made of four triangles: 4 vertices, 6 edges. Opposite edges lie on skew lines.</p>
+<p><span class="tag">Tetrahedron</span> A surface made of the four triangles that join four points not in one plane: 4 vertices, 6 edges. Opposite edges lie on skew lines.</p>
 </div>
 <div class="box good fragment">
-<p><span class="tag">Parallelepiped</span> A surface made of six parallelograms: 8 vertices, 12 edges.</p>
+<p><span class="tag">Parallelepiped</span> Two equal parallelograms in parallel planes, joined by four more parallelograms: 8 vertices, 12 edges.</p>
 </div>
 <div class="box key fragment">
 <p><span class="tag">Properties of a parallelepiped</span> Opposite faces are parallel and equal. The four diagonals meet at one point, which halves each of them.</p>
@@ -2160,7 +2160,7 @@ margin-right: 0; }
       const ts = sliders.map(s => +s.value), { name, pairs } = shapeName(cutCube(place, ts).corners);
       sliders.forEach((s, i) => s.setAttribute('aria-valuetext', `${'MNK'[i]} on ${PLACES[place][i]}, ${ts[i]} of the way`));
       readout.innerHTML = `M on ${PLACES[place][0]}, N on ${PLACES[place][1]}, K on ${PLACES[place][2]} &emsp; `
-        + `<b style="color:${ORANGE}">Cross-section: ${name}</b>`
+        + `<b style="color:${ORANGE};white-space:nowrap">Cross-section: ${name}</b>`
         + (pairs ? ` &emsp; ${pairs} pair${pairs > 1 ? 's' : ''} of parallel sides` : '');
     };
     sliders.forEach(s => s.addEventListener('input', update));
