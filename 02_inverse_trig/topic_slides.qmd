@@ -55,6 +55,20 @@ $\arcsin\,a$ is also written $\sin^{-1}\,a$. It does **not** mean $\dfrac{1}{\si
 Domain $[-1, 1]$. Range $\left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$. Increasing and odd. Zero at $x = 0$. It is the graph of $\sin\,x$ on that interval, reflected in the line $y = x$.
 :::
 
+## Mirror in y = x
+
+::: {.widget .mirror-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" aria-pressed="false">Mirror in y = x</button></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.6em; text-align:center"}
+Drag the point along the curve (or use the arrow keys), then reveal the mirror.
+:::
+
 # Arccosine {.section-slide}
 
 Going back from a cosine to an angle.
@@ -156,6 +170,17 @@ Domain all real $x$. Range $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$. Incre
 | $1$ | $\pi/4$ |
 | $\sqrt3$ | $\pi/3$ |
 
+## Game: find the angle
+
+::: {.widget .angle-game data-game="inverse" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt" aria-live="polite"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Check</button><button type="button">Next angle</button><span class="score">Solved: 0</span></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
 # Identities {.section-slide}
 
 Rules that save work.
@@ -226,5 +251,6 @@ Find $\cos\left(\arcsin\left(-\dfrac35\right)\right)$.
 
 ```{=html}
 <script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
 <script src="../assets/widgets.js"></script>
 ```

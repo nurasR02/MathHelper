@@ -120,3 +120,23 @@ assert.deepStrictEqual(circleValues(180), { sin: '0.000', cos: '−1.000', tan: 
 assert.deepStrictEqual(waveFacts(-2, 0.5, 2, 1), { amplitude: '2', period: '4π', shift: '2π/3 left', range: '[−1, 3]' });
 assert.deepStrictEqual(waveFacts(3, 2, -2, -1), { amplitude: '3', period: 'π', shift: 'π/6 right', range: '[−4, 2]' });
 console.log('widget readouts ok');
+
+// Lesson widget interactions.
+const { angleAt, traceText, ROUNDS, checkAngle } = require('../assets/widgets.js');
+const { toView } = require('../assets/interact.js');
+for (let deg = 0; deg < 360; deg += 5) {
+  const t = deg * Math.PI / 180;
+  assert(Math.abs(angleAt(Math.cos(t), -Math.sin(t)) - deg) < 1e-9, 'angleAt ' + deg);
+}
+assert.strictEqual(traceText(30), 'θ = 30° (0.524 rad) · sin θ = 0.500');
+assert.strictEqual(traceText(360), 'θ = 360° (6.283 rad) · sin θ = 0.000');
+for (const r of ROUNDS.radians) {
+  assert(near(num(r.prompt.match(/θ = (.+)\.$/)[1]) * 180 / Math.PI, r.deg), r.prompt);
+  // The point only reports 0..359 or its negative; both name the same place.
+  assert(checkAngle(r, (r.deg + 360) % 360).ok && checkAngle(r, r.deg).ok, r.prompt);
+  assert(!checkAngle(r, r.deg + 15).ok, r.prompt);
+}
+// A 400×200 viewBox drawn in an 800×800 box is centred with bars above and below.
+assert.deepStrictEqual(toView({ left: 10, top: 20, width: 800, height: 800 }, { x: -200, y: -100, width: 400, height: 200 }, 410, 420), [0, 0]);
+console.log('trig widget interactions ok');
+assert.strictEqual(checkAngle(ROUNDS.radians.find(r => r.deg === -30), -30).message, '✓ Correct: −π/6 = −30°.');
