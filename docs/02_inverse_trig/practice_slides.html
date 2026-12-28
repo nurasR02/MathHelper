@@ -1605,12 +1605,13 @@ margin-right: 0; }
   function setup(root) {
     root.classList.add('quiz');
     root.setAttribute('data-prevent-swipe', 'true');
-    // Reveal uses Space to change slides; on a button it must press the button.
+    // Reveal changes slides on Space and arrows; on a button they must not.
     root.addEventListener('keydown', e => {
-      if (!e.target.matches('button, [tabindex]') || (e.key !== ' ' && e.key !== 'Enter')) return;
+      const press = e.key === ' ' || e.key === 'Enter';
+      if (!e.target.matches('button, [tabindex]') || !(press || e.key.startsWith('Arrow'))) return;
       e.stopPropagation();
       // A held key must not press whatever button gets focus next.
-      if (e.repeat) e.preventDefault();
+      if (press && e.repeat) e.preventDefault();
     });
   }
 
@@ -2811,7 +2812,7 @@ window.QuartoSupport = function () {
       // Full list of configuration options available at:
       // https://revealjs.com/config/
       Reveal.initialize({
-'controlsAuto': true,
+'controlsAuto': false,
 'previewLinksAuto': false,
 'pdfSeparateFragments': false,
 'autoAnimateEasing': "ease",
@@ -2822,7 +2823,7 @@ window.QuartoSupport = function () {
 'smaller': false,
  
         // Display controls in the bottom right corner
-        controls: false,
+        controls: true,
 
         // Help the user learn the controls by providing hints, for example by
         // bouncing the down arrow when they first encounter a vertical slide

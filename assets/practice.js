@@ -20,12 +20,13 @@
   function setup(root) {
     root.classList.add('quiz');
     root.setAttribute('data-prevent-swipe', 'true');
-    // Reveal uses Space to change slides; on a button it must press the button.
+    // Reveal changes slides on Space and arrows; on a button they must not.
     root.addEventListener('keydown', e => {
-      if (!e.target.matches('button, [tabindex]') || (e.key !== ' ' && e.key !== 'Enter')) return;
+      const press = e.key === ' ' || e.key === 'Enter';
+      if (!e.target.matches('button, [tabindex]') || !(press || e.key.startsWith('Arrow'))) return;
       e.stopPropagation();
       // A held key must not press whatever button gets focus next.
-      if (e.repeat) e.preventDefault();
+      if (press && e.repeat) e.preventDefault();
     });
   }
 
