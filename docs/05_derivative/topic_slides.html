@@ -760,6 +760,17 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 .reveal .solve-game .figure { grid-row:1 / 4; grid-column:1; }
 .reveal .solve-game svg { width:auto; height:540px; max-height:none; }
 }
+
+.reveal .solid-widget .figure { width:100%; }
+.reveal .solid-widget svg { width:100%; height:auto; max-height:390px; }
+.reveal .solid-widget .edge { cursor:pointer; outline:none; }
+.reveal .solid-widget .edge:focus-visible path { stroke:var(--orange); stroke-opacity:.45; }
+.reveal .section-widget svg { max-height:340px; }
+.reveal .section-widget .ctl { margin-block-end:.3em; }
+.reveal .section-widget .ctl input[type=range] { inline-size:8em; }
+@media (max-width:600px) and (orientation:portrait) {
+.reveal .solid-widget svg { max-height:640px; }
+}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1761,7 +1772,7 @@ margin-right: 0; }
     };
   }
 
-  window.interact = { keepKeys, draggable };
+  window.interact = { keepKeys, draggable, toView };
 })();
 </script>
 <script>// Graphs and sliders for the lesson decks. Needs trig.js first; also require()-able for tests.

@@ -50,5 +50,5 @@
     };
   }
 
-  window.interact = { keepKeys, draggable };
+  window.interact = { keepKeys, draggable, toView };
 })();
