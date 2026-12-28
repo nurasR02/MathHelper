@@ -2295,7 +2295,7 @@ margin-right: 0; }
         + tags.map(([p, text, dx = 0, dy = -15]) => label({ x: flat(p).x + dx, y: flat(p).y + dy }, text)).join('')));
   }
   // Range inputs and lists tall enough to tap on a phone.
-  const tall = el => el.querySelectorAll('input, select').forEach(i => { i.style.blockSize = '42px'; });
+  const tall = el => el.querySelectorAll('input, select').forEach(i => { i.style.blockSize = '42px'; if (i.tagName === 'SELECT') { i.style.font = 'inherit'; i.style.minInlineSize = '4em'; } });
 
   // True-or-false cards. items: [statement, truth, reason].
   function decide(el, items) {

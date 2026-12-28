@@ -1,0 +1,205 @@
+---
+title: "Angles and distances"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Back: [Right angles](../11_perpendicular/topic_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Angles](#angles)
+:::
+::: {.box}
+[2. Distances](#distances)
+:::
+::: {.box}
+[3. Cube, box, pyramid](#worked)
+:::
+::: {.box}
+[4. Coordinates and vectors](#coords)
+:::
+::::
+
+# Angles {#angles .section-slide}
+
+Between lines, a line and a plane, two planes.
+
+## Between lines
+
+::: {.box}
+[Intersecting lines]{.tag}
+The angle between them is the smallest of the angles they form: from $0^\circ$ to $90^\circ$.
+:::
+
+::: {.box .key .fragment}
+[Skew lines]{.tag}
+Through any point draw lines parallel to both. The angle between these is the angle between the skew lines.
+:::
+
+## Choose two lines
+
+::: {.widget .solid-widget .angle-pick-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>First line <select></select></label><label>Second line <select></select></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## With planes
+
+::: {.box}
+[Line and plane]{.tag}
+The angle between a line and its projection on the plane, from $0^\circ$ to $90^\circ$. It is $90^\circ$ for a perpendicular and $0^\circ$ for a parallel line.
+:::
+
+::: {.box .good .fragment}
+[Two planes]{.tag}
+If they intersect, draw in each a line perpendicular to the common line at one point: the angle between these lines, from $0^\circ$ to $90^\circ$. For parallel planes it is $0^\circ$.
+:::
+
+# Distances {#distances .section-slide}
+
+Always the shortest way, always at right angles.
+
+## From a point
+
+::: {.box}
+[To a plane]{.tag}
+The length of the perpendicular from the point to the plane.
+:::
+
+::: {.box .good .fragment}
+[To a line]{.tag}
+The length of the perpendicular from the point to the line. The theorem of three perpendiculars often finds its foot.
+:::
+
+## Drag the foot
+
+::: {.widget .solid-widget .foot-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Between planes and lines
+
+::: {.box}
+[Parallel planes]{.tag}
+The distance from any point of one plane to the other. The same holds for a line parallel to a plane.
+:::
+
+::: {.box .key .fragment}
+[Skew lines]{.tag}
+The length of their common perpendicular: the segment with ends on both lines, perpendicular to both.
+:::
+
+::: {.box .fragment}
+[Another way]{.tag}
+It equals the distance from one line to the plane that contains the other and is parallel to the first.
+:::
+
+## Find the common perpendicular
+
+::: {.widget .solid-widget .skew-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>X on A₁B <input type="range" min="0" max="12" step="1" value="3"></label><label>Y on B₁C <input type="range" min="0" max="12" step="1" value="9"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+# Cube, box, pyramid {#worked .section-slide}
+
+Three worked examples.
+
+## Cube, edge a
+
+::: {.box}
+[Task]{.tag}
+In the cube ABCDA₁B₁C₁D₁ find the angle between the diagonal A₁C and the base, and the angle between A₁B and B₁C.
+:::
+
+::: {.incremental}
+1. $AC$ is the projection of $A_1C$, so the angle is $\angle A_1CA$, with $\tan = \frac{A_1A}{AC} = \frac{a}{a\sqrt2} = \frac{\sqrt2}{2}$, about $35^\circ$.
+2. $B_1C \parallel A_1D$, so the second angle is $\angle BA_1D$.
+3. Triangle $A_1BD$ is equilateral: the angle is $60^\circ$.
+:::
+
+## Box 3 × 4 × 12
+
+::: {.box}
+[Task]{.tag}
+AB = 3, AD = 4, AA₁ = 12. Find the diagonal AC₁ and the distance from A₁ to the line BD.
+:::
+
+::: {.incremental}
+1. $AC_1^2 = 3^2 + 4^2 + 12^2 = 169$, so $AC_1 = 13$.
+2. In triangle $ABD$: $BD = 5$ and the height $AH = \frac{3 \cdot 4}{5} = \frac{12}{5}$.
+3. $AH \perp BD$, so $A_1H \perp BD$ (three perpendiculars).
+4. $A_1H^2 = 12^2 + \left(\frac{12}{5}\right)^2$, so $A_1H = \frac{12\sqrt{26}}{5}$.
+:::
+
+## Regular pyramid
+
+::: {.box}
+[Task]{.tag}
+SABCD has base side 6 and height SO = 4. Find the angle between a side face and the base, and the distance from O to that face.
+:::
+
+::: {.incremental}
+1. Let $M$ be the middle of $BC$. Then $OM = 3$ and $SM = \sqrt{4^2 + 3^2} = 5$.
+2. $OM \perp BC$ and $SM \perp BC$, so the angle is $\angle SMO$, with $\tan = \frac43$.
+3. The height $OK$ of triangle $SOM$ is perpendicular to the face: $OK = \frac{4 \cdot 3}{5} = \frac{12}{5}$.
+:::
+
+# Coordinates and vectors {#coords .section-slide}
+
+A second method to check an answer.
+
+## Tools
+
+::: {.box}
+[Distance]{.tag}
+$AB = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$
+:::
+
+::: {.box .good .fragment}
+[Dot product]{.tag}
+$\vec u \cdot \vec v = u_1v_1 + u_2v_2 + u_3v_3$. It is zero exactly when the directions are perpendicular.
+:::
+
+::: {.box .key .fragment}
+[Angle between lines]{.tag}
+$\cos\varphi = \dfrac{|\vec u \cdot \vec v|}{|\vec u|\,|\vec v|}$, where $\vec u, \vec v$ are direction vectors.
+:::
+
+## Check the cube
+
+::: {.box}
+[Set up]{.tag}
+Edge 1: A(0,0,0), B(1,0,0), C(1,1,0), A₁(0,0,1), B₁(1,0,1).
+:::
+
+::: {.box .good .fragment}
+[Angle]{.tag}
+$A_1B$ has direction $(1,0,-1)$, $B_1C$ has $(0,1,-1)$. So $\cos\varphi = \frac{1}{\sqrt2\sqrt2} = \frac12$ and $\varphi = 60^\circ$, as before.
+:::
+
+## Decide
+
+::: {.widget .angles-game data-prevent-swipe="true"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/solids.js"></script>
+<script src="../assets/axioms.js"></script>
+<script src="../assets/axioms_widgets.js"></script>
+<script src="../assets/angles_widgets.js"></script>
+```

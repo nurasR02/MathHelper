@@ -1,0 +1,35 @@
+---
+title: "Angles and distances: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Angles
+
+::: {data-practice="angle" data-set="angleSet"}
+:::
+
+## Distances
+
+::: {data-practice="distance" data-set="angleSet"}
+:::
+
+## With coordinates
+
+::: {data-practice="coord" data-set="angleSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="angleSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/axioms.js"></script>
+<script src="../assets/perpendicular.js"></script>
+<script src="../assets/angles.js"></script>
+<script src="../assets/practice.js"></script>
+```
