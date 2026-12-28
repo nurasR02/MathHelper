@@ -1,0 +1,272 @@
+---
+title: "Limits and continuity"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Limit at a point](#point)
+:::
+::: {.box}
+[2. Infinity and asymptotes](#infinity)
+:::
+::: {.box}
+[3. Indeterminate forms](#forms)
+:::
+::: {.box}
+[4. The first remarkable limit](#remarkable)
+:::
+::: {.box}
+[5. Continuity and breaks](#continuity)
+:::
+::::
+
+# Limit at a point {#point .section-slide}
+
+What does $f(x)$ approach?
+
+## The idea
+
+::: {.box .key}
+[Limit]{.tag}
+$\displaystyle\lim_{x \to a} f(x) = L$ means: $f(x)$ is as close to $L$ as we like for all $x \ne a$ close enough to $a$.
+:::
+
+::: {.box .fragment}
+[The value at a]{.tag}
+The limit does not depend on $f(a)$. The function need not be defined at $a$.
+:::
+
+## One-sided limits
+
+::: {.box}
+[Left and right]{.tag}
+$\displaystyle\lim_{x \to a^-} f(x)$ uses only $x < a$; $\displaystyle\lim_{x \to a^+} f(x)$ only $x > a$.
+:::
+
+::: {.box .key .fragment}
+[Theorem]{.tag}
+If $f$ is defined on both sides of $a$, then $\displaystyle\lim_{x \to a} f(x) = L$ if and only if both one-sided limits equal $L$.
+:::
+
+## Walk toward the point
+
+::: {.widget .walk-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-walk>Hole</button><button type="button" data-walk>sin x / x</button><button type="button" data-walk>Jump</button><button type="button" data-walk>Blow-up</button></div>
+<p class="prompt"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button" class="farther">Step back</button><button type="button" class="closer">Step closer</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Game: how close?
+
+::: {.widget .close-game data-prevent-swipe="true"}
+```{=html}
+<p class="prompt"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Check</button><button type="button">Next function</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.5em; text-align:center"}
+Drag the edge of the strip, or use the arrow keys. Green stays in the band; red dashes leave it.
+:::
+
+# Infinity and asymptotes {#infinity .section-slide}
+
+Far away, and near a break.
+
+## Limit at infinity
+
+::: {.box}
+[Basic facts]{.tag}
+For a natural number $n$: $\displaystyle\lim_{x \to \infty} \dfrac{1}{x^n} = 0$.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$\displaystyle\lim_{x \to \infty} \left(3 + \dfrac{2}{x}\right) = 3$
+:::
+
+## Asymptotes
+
+::: {.box .key}
+[Vertical]{.tag}
+
+$x = a$: at least one one-sided limit at $a$ is infinite.
+:::
+
+::: {.box .fragment}
+[Horizontal]{.tag}
+$y = b$ if $f(x) \to b$ as $x \to \infty$ or as $x \to -\infty$.
+:::
+
+::: {.box .good .fragment}
+[Oblique]{.tag}
+$y = kx + b$, $k \ne 0$, if $f(x) - (kx + b) \to 0$ as $x \to \infty$ or $x \to -\infty$. Then $k = \lim \dfrac{f(x)}{x}$ and $b = \lim (f(x) - kx)$.
+:::
+
+## Zoom out
+
+::: {.widget .asymptote-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-asym>1/(x − 2)</button><button type="button" data-asym>(2x + 1)/(x − 1)</button><button type="button" data-asym>(x² + 1)/x</button><button type="button" class="zoom">Zoom out</button></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+# Indeterminate forms {#forms .section-slide}
+
+$\dfrac00$ and $\dfrac\infty\infty$ need more work.
+
+## Zero over zero
+
+::: {.box .warn}
+[Not an answer]{.tag}
+$\dfrac00$ says nothing yet: factor, cancel, or multiply by the conjugate.
+:::
+
+::: {.box .good .fragment}
+[Factor]{.tag}
+$\displaystyle\lim_{x \to 3} \dfrac{x^2 - 9}{x^2 - 3x}$ $= \displaystyle\lim_{x \to 3} \dfrac{x + 3}{x} = 2$
+:::
+
+::: {.box .good .fragment}
+[Conjugate]{.tag}
+$\displaystyle\lim_{x \to 0} \dfrac{\sqrt{x + 4} - 2}{x}$ $= \displaystyle\lim_{x \to 0} \dfrac{1}{\sqrt{x + 4} + 2} = \dfrac14$
+:::
+
+## Infinity over infinity
+
+::: {.box}
+[Method]{.tag}
+Divide the top and the bottom by the highest power of $x$ in the bottom.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$\displaystyle\lim_{x \to \infty} \dfrac{2x^2 - x}{5x^2 + 1}$ $= \displaystyle\lim_{x \to \infty} \dfrac{2 - 1/x}{5 + 1/x^2} = \dfrac25$
+:::
+
+::: {.box .key .fragment}
+[Ratio of polynomials]{.tag}
+
+As $x \to \infty$. Lower degree on top: $0$. Equal degrees: ratio of the leading coefficients. Higher degree on top: the limit is infinite.
+:::
+
+# The first remarkable limit {#remarkable .section-slide}
+
+$\sin x$ and $x$ near zero.
+
+## The limit
+
+::: {.box .key}
+[Angles in radians]{.tag}
+
+$$\lim_{x \to 0} \dfrac{\sin x}{x} = 1$$
+:::
+
+::: {.box .good .fragment}
+[Consequences]{.tag}
+$\dfrac{\tan x}{x} \to 1$ and $\dfrac{\sin kx}{x} = k \cdot \dfrac{\sin kx}{kx} \to k$.
+:::
+
+## Why it is 1
+
+::: {.widget .squeeze-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.5em; text-align:center"}
+Areas: triangle ≤ sector ≤ large triangle. So $\cos x < \dfrac{\sin x}{x} < 1$ for $0 < x < \dfrac\pi2$.
+:::
+
+# Continuity and breaks {#continuity .section-slide}
+
+A graph without lifting the pen.
+
+## Continuity
+
+::: {.box .key}
+[Continuity at a point]{.tag}
+
+$f$ is continuous at $a$ if it is defined at $a$ and $\displaystyle\lim_{x \to a} f(x) = f(a)$.
+:::
+
+::: {.box .good .fragment}
+[Which functions]{.tag}
+Polynomials, rational functions, roots, $\sin$, $\cos$, $\tan$ are continuous at every point of their domain.
+:::
+
+## Kinds of break
+
+::: {.box}
+[Removable]{.tag}
+The limit at $a$ is finite, but $f(a)$ is missing or different.
+:::
+
+::: {.box .key .fragment}
+[Jump]{.tag}
+Both one-sided limits are finite and different.
+:::
+
+::: {.box .warn .fragment}
+[Infinite]{.tag}
+A one-sided limit is infinite.
+:::
+
+::: {.box .fragment}
+[Other]{.tag}
+A one-sided limit may not exist at all, as for $\sin \dfrac1x$ at $0$.
+:::
+
+## Game: name the break
+
+::: {.widget .kind-game data-prevent-swipe="true"}
+```{=html}
+<p class="prompt"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button" data-kind="continuous">continuous</button><button type="button" data-kind="removable">removable</button><button type="button" data-kind="jump">jump</button><button type="button" data-kind="infinite">infinite</button></div>
+<div class="ctl"><button type="button" class="next">Next graph</button><span class="score">Solved: 0</span></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Where next
+
+::: {.box}
+[Derivative]{.tag}
+The [derivative](../05_derivative/topic_slides.html) is a limit of the form $\dfrac00$.
+:::
+
+::: {.box .good}
+[Polynomials]{.tag}
+Factoring comes from [polynomials](../07_polynomials/topic_slides.html).
+:::
+
+```{=html}
+<style>
+.reveal :is(.walk-widget, .close-game, .asymptote-widget, .kind-game) .figure { width:100%; }
+.reveal :is(.walk-widget, .close-game, .asymptote-widget, .kind-game) svg { width:100%; height:auto; max-height:330px; }
+.reveal .squeeze-widget svg { max-height:430px; }
+.reveal .walk-widget .ctl { margin-block:.2em; }
+@media (max-width:600px) and (orientation:portrait) {
+  .reveal :is(.walk-widget, .close-game, .squeeze-widget, .asymptote-widget, .kind-game) svg { max-height:640px; }
+}
+</style>
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/limits_widgets.js"></script>
+```

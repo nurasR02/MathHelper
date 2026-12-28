@@ -1,0 +1,32 @@
+---
+title: "Limits and continuity: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## 0/0 by factoring
+
+::: {data-practice="factor" data-set="limitSet"}
+:::
+
+## Limits at infinity
+
+::: {data-practice="infinity" data-set="limitSet"}
+:::
+
+## The remarkable limit
+
+::: {data-practice="remarkable" data-set="limitSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="limitSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/limits.js"></script>
+<script src="../assets/practice.js"></script>
+```
