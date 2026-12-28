@@ -71,6 +71,21 @@ $\tan\theta$ is undefined when $\cos\theta = 0$, that is at $90^\circ + 180^\cir
 ```
 :::
 
+::: {style="font-size:.6em; text-align:center"}
+Drag the point round the circle, or focus it and use the arrow keys.
+:::
+
+## Game: find the angle
+
+::: {.widget .angle-game data-game="radians" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt" aria-live="polite"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Check</button><button type="button">Next angle</button><span class="score">Solved: 0</span></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
 ## Signs and special angles
 
 Signs in quadrants I, II, III, IV:
@@ -103,6 +118,20 @@ Find $\cos 225^\circ$.
 # Graphs {.section-slide}
 
 Plot the value against the angle $x$, in radians.
+
+## From circle to wave
+
+::: {.widget .trace-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="ctl"><button type="button">Play</button><button type="button">Restart</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.6em; text-align:center"}
+The orange height on the circle is the height of the blue graph at the same angle.
+:::
 
 ## y = sin x
 
@@ -265,5 +294,6 @@ The shift is $c/b$, not $c$. Take $b$ out of the bracket first.
 
 ```{=html}
 <script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
 <script src="../assets/widgets.js"></script>
 ```

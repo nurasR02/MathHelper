@@ -1,0 +1,32 @@
+---
+title: "Functions and their properties: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Domain
+
+::: {data-practice="domain" data-set="functionSet"}
+:::
+
+## Composite functions
+
+::: {data-practice="compose" data-set="functionSet"}
+:::
+
+## Inverse functions
+
+::: {data-practice="inverse" data-set="functionSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="functionSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/functions.js"></script>
+<script src="../assets/practice.js"></script>
+```

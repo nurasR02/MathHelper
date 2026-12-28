@@ -106,3 +106,21 @@ assert.deepStrictEqual(inverseValues(0.5), { asin: '0.524 rad (30.0°)', acos: '
 assert.deepStrictEqual(inverseValues(-1), { asin: '−1.571 rad (−90.0°)', acos: '3.142 rad (180.0°)' });
 assert.deepStrictEqual(inverseValues(0), { asin: '0.000 rad (0.0°)', acos: '1.571 rad (90.0°)' });
 console.log('inverse widget readouts ok');
+
+// Mirror readout and angle game.
+const { mirrorValues, ROUNDS, checkAngle } = require('../assets/widgets.js');
+assert.deepStrictEqual(mirrorValues(90), { sin: '(1.571, 1.000)', arcsin: '(1.000, 1.571)' });
+assert.deepStrictEqual(mirrorValues(-30), { sin: '(−0.524, −0.500)', arcsin: '(−0.500, −0.524)' });
+for (const r of ROUNDS.inverse) {
+  const [, arc, x] = r.prompt.match(/θ = (arcsin|arccos|arctan)\((.+)\)\.$/);
+  principal(arc, r.deg * Math.PI / 180, num(x), r.prompt);
+  // Exactly one point on the circle is accepted.
+  const right = [];
+  for (let deg = -165; deg <= 180; deg += 15) if (checkAngle(r, deg).ok) right.push(deg);
+  assert.deepStrictEqual(right, [r.deg], r.prompt);
+}
+const half = ROUNDS.inverse.find(r => r.prompt.includes('arcsin(1/2)'));
+assert.match(checkAngle(half, 150).message, /right sin, but arcsin must be in/);
+assert.match(checkAngle(half, 45).message, /sin θ is 0\.707/);
+assert.match(checkAngle(ROUNDS.inverse.find(r => r.arc === 'arctan'), 90).message, /tan θ is undefined/);
+console.log('mirror and angle game ok');

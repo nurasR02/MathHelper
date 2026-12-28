@@ -1,0 +1,32 @@
+---
+title: "Parallel lines and planes: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Two lines
+
+::: {data-practice="lines" data-set="parallelSet"}
+:::
+
+## Parallel to a plane
+
+::: {data-practice="planes" data-set="parallelSet"}
+:::
+
+## Cross-sections
+
+::: {data-practice="section" data-set="parallelSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="parallelSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/practice.js"></script>
+```

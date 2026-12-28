@@ -1,0 +1,256 @@
+---
+title: "Parallel lines and planes"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Two lines in space](#two-lines)
+:::
+::: {.box}
+[2. A line and a plane](#line-plane)
+:::
+::: {.box}
+[3. Two planes](#two-planes)
+:::
+::: {.box}
+[4. Tetrahedron and parallelepiped](#solids)
+:::
+::: {.box}
+[5. Cross-sections of a cube](#sections)
+:::
+::::
+
+# Two lines in space {#two-lines .section-slide}
+
+Meet, stay parallel, or pass by.
+
+## Three positions
+
+::: {.box}
+[Intersecting]{.tag}
+The lines have exactly one common point.
+:::
+
+::: {.box .good .fragment}
+[Parallel]{.tag}
+The lines lie **in one plane** and have no common point.
+:::
+
+::: {.box .key .fragment}
+[Skew]{.tag}
+No plane contains both lines.
+:::
+
+## Facts about lines
+
+::: {.box}
+[Theorem]{.tag}
+Through a point not on a line there passes exactly one line parallel to it.
+:::
+
+::: {.box .fragment}
+[Theorem]{.tag}
+Two lines that are both parallel to a third line are parallel to each other.
+:::
+
+::: {.box .key .fragment}
+[Test for skew lines]{.tag}
+If one line lies in a plane, and the other **crosses** that plane at a single point not on the first line, the lines are skew.
+:::
+
+## Choose two edges
+
+::: {.widget .solid-widget .pair-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="ctl"><button type="button">Clear</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+Tap two edges. Drag to turn the cube. Keyboard: Tab and Enter choose, arrows turn.
+:::
+
+# A line and a plane {#line-plane .section-slide}
+
+In it, through it, or beside it.
+
+## Three positions
+
+::: {.box}
+[In the plane]{.tag}
+Every point of the line belongs to the plane. Two common points are enough for this.
+:::
+
+::: {.box .key .fragment}
+[Intersecting]{.tag}
+Exactly one common point.
+:::
+
+::: {.box .good .fragment}
+[Parallel]{.tag}
+No common points.
+:::
+
+## Test for a parallel line
+
+::: {.box .key}
+[Theorem]{.tag}
+If a line **not lying in** a plane is parallel to some line in that plane, then it is parallel to the plane.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+In the cube ABCDA₁B₁C₁D₁: A₁B₁ is not in (ABC) and A₁B₁ ∥ AB, so A₁B₁ ∥ (ABC).
+:::
+
+## A useful consequence
+
+::: {.box}
+[Theorem]{.tag}
+Let line $a$ be parallel to plane $\alpha$. If a plane through $a$ meets $\alpha$ in line $b$, then $b \parallel a$.
+:::
+
+::: {.box .warn .fragment}
+[Warning]{.tag}
+$a \parallel \alpha$ does **not** make $a$ parallel to every line of $\alpha$: the two may be skew.
+:::
+
+# Two planes {#two-planes .section-slide}
+
+A common line, or nothing in common.
+
+## Two positions
+
+::: {.box}
+[Intersecting]{.tag}
+Different planes with a common point meet in a straight line through it.
+:::
+
+::: {.box .good .fragment}
+[Parallel]{.tag}
+The planes have no common point: $\alpha \parallel \beta$.
+:::
+
+## Test for parallel planes
+
+::: {.box .key}
+[Theorem]{.tag}
+If two **intersecting** lines of one plane are parallel to two lines of another plane, the two planes are parallel.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+In the cube: BD ∥ B₁D₁ and A₁B ∥ D₁C, so (A₁BD) ∥ (CB₁D₁).
+:::
+
+::: {.box .warn .fragment}
+[Warning]{.tag}
+Two **parallel** lines are not enough: both can be parallel to the line where the planes meet.
+:::
+
+## Properties
+
+::: {.box}
+[Through a point]{.tag}
+Through a point outside a plane there passes exactly one plane parallel to it.
+:::
+
+::: {.box .fragment}
+[Cut by a third plane]{.tag}
+If a plane cuts two parallel planes, the two lines of intersection are parallel.
+:::
+
+::: {.box .fragment}
+[Equal segments]{.tag}
+Segments of parallel lines lying between two parallel planes are equal.
+:::
+
+# Tetrahedron and parallelepiped {#solids .section-slide}
+
+Two solids to see it all on.
+
+## Definitions
+
+::: {.box}
+[Tetrahedron]{.tag}
+A surface made of the four triangles that join four points not in one plane: 4 vertices, 6 edges. Opposite edges lie on skew lines.
+:::
+
+::: {.box .good .fragment}
+[Parallelepiped]{.tag}
+Two equal parallelograms in parallel planes, joined by four more parallelograms: 8 vertices, 12 edges.
+:::
+
+::: {.box .key .fragment}
+[Properties of a parallelepiped]{.tag}
+Opposite faces are parallel and equal. The four diagonals meet at one point, which halves each of them.
+:::
+
+## Turn the solids
+
+::: {.widget .solid-widget .solid-viewer data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-solid="cube">Cube</button><button type="button" data-solid="box">Parallelepiped</button><button type="button" data-solid="tetrahedron">Tetrahedron</button></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+Drag to turn, or use the arrow keys. Dashed edges are hidden.
+:::
+
+# Cross-sections of a cube {#sections .section-slide}
+
+What does a flat cut look like?
+
+## How to build one
+
+::: {.box}
+[Cross-section]{.tag}
+The polygon in which a plane cuts the solid. Its sides lie on the faces.
+:::
+
+::: {.incremental}
+1. Join two given points that lie in the same face.
+2. Opposite faces are parallel, so they are cut along parallel lines.
+3. Extend a side to meet an edge line: this gives a new point in the next face.
+4. Continue until the polygon closes.
+:::
+
+## Example
+
+::: {.box .good}
+[Through three vertices]{.tag}
+Cut the cube through A₁, B and C₁. Each pair lies in one face, so join them: the section is the triangle A₁BC₁.
+:::
+
+::: {.box .fragment}
+[And it is parallel to a plane]{.tag}
+A₁C₁ ∥ AC and A₁B ∥ D₁C, so (A₁BC₁) ∥ (ACD₁).
+:::
+
+## Move the points
+
+::: {.widget .solid-widget .section-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button">Corner</button><button type="button">Upright edges</button><button type="button">AB, BC, DD₁</button><button type="button">Skew edges</button></div>
+<div class="ctl"><label>M <input type="range" min="0.1" max="0.9" step="0.1" value="0.5"></label><label>N <input type="range" min="0.1" max="0.9" step="0.1" value="0.5"></label><label>K <input type="range" min="0.1" max="0.9" step="0.1" value="0.5"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/solids.js"></script>
+```

@@ -1,0 +1,290 @@
+---
+title: "Derivative and its use"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Rate of change](#rate)
+:::
+::: {.box}
+[2. The derivative and the tangent](#derivative)
+:::
+::: {.box}
+[3. Rules of differentiation](#rules)
+:::
+::: {.box}
+[4. Increasing, decreasing, extrema](#shape)
+:::
+::: {.box}
+[5. Greatest, least, optimisation](#greatest)
+:::
+::::
+
+# Rate of change {#rate .section-slide}
+
+How fast does $f(x)$ change?
+
+## Average rate of change
+
+::: {.box}
+[Definition]{.tag}
+On the interval from $a$ to $a + h$ the average rate of change of $f$ is
+
+$$\dfrac{f(a + h) - f(a)}{h}, \qquad h \ne 0.$$
+:::
+
+::: {.box .fragment}
+[On the graph]{.tag}
+It is the slope of the **secant**: the line through the two points of the graph.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+For $f(x) = x^2$ from $1$ to $3$: $\dfrac{9 - 1}{2} = 4$.
+:::
+
+## From secant to tangent
+
+::: {.widget .secant-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+$f(x) = x^2/2$, $P$ at $x = 1$. Drag Q towards P, or use the arrow keys.
+:::
+
+# The derivative and the tangent {#derivative .section-slide}
+
+The limit of the secant slopes.
+
+## Definition
+
+::: {.box .key}
+[Derivative]{.tag}
+$$f'(a) = \lim_{h \to 0} \dfrac{f(a + h) - f(a)}{h}$$
+
+if this limit exists. It is the slope of the tangent at $x = a$.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+For $f(x) = x^2$: $\dfrac{(a + h)^2 - a^2}{h} = 2a + h \to 2a$. So $f'(a) = 2a$.
+:::
+
+## Equation of the tangent
+
+::: {.box .key}
+[Tangent line]{.tag}
+At the point with $x = a$:
+
+$$y = f(a) + f'(a)(x - a)$$
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$y = x^2$ at $x = 3$: $f(3) = 9$ and $f'(3) = 6$, so $y = 9 + 6(x - 3) = 6x - 9$.
+:::
+
+## Game: guess the slope
+
+::: {.widget .slope-game data-prevent-swipe="true"}
+```{=html}
+<p class="prompt" aria-live="polite"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Check</button><button type="button">Next point</button><span class="score">Solved: 0</span></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+# Rules of differentiation {#rules .section-slide}
+
+No more limits by hand.
+
+## Power and sum
+
+| $f(x)$ | $c$ | $x$ | $x^n$ | $\sqrt{x}$, $x > 0$ | $\dfrac1x$, $x \ne 0$ |
+|:-|:-|:-|:-|:-|:-|
+| $f'(x)$ | $0$ | $1$ | $n x^{n-1}$ | $\dfrac{1}{2\sqrt{x}}$ | $-\dfrac{1}{x^2}$ |
+
+::: {.box .fragment}
+[Sum and constant factor]{.tag}
+$(u + v)' = u' + v'$ and $(cu)' = cu'$.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$(2x^3 - 5x + 7)' = 6x^2 - 5$
+:::
+
+## Product rule
+
+::: {.box}
+[Product]{.tag}
+$(uv)' = u'v + uv'$
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$(x^2 \sin x)' = 2x \sin x + x^2 \cos x$
+:::
+
+## Quotient rule
+
+::: {.box .key}
+[Quotient]{.tag}
+$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}, \quad v \ne 0$
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$\left(\dfrac{2x + 1}{x - 3}\right)' = \dfrac{2(x - 3) - (2x + 1)}{(x - 3)^2} = -\dfrac{7}{(x - 3)^2}$
+:::
+
+## Trigonometric functions
+
+::: {.box .key}
+[Angles in radians]{.tag}
+$$(\sin x)' = \cos x, \qquad (\cos x)' = -\sin x$$
+
+$$(\tan x)' = \dfrac{1}{\cos^2 x}$$
+:::
+
+::: {.box .warn .fragment}
+[Watch the sign]{.tag}
+Only cosine brings a minus.
+:::
+
+## Chain rule
+
+::: {.box}
+[A function inside a function]{.tag}
+$$\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)$$
+:::
+
+::: {.box .good .fragment}
+[Examples]{.tag}
+$\big((3x + 1)^4\big)' = 4(3x + 1)^3 \cdot 3 = 12(3x + 1)^3$
+
+$(\sin 5x)' = 5 \cos 5x$
+:::
+
+# Increasing, decreasing, extrema {#shape .section-slide}
+
+The sign of $f'$ tells the story.
+
+## The sign of the derivative
+
+::: {.box .good}
+[Increasing]{.tag}
+$f'(x) > 0$ on an interval $\Rightarrow$ $f$ increases there.
+:::
+
+::: {.box .warn}
+[Decreasing]{.tag}
+$f'(x) < 0$ on an interval $\Rightarrow$ $f$ decreases there.
+:::
+
+## Watch f′ draw itself
+
+::: {.widget .trace-derivative data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Extrema
+
+::: {.box}
+[Critical point]{.tag}
+A point of the domain where $f'(x) = 0$ or $f'(x)$ does not exist.
+:::
+
+::: {.box .key .fragment}
+[Extremum test]{.tag}
+At a critical point where $f$ is continuous:
+
+$f'$ changes from $+$ to $-$: **local maximum**.
+
+$f'$ changes from $-$ to $+$: **local minimum**.
+:::
+
+::: {.box .warn .fragment}
+[No change of sign]{.tag}
+$f(x) = x^3$ has $f'(0) = 0$ but keeps increasing: no extremum.
+:::
+
+## Example
+
+::: {.box .good}
+[A cubic]{.tag}
+$f(x) = x^3 - 3x$
+
+$f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$
+:::
+
+::: {.incremental}
+- $f' > 0$ on $(-\infty, -1)$ and $(1, \infty)$: $f$ increases.
+- $f' < 0$ on $(-1, 1)$: $f$ decreases.
+- Local maximum $f(-1) = 2$, local minimum $f(1) = -2$.
+:::
+
+# Greatest, least, optimisation {#greatest .section-slide}
+
+The best value on an interval.
+
+## On a closed interval
+
+For a continuous $f$ on $[a, b]$:
+
+::: {.incremental}
+1. Find the critical points inside $(a, b)$.
+2. Calculate $f$ there and at both ends $a$ and $b$.
+3. The largest number is the greatest value, the smallest is the least.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$f(x) = x^3 - 3x$ on $[0, 3]$: $f(0) = 0$, $f(1) = -2$, $f(3) = 18$. Greatest $18$, least $-2$.
+:::
+
+## The largest box
+
+::: {.box}
+[Problem]{.tag}
+Cut equal squares of side $x$ from the corners of a $12 \times 12$ sheet and fold up the sides. Which $x$ gives the largest volume?
+:::
+
+::: {.incremental}
+1. $V(x) = x(12 - 2x)^2$ with $0 < x < 6$.
+2. $V'(x) = 12x^2 - 96x + 144$ $= 12(x - 2)(x - 6)$
+3. $V'$ changes from $+$ to $-$ at $x = 2$: a maximum.
+4. Answer: $x = 2$, $V = 128$.
+:::
+
+## Try it: resize the box
+
+::: {.widget .box-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+Drag the corner of the cut square or the point on the graph. Arrow keys work too.
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/widgets.js"></script>
+```

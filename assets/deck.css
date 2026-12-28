@@ -42,6 +42,23 @@
 .reveal .readout { margin-block:.4em 0; min-block-size:1.6em; font-size:.76em; text-align:center; color:var(--muted); }
 .reveal .widget svg, .reveal .quiz svg { display:block; max-width:100%; max-height:380px; margin:0 auto; }
 
+/* draggable figures (interact.js) */
+.reveal .figure.handle { width:fit-content; max-width:100%; margin:0 auto; touch-action:none; cursor:grab; user-select:none; }
+.reveal .figure.handle:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+.reveal .figure svg text { pointer-events:none; }
+.reveal .widget .prompt { margin:0; text-align:center; }
+.reveal .angle-game svg { max-height:330px; }
+
+/* click-the-solutions game and draggable level line */
+.reveal .spot { cursor:pointer; outline:none; }
+.reveal .spot .mark { fill:#fff; stroke:var(--blue); stroke-width:2.5; }
+.reveal .spot[aria-pressed="true"] .mark { fill:var(--orange); stroke:var(--navy); }
+.reveal .spot:focus-visible .mark { stroke:var(--orange); stroke-width:6; }
+.reveal .spot text { fill:var(--navy); }
+.reveal .level-widget .figure { width:100%; }
+.reveal .level-widget svg { width:100%; height:auto; max-height:390px; }
+.reveal .level-widget .ctl { margin-block-end:.2em; }
+
 /* practice and quiz */
 .reveal .opts { display:grid; grid-template-columns:1fr 1fr; gap:.5em; margin:.6em 0; }
 .reveal button { font:inherit; font-size:.85em; border:2px solid var(--blue); border-radius:9px; background:#fff;
@@ -72,7 +89,43 @@
 /* portrait phones, see phone.html */
 @media (max-width:600px) and (orientation:portrait) {
   .reveal math[display=block] { font-size:.85em; }
+  .reveal .columns { flex-wrap:wrap; }
+  .reveal .columns > .column { width:100% !important; }
+  .reveal .level-widget svg { max-height:760px; }
 }
 
 /* Scroll view kills widgets and quiz, so its menu entry is hidden. */
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
+
+/* derivative widgets */
+.reveal :is(.secant-widget, .trace-derivative, .box-widget) .figure { width:100%; }
+.reveal :is(.secant-widget, .trace-derivative, .box-widget) svg { width:100%; height:auto; max-height:460px; }
+.reveal .trace-derivative svg { max-height:490px; }
+.reveal .slope-game svg { max-height:360px; }
+@media (max-width:600px) and (orientation:portrait) {
+  .reveal :is(.secant-widget, .trace-derivative, .box-widget, .slope-game) svg { max-height:760px; }
+  .reveal .slope-game .figure { width:100%; }
+  .reveal .slope-game svg { width:100%; height:auto; }
+}
+
+/* click-the-solutions game: big enough to tap on a phone */
+@media (max-width:600px) and (orientation:portrait) {
+  .reveal .solve-game svg { width:100%; height:auto; max-height:none; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .reveal .solve-game { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto 1fr; column-gap:1em; align-items:center; }
+  .reveal .solve-game .figure { grid-row:1 / 4; grid-column:1; }
+  .reveal .solve-game svg { width:auto; height:540px; max-height:none; }
+}
+
+/* solids that turn (solids.js) */
+.reveal .solid-widget .figure { width:100%; }
+.reveal .solid-widget svg { width:100%; height:auto; max-height:390px; }
+.reveal .solid-widget .edge { cursor:pointer; outline:none; }
+.reveal .solid-widget .edge:focus-visible path { stroke:var(--orange); stroke-opacity:.45; }
+.reveal .section-widget svg { max-height:340px; }
+.reveal .section-widget .ctl { margin-block-end:.3em; }
+.reveal .section-widget .ctl input[type=range] { inline-size:8em; }
+@media (max-width:600px) and (orientation:portrait) {
+  .reveal .solid-widget svg { max-height:640px; }
+}

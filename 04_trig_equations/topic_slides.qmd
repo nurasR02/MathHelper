@@ -1,0 +1,197 @@
+---
+title: "Trigonometric equations and inequalities"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. The three basic equations](#basic)
+:::
+::: {.box}
+[2. Special cases](#special)
+:::
+::: {.box}
+[3. Solutions on an interval](#interval)
+:::
+::: {.box}
+[4. Inequalities](#inequalities)
+:::
+::::
+
+# The three basic equations {#basic .section-slide}
+
+$\sin x = a$, $\cos x = a$, $\tan x = a$.
+
+## Infinitely many answers
+
+::: {.box}
+[Idea]{.tag}
+Sine and cosine repeat every $2\pi$, tangent every $\pi$. So one solution brings a whole family. We write it with a whole number $k \in \mathbb{Z}$.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+$\sin x = \dfrac12$ holds at $\dfrac{\pi}{6}$ and $\dfrac{5\pi}{6}$, and again after every full turn.
+:::
+
+## Drag the line
+
+::: {.widget .level-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-fn="sin">sin x = a</button><button type="button" data-fn="cos">cos x = a</button><button type="button" data-fn="tan">tan x = a</button></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+Drag the red line, or focus the picture and use the arrow keys. Dots mark the solutions.
+:::
+
+## General solutions
+
+For $\lvert a \rvert \le 1$ (any $a$ for tangent) and $k \in \mathbb{Z}$:
+
+::: {.box}
+[Sine]{.tag}
+$\sin x = a \iff x = (-1)^k \arcsin a + \pi k$
+:::
+
+::: {.box .key .fragment}
+[Cosine]{.tag}
+$\cos x = a \iff x = \pm\arccos a + 2\pi k$
+:::
+
+::: {.box .good .fragment}
+[Tangent]{.tag}
+$\tan x = a \iff x = \arctan a + \pi k$
+:::
+
+## Why those formulas?
+
+::: {.incremental}
+- **Sine:** the line $y = a$ cuts the circle at $\arcsin a$ and at $\pi - \arcsin a$. Even $k$ gives the first family, odd $k$ the second.
+- **Cosine:** the line $x = a$ cuts the circle at two points mirrored in the x-axis: $\pm\arccos a$.
+- **Tangent:** the two points are opposite each other, half a turn apart, so one formula with $\pi k$ covers both.
+:::
+
+::: {.box .warn .fragment}
+[No solution]{.tag}
+$-1 \le \sin x \le 1$ and $-1 \le \cos x \le 1$. So $\sin x = 2$ or $\cos x = -\dfrac32$ has **no solution**. $\tan x = a$ always has one.
+:::
+
+# Special cases {#special .section-slide}
+
+$a = 0$, $1$ and $-1$.
+
+## Simpler formulas
+
+| Equation | $a = 0$ | $a = 1$ | $a = -1$ |
+|:-|:-|:-|:-|
+| $\sin x = a$ | $\pi k$ | $\dfrac{\pi}{2} + 2\pi k$ | $-\dfrac{\pi}{2} + 2\pi k$ |
+| $\cos x = a$ | $\dfrac{\pi}{2} + \pi k$ | $2\pi k$ | $\pi + 2\pi k$ |
+| $\tan x = a$ | $\pi k$ | $\dfrac{\pi}{4} + \pi k$ | $-\dfrac{\pi}{4} + \pi k$ |
+
+::: {.box .fragment}
+[Tip]{.tag}
+Do not memorise the table: picture the point on the unit circle.
+:::
+
+# Solutions on an interval {#interval .section-slide}
+
+Keep only the values that fit.
+
+## Choose the values of k
+
+::: {.box .good}
+[Example]{.tag}
+Solve $\cos x = \dfrac12$ on $[-\pi, 2\pi]$.
+:::
+
+::: {.incremental}
+1. General solution: $x = \pm\dfrac{\pi}{3} + 2\pi k$.
+2. $k = 0$ gives $-\dfrac{\pi}{3}$ and $\dfrac{\pi}{3}$.
+3. $k = 1$ gives $\dfrac{5\pi}{3}$; $\dfrac{7\pi}{3}$ is too big.
+4. $k = -1$ gives nothing inside.
+5. Answer: $x = -\dfrac{\pi}{3},\ \dfrac{\pi}{3},\ \dfrac{5\pi}{3}$.
+:::
+
+## Game: find the solutions
+
+::: {.widget .solve-game data-prevent-swipe="true"}
+```{=html}
+<p class="prompt" aria-live="polite"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Check</button><button type="button">Next equation</button><span class="score">Solved: 0</span></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+# Inequalities {#inequalities .section-slide}
+
+Whole arcs, not single points.
+
+## Method on the unit circle
+
+::: {.incremental}
+1. Solve the equation: draw the line $y = a$ (sine) or $x = a$ (cosine).
+2. Mark the arc where the inequality holds.
+3. Read the arc anticlockwise, from the smaller end to the larger one.
+4. Add $2\pi k$ to both ends.
+:::
+
+::: {.box .warn .fragment}
+[Ends]{.tag}
+$<$ and $>$ leave the ends out. $\le$ and $\ge$ include them.
+:::
+
+## Example
+
+::: {.box .good}
+[Example]{.tag}
+For $\sin x > \dfrac12$ the points above the line $y = \dfrac12$ run from $\dfrac{\pi}{6}$ to $\dfrac{5\pi}{6}$:
+
+$$\dfrac{\pi}{6} + 2\pi k < x < \dfrac{5\pi}{6} + 2\pi k$$
+:::
+
+::: {.box .fragment}
+[On the graph]{.tag}
+The same answer: the parts of $y = \sin x$ that lie above the line $y = \dfrac12$.
+:::
+
+## Shade the solutions
+
+::: {.widget .level-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-fn="sin">sin</button><button type="button" data-fn="cos">cos</button><button type="button" data-fn="tan">tan</button><span><button type="button" data-op="&gt;">&gt;</button> <button type="button" data-op="&lt;">&lt;</button> <button type="button" data-op="≥">≥</button> <button type="button" data-op="≤">≤</button></span></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Tangent inequalities
+
+::: {.box}
+[One branch at a time]{.tag}
+$\tan x$ increases between $-\dfrac{\pi}{2}$ and $\dfrac{\pi}{2}$, then repeats every $\pi$.
+
+$$\tan x > a \iff \arctan a + \pi k < x < \dfrac{\pi}{2} + \pi k$$
+
+$$\tan x < a \iff -\dfrac{\pi}{2} + \pi k < x < \arctan a + \pi k$$
+:::
+
+::: {.box .warn .fragment}
+[Asymptotes]{.tag}
+$\pm\dfrac{\pi}{2} + \pi k$ is never included: $\tan x$ is not defined there.
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/equations.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/widgets.js"></script>
+```
