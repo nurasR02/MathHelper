@@ -1,0 +1,32 @@
+---
+title: "Inverse trigonometric functions: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Exact values
+
+::: {data-practice="exact" data-set="inverseTrig"}
+:::
+
+## Angles outside the range
+
+::: {data-practice="compose" data-set="inverseTrig"}
+:::
+
+## Use a right triangle
+
+::: {data-practice="triangle" data-set="inverseTrig"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="inverseTrig"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/inverse_trig.js"></script>
+<script src="../assets/practice.js"></script>
+```

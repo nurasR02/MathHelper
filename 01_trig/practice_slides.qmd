@@ -1,0 +1,31 @@
+---
+title: "Trigonometric functions: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Exact values
+
+::: {data-practice="exact"}
+:::
+
+## Period and amplitude
+
+::: {data-practice="period"}
+:::
+
+## Match the graph
+
+::: {data-practice="match"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/practice.js"></script>
+```

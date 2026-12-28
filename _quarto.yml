@@ -1,0 +1,23 @@
+project:
+  type: default
+  output-dir: docs
+  render:
+    - "0*/*.qmd"
+
+format:
+  revealjs:
+    theme: simple
+    css: assets/deck.css
+    width: 1050
+    height: 700
+    margin: 0.05
+    center: false
+    slide-number: true
+    transition: fade
+    embed-resources: true
+    html-math-method: mathml
+    # Never scroll view: leaving or entering it rebuilds the slides and kills the widgets and quiz,
+    # and contents links land on the wrong slide. Quarto writes the width only when view is set.
+    view: slide
+    scrollActivationWidth: 0
+    include-after-body: assets/phone.html

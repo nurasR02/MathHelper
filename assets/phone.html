@@ -1,0 +1,11 @@
+<script>
+// Portrait phones get a portrait slide: 1050x700 would shrink to a third.
+(function () {
+  const phone = matchMedia('(max-width: 600px) and (orientation: portrait)');
+  const fit = () => Reveal.configure(phone.matches ? { width: 560, height: 1100 } : { width: 1050, height: 700 });
+  phone.addEventListener('change', fit);
+  fit();
+  // 82 = R, the scroll-view key; Quarto's YAML only takes true/false here.
+  Reveal.configure({ keyboard: { 82: null } });
+})();
+</script>

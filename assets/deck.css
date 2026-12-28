@@ -1,0 +1,78 @@
+/* Design layer on top of the revealjs "simple" theme */
+:root {
+  --navy:#1b3a5c; --ink:#1f2933; --muted:#52606d;
+  --blue:#2b6cb0; --blue-soft:#eef4fb;
+  --orange:#dd6b20; --orange-soft:#fff4e5;
+  --green:#2f855a; --green-soft:#e8f6ee;
+  --red:#c53030; --red-soft:#fdecec;
+}
+.reveal { font-size:30px; color:var(--ink); }
+.reveal .slides section { text-align:left; line-height:1.3; }
+.reveal h1, .reveal h2 { color:var(--navy); text-transform:none; }
+.reveal h2 { font-size:1.5em; border-bottom:4px solid var(--blue); padding-bottom:.15em; margin-bottom:.55em; }
+.reveal :is(ul, ol) ::marker { color:var(--blue); }
+.reveal a { color:var(--blue); }
+
+/* title and section slides */
+.reveal .slides #title-slide, .reveal .slides section.section-slide { text-align:center; }
+.reveal section.section-slide h1, .reveal section.section-slide h2 { color:var(--blue); border:0; font-size:2.2em; margin-top:2.5em; }
+.reveal .section-slide > p { color:var(--muted); font-size:.9em; }
+
+/* boxes: blue by default; .key orange, .good green, .warn red */
+.reveal .box { --c:var(--blue); margin-block:.6em; padding:.6em 1em .6em 1.15em; border-radius:14px;
+  background:var(--blue-soft); box-shadow:inset 6px 0 var(--c); }
+.reveal .box > p { margin-block:.25em; }
+.reveal .box.key  { --c:var(--orange); background:var(--orange-soft); }
+.reveal .box.good { --c:var(--green);  background:var(--green-soft); }
+.reveal .box.warn { --c:var(--red);    background:var(--red-soft); }
+.reveal .tag { display:flex; margin-bottom:.2em; color:var(--c, var(--blue)); text-transform:uppercase; font-weight:700; font-size:.66em; letter-spacing:.05em; }
+
+.reveal .cards { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:.6em; margin-block:.5em; }
+.reveal .cards > * { margin-block:0; }
+.reveal .cards.stack { grid-auto-flow:row; }
+
+/* contents list: <div class="cards stack toc"> of boxes holding one link each */
+.reveal .toc > .box { position:relative; font-size:.85em; }
+.reveal .toc > .box:hover { box-shadow:inset 6px 0 var(--c), 0 0 0 3px var(--blue); }
+.reveal .toc a::after { content:""; position:absolute; inset:0; }
+
+/* widgets */
+.reveal .ctl { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:1.4em; font-size:.8em; }
+.reveal .ctl input[type=range] { inline-size:11em; margin-inline:.4em; vertical-align:-.15em; accent-color:var(--blue); }
+.reveal .readout { margin-block:.4em 0; min-block-size:1.6em; font-size:.76em; text-align:center; color:var(--muted); }
+.reveal .widget svg, .reveal .quiz svg { display:block; max-width:100%; max-height:380px; margin:0 auto; }
+
+/* practice and quiz */
+.reveal .opts { display:grid; grid-template-columns:1fr 1fr; gap:.5em; margin:.6em 0; }
+.reveal button { font:inherit; font-size:.85em; border:2px solid var(--blue); border-radius:9px; background:#fff;
+  color:var(--ink); padding:.3em .8em; cursor:pointer; }
+.reveal button:hover { background:var(--blue-soft); }
+.reveal button:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+.reveal button.act { background:var(--blue); color:#fff; }
+.reveal button.sel { background:var(--blue-soft); box-shadow:0 0 0 3px var(--blue); }
+.reveal button.right { border-color:var(--green); background:var(--green-soft); }
+.reveal button.wrong { border-color:var(--red); background:var(--red-soft); }
+.reveal .timer { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+.reveal .widget output { min-inline-size:2.6em; margin-inline-start:-1.2em; font-variant-numeric:tabular-nums; }
+.reveal :is(.plot, .inverse-plot) svg { overflow:hidden; display:block; max-width:100%; margin:0 auto; }
+.reveal table { margin-block:.3em .8em; font-size:.85em; }
+.reveal .wave-widget .ctl input[type=range] { inline-size:7.5em; }
+.reveal .quiz p { margin-block:.2em; }
+.reveal button:disabled { opacity:.45; cursor:default; }
+.reveal .quiz .status { min-block-size:1.4em; font-size:.7em; text-align:center; }
+.reveal .quiz ol { display:block; margin-inline-start:1.4em; font-size:.66em; }
+.reveal .quiz ol[hidden] { display:none; }
+.reveal .results li { margin-block:.35em; padding:.2em .6em; border-radius:8px; }
+.reveal .results li.right { background:var(--green-soft); }
+.reveal .results li.wrong { background:var(--red-soft); }
+.reveal .quiz svg { max-height:165px; }
+.reveal .quiz .results svg { max-height:140px; margin:0; }
+
+/* portrait phones, see phone.html */
+@media (max-width:600px) and (orientation:portrait) {
+  .reveal math[display=block] { font-size:.85em; }
+}
+
+/* Scroll view kills widgets and quiz, so its menu entry is hidden. */
+.slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
