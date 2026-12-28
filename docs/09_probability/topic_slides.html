@@ -1449,7 +1449,7 @@ margin-right: 0; }
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>C</mi><mi>n</mi><mi>k</mi></msubsup><mspace width="0.167em"></mspace><msup><mi>p</mi><mi>k</mi></msup><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P_n(k) = C_n^k \, p^k q^{n-k}, \qquad q = 1 - p.</annotation></semantics></math></p>
 </div>
 <div class="box good fragment">
-<p><span class="tag">Example</span> Exactly 2 heads in 4 tosses: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mn>4</mn><mn>2</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>3</mn><mn>8</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">C_4^2 \left(\frac12\right)^4 = \dfrac38</annotation></semantics></math>.</p>
+<p><span class="tag">Example</span> Exactly 2 heads in 4 tosses of a fair coin: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mn>4</mn><mn>2</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>3</mn><mn>8</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">C_4^2 \left(\frac12\right)^4 = \dfrac38.</annotation></semantics></math></p>
 </div>
 </section>
 <section id="where-next" class="slide level2">
@@ -1845,7 +1845,7 @@ margin-right: 0; }
         + [0, top / 2, top].map(i => `<text x="${X(i)}" y="262" text-anchor="middle">${Math.round(i)}</text>`).join('');
       const stride = Math.max(1, Math.floor(history.length / 400));
       const path = history.filter((_, i) => i % stride === 0 || i === history.length - 1);
-      figure.innerHTML = `<svg viewBox="0 0 500 270" width="500" height="270" role="img" aria-label="Relative frequency against the number of trials" font-size="15" fill="#1b3a5c">`
+      figure.innerHTML = `<svg viewBox="0 0 520 270" width="520" height="270" role="img" aria-label="Relative frequency against the number of trials" font-size="15" fill="#1b3a5c">`
         + `${grid}<path d="M50,20V240H490" stroke="#52606d" stroke-width="2" fill="none"/>`
         + `<path d="M50,${Y(p)}H490" stroke="#dd6b20" stroke-width="3" stroke-dasharray="8 6"/>`
         + (path.length ? `<path d="M${path.map(([i, v]) => `${X(i)},${Y(v)}`).join('L')}" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>` : '')

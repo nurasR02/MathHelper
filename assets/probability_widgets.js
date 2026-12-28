@@ -119,7 +119,7 @@
         + [0, top / 2, top].map(i => `<text x="${X(i)}" y="262" text-anchor="middle">${Math.round(i)}</text>`).join('');
       const stride = Math.max(1, Math.floor(history.length / 400));
       const path = history.filter((_, i) => i % stride === 0 || i === history.length - 1);
-      figure.innerHTML = `<svg viewBox="0 0 500 270" width="500" height="270" role="img" aria-label="Relative frequency against the number of trials" font-size="15" fill="#1b3a5c">`
+      figure.innerHTML = `<svg viewBox="0 0 520 270" width="520" height="270" role="img" aria-label="Relative frequency against the number of trials" font-size="15" fill="#1b3a5c">`
         + `${grid}<path d="M50,20V240H490" stroke="#52606d" stroke-width="2" fill="none"/>`
         + `<path d="M50,${Y(p)}H490" stroke="#dd6b20" stroke-width="3" stroke-dasharray="8 6"/>`
         + (path.length ? `<path d="M${path.map(([i, v]) => `${X(i)},${Y(v)}`).join('L')}" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>` : '')

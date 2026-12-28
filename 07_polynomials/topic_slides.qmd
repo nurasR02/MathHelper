@@ -33,9 +33,9 @@ The building blocks.
 
 ::: {.box .key}
 [Definition]{.tag}
-$$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad a_n \ne 0$$
+$$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$$
 
-$n$ is the **degree**, $a_n$ the leading coefficient, $a_0$ the constant term.
+with $a_n \ne 0$. $n$ is the **degree**, $a_n$ the leading coefficient, $a_0$ the constant term.
 :::
 
 ::: {.box .good .fragment}
@@ -133,12 +133,12 @@ A non-zero polynomial of degree $n$ has at most $n$ real roots.
 
 ::: {.box .key}
 [Rational root theorem]{.tag}
-Let $P$ have **integer** coefficients, $a_n \ne 0$, $a_0 \ne 0$. If $\dfrac{p}{q}$ in lowest terms is a root, then $p$ divides $a_0$ and $q$ divides $a_n$.
+Let $P$ have **integer** coefficients, $a_n \ne 0$ and $a_0 \ne 0$. If $\dfrac{p}{q}$ in lowest terms is a root, then $p$ divides $a_0$ and $q$ divides $a_n$.
 :::
 
 ::: {.box .good .fragment}
 [Integer roots]{.tag}
-An integer root must divide the constant term $a_0$.
+With integer coefficients, every nonzero integer root divides $a_0$.
 :::
 
 ## Game: root hunt
@@ -211,9 +211,9 @@ For $P(x) > 0$ or $P(x) < 0$:
 
 ::: {.incremental}
 1. Factor $P$ and mark its real zeros on a number line.
-2. Between neighbouring zeros the sign cannot change: find it on each interval.
+2. Between neighbouring zeros, and beyond the outer ones, the sign cannot change: find it on each interval.
 3. At a zero of **odd** multiplicity the sign changes; at **even** multiplicity it does not.
-4. Take the intervals with the sign you need.
+4. Take the intervals with the sign you need. For $\ge$ or $\le$, include the zeros.
 :::
 
 ## Drag the roots

@@ -216,7 +216,7 @@ $$P_n(k) = C_n^k \, p^k q^{n-k}, \qquad q = 1 - p.$$
 
 ::: {.box .good .fragment}
 [Example]{.tag}
-Exactly 2 heads in 4 tosses: $C_4^2 \left(\frac12\right)^4 = \dfrac38$.
+Exactly 2 heads in 4 tosses of a fair coin: $C_4^2 \left(\frac12\right)^4 = \dfrac38.$
 :::
 
 ## Where next

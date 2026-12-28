@@ -33,7 +33,7 @@ What does $f(x)$ approach?
 
 ::: {.box .key}
 [Limit]{.tag}
-$\displaystyle\lim_{x \to a} f(x) = L$ means: $f(x)$ is as close to $L$ as we like for all $x \ne a$ close enough to $a$.
+$\displaystyle\lim_{x \to a} f(x) = L$ means: $f(x)$ is as close to $L$ as we like for all $x \ne a$ close enough to $a$. Here $f$ is defined at points $x \ne a$ arbitrarily close to $a$.
 :::
 
 ::: {.box .fragment}
@@ -177,7 +177,7 @@ $$\lim_{x \to 0} \dfrac{\sin x}{x} = 1$$
 
 ::: {.box .good .fragment}
 [Consequences]{.tag}
-$\dfrac{\tan x}{x} \to 1$ and $\dfrac{\sin kx}{x} = k \cdot \dfrac{\sin kx}{kx} \to k$.
+$\dfrac{\tan x}{x} \to 1$ and $\dfrac{\sin kx}{x} = k \cdot \dfrac{\sin kx}{kx} \to k$ for $k \ne 0$.
 :::
 
 ## Why it is 1
@@ -190,7 +190,7 @@ $\dfrac{\tan x}{x} \to 1$ and $\dfrac{\sin kx}{x} = k \cdot \dfrac{\sin kx}{kx} 
 :::
 
 ::: {style="font-size:.5em; text-align:center"}
-Areas: triangle ≤ sector ≤ large triangle. So $\cos x < \dfrac{\sin x}{x} < 1$ for $0 < x < \dfrac\pi2$.
+Areas: triangle ≤ sector ≤ large triangle. So $\cos x < \dfrac{\sin x}{x} < 1$ for $0 < x < \dfrac\pi2$. Since $\dfrac{\sin x}{x}$ is even, both one-sided limits at $0$ are $1$.
 :::
 
 # Continuity and breaks {#continuity .section-slide}
@@ -202,7 +202,7 @@ A graph without lifting the pen.
 ::: {.box .key}
 [Continuity at a point]{.tag}
 
-$f$ is continuous at $a$ if it is defined at $a$ and $\displaystyle\lim_{x \to a} f(x) = f(a)$.
+$f$ is continuous at $a$ if it is defined at $a$ and $\displaystyle\lim_{x \to a} f(x) = f(a)$. At an end of the domain use the one-sided limit.
 :::
 
 ::: {.box .good .fragment}

@@ -4,7 +4,7 @@
     { name: '(x² − 4)/(x − 2)', a: 2, f: x => x === 2 ? NaN : (x * x - 4) / (x - 2), left: 4, right: 4, say: 'A hole: both sides approach 4, but f(2) does not exist.' },
     { name: 'sin x / x', a: 0, f: x => x ? Math.sin(x) / x : NaN, left: 1, right: 1, say: 'Both sides approach 1.' },
     { name: 'x + 1 for x < 1, x − 1 for x ≥ 1', a: 1, f: x => x < 1 ? x + 1 : x - 1, left: 2, right: 0, say: 'The sides disagree (2 and 0): no limit.' },
-    { name: '1/(x − 1)', a: 1, f: x => x === 1 ? NaN : 1 / (x - 1), left: -Infinity, right: Infinity, say: 'The values grow without bound: no finite limit.' },
+    { name: '1/(x − 1)', a: 1, f: x => x === 1 ? NaN : 1 / (x - 1), left: -Infinity, right: Infinity, say: 'The values grow without bound in absolute value: no finite limit.' },
   ];
   const STEPS = [1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.001];
   const CLOSE = [
@@ -33,9 +33,9 @@
   ];
   // y = f(x) with the line y = kx + b and the vertical line x = pole.
   const ASYMPTOTES = [
-    { name: '1/(x − 2)', pole: 2, k: 0, b: 0, f: x => 1 / (x - 2), line: 'y = 0 (horizontal)' },
-    { name: '(2x + 1)/(x − 1)', pole: 1, k: 0, b: 2, f: x => (2 * x + 1) / (x - 1), line: 'y = 2 (horizontal)' },
-    { name: '(x² + 1)/x', pole: 0, k: 1, b: 0, f: x => (x * x + 1) / x, line: 'y = x (oblique)' },
+    { name: '1/(x − 2)', pole: 2, k: 0, b: 0, f: x => 1 / (x - 2), line: 'y = 0 (horizontal, dotted)' },
+    { name: '(2x + 1)/(x − 1)', pole: 1, k: 0, b: 2, f: x => (2 * x + 1) / (x - 1), line: 'y = 2 (horizontal, dotted)' },
+    { name: '(x² + 1)/x', pole: 0, k: 1, b: 0, f: x => (x * x + 1) / x, line: 'y = x (oblique, dotted)' },
   ];
 
   if (typeof module === 'object') { module.exports = { WALKS, CLOSE, bestDelta, squeeze, KINDS, ASYMPTOTES }; return; }
@@ -55,12 +55,12 @@
     const grid = xs.map(x => `M${X(x)},10V270`).join('') + ys.map(y => `M50,${Y(y)}H490`).join('');
     const axes = (y0 < 0 && y1 > 0 ? `M50,${Y(0)}H490` : '') + (x0 < 0 && x1 > 0 ? `M${X(0)},10V270` : '');
     const text = xs.map(x => `<text x="${X(x)}" y="290" text-anchor="middle">${num(x)}</text>`).join('')
-      + ys.map(y => `<text x="43" y="${Y(y) + 5}" text-anchor="end">${num(y, 3)}</text>`).join('');
+      + ys.map(y => `<text x="43" y="${Y(y) + 5}" text-anchor="end">${num(y, 7)}</text>`).join('');
     // Path of fn between two ends; the pen lifts at breaks.
-    const path = (fn, from = x0, to = x1, gap) => {
+    const path = (fn, from = x0, to = x1, gap, n = 400) => {
       let d = '', pen = 'M', last;
-      for (let i = 0; i <= 400; i++) {
-        const x = from + (to - from) * i / 400, y = fn(x);
+      for (let i = 0; i <= n; i++) {
+        const x = from + (to - from) * i / n, y = fn(x);
         // No segment may cross or touch the break.
         const atGap = gap !== undefined && Math.abs(x - gap) < 1e-9, broke = gap !== undefined && last < gap && x > gap;
         last = x;
@@ -72,7 +72,7 @@
       }
       return d;
     };
-    return `<svg viewBox="0 0 500 300" width="500" height="300" role="img" aria-label="${label}"><clipPath id="${clip}"><rect x="50" y="10" width="440" height="260"/></clipPath>`
+    return `<svg viewBox="-35 0 535 300" width="535" height="300" role="img" aria-label="${label}"><clipPath id="${clip}"><rect x="50" y="10" width="440" height="260"/></clipPath>`
       + line(grid, '#dbe2ea') + line(axes, '#52606d', 2) + `<rect x="50" y="10" width="440" height="260" fill="none" stroke="#a0aec0"/>`
       + `<g clip-path="url(#${clip})">${body({ X, Y, path })}</g>`
       + `<g font-size="16" fill="#1b3a5c">${text}</g></svg>`;
@@ -100,7 +100,7 @@
           + (i < 2 ? dot(X(c.a), Y(c.left), '#2b6cb0', true) : i === 2 ? dot(X(1), Y(2), '#2b6cb0', true) + dot(X(1), Y(0), '#2b6cb0') : '')
           + `<rect x="${X(c.a - h) - 7}" y="${Y(l) - 7}" width="14" height="14" fill="#dd6b20"/>` + dot(X(c.a + h), Y(r), '#2f855a'));
       el.querySelector('.prompt').textContent = `y = ${c.name}, near x = ${c.a}`;
-      el.querySelector('.readout').innerHTML = `■ left: f(${num(c.a - h)}) = <b>${num(l, 6)}</b> &emsp; ● right: f(${num(c.a + h)}) = <b>${num(r, 6)}</b>`
+      el.querySelector('.readout').innerHTML = `■ left: f(${num(c.a - h)}) = <b>${num(l, 7)}</b> &emsp; ● right: f(${num(c.a + h)}) = <b>${num(r, 7)}</b>`
         + `<br>${k === STEPS.length - 1 ? c.say : 'Step closer.'}`;
       farther.disabled = k === 0;
       closer.disabled = k === STEPS.length - 1;
@@ -141,7 +141,7 @@
       const r = CLOSE[i], best = bestDelta(r);
       result.textContent = d > best ? `✗ Too wide: the dashed part leaves the band. Make it narrower.`
         : d < best ? `✓ It works: every x within ${d} of ${r.a} stays in the band. Can you go wider?`
-          : `✓ The widest possible here: ${best}.`;
+          : `✓ The widest of the offered steps: ${best}.`;
     });
     next.addEventListener('click', () => { i = (i + 1) % CLOSE.length; d = 1.5; result.textContent = ''; draw(); });
     draw();
@@ -181,8 +181,8 @@
       const a = ASYMPTOTES[i], [r, step] = SPANS[z], ticks = ints(-r + step, r - step, step);
       el.querySelector('.figure').innerHTML = graph([-r, r, -r, r], ticks, ticks, `Graph of y = ${a.name} with its asymptotes`,
         ({ X, Y, path }) => line(`M${X(a.pole)},10V270`, '#dd6b20', 3, 'stroke-dasharray="8 6"')
-          + line(path(x => a.k * x + a.b), '#2f855a', 3, 'stroke-dasharray="3 5"') + line(path(a.f, -r, r, a.pole), '#2b6cb0', 3));
-      el.querySelector('.readout').innerHTML = `y = ${a.name} &emsp; vertical: x = ${a.pole} (long dashes) &emsp; ${a.line} (dotted)`;
+          + line(path(x => a.k * x + a.b), '#2f855a', 3, 'stroke-dasharray="3 5"') + line(path(a.f, -r, r, a.pole, 8000), '#2b6cb0', 3));
+      el.querySelector('.readout').innerHTML = `y = ${a.name} &emsp; vertical: x = ${a.pole} (long dashes) &emsp; ${a.line}`;
       zoom.textContent = z === SPANS.length - 1 ? 'Zoom back in' : 'Zoom out';
     };
     picks.forEach((b, j) => b.addEventListener('click', () => { i = j; z = 0; press(picks, b); draw(); }));
@@ -204,7 +204,7 @@
       el.querySelector('.figure').innerHTML = graph([-4, 4, -4, 4], ints(-3, 3), ints(-3, 3), `Graph of a function near x = ${r.a}`,
         ({ X, Y, path }) => {
           const left = r.f(r.a - 1e-6), right = r.f(r.a + 1e-6), v = r.f(r.a);
-          return line(path(r.f, -4, 4, r.a), '#2b6cb0', 4)
+          return line(path(r.f, -4, 4, r.kind === 'continuous' ? undefined : r.a), '#2b6cb0', 4)
             + (hole ? dot(X(r.a), Y(left), '#2b6cb0', true) + (r.kind === 'jump' ? dot(X(r.a), Y(right), '#2b6cb0', true) : '') : '')
             + (hole && Number.isFinite(v) ? dot(X(r.a), Y(v), '#2b6cb0') : '');
         });
