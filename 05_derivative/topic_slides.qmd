@@ -58,7 +58,7 @@ For $f(x) = x^2$ from $1$ to $3$: $\dfrac{9 - 1}{2} = 4$.
 :::
 
 ::: {style="font-size:.55em; text-align:center"}
-Drag Q towards P, or focus the picture and use the arrow keys.
+$f(x) = x^2/2$, $P$ at $x = 1$. Drag Q towards P, or use the arrow keys.
 :::
 
 # The derivative and the tangent {#derivative .section-slide}
@@ -82,7 +82,9 @@ For $f(x) = x^2$: $\dfrac{(a + h)^2 - a^2}{h} = 2a + h \to 2a$. So $f'(a) = 2a$.
 ## Equation of the tangent
 
 ::: {.box .key}
-[Tangent at x = a]{.tag}
+[Tangent line]{.tag}
+At the point with $x = a$:
+
 $$y = f(a) + f'(a)(x - a)$$
 :::
 
@@ -108,7 +110,7 @@ No more limits by hand.
 
 ## Power and sum
 
-| $f(x)$ | $c$ | $x$ | $x^n$ | $\sqrt{x}$ | $\dfrac1x$ |
+| $f(x)$ | $c$ | $x$ | $x^n$ | $\sqrt{x}$, $x > 0$ | $\dfrac1x$, $x \ne 0$ |
 |:-|:-|:-|:-|:-|:-|
 | $f'(x)$ | $0$ | $1$ | $n x^{n-1}$ | $\dfrac{1}{2\sqrt{x}}$ | $-\dfrac{1}{x^2}$ |
 
@@ -207,7 +209,9 @@ A point of the domain where $f'(x) = 0$ or $f'(x)$ does not exist.
 :::
 
 ::: {.box .key .fragment}
-[Test at a critical point where f is continuous]{.tag}
+[Extremum test]{.tag}
+At a critical point where $f$ is continuous:
+
 $f'$ changes from $+$ to $-$: **local maximum**.
 
 $f'$ changes from $-$ to $+$: **local minimum**.
@@ -221,7 +225,9 @@ $f(x) = x^3$ has $f'(0) = 0$ but keeps increasing: no extremum.
 ## Example
 
 ::: {.box .good}
-[f(x) = x³ − 3x]{.tag}
+[A cubic]{.tag}
+$f(x) = x^3 - 3x$
+
 $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$
 :::
 
@@ -259,7 +265,7 @@ Cut equal squares of side $x$ from the corners of a $12 \times 12$ sheet and fol
 
 ::: {.incremental}
 1. $V(x) = x(12 - 2x)^2$ with $0 < x < 6$.
-2. $V'(x) = 12x^2 - 96x + 144 = 12(x - 2)(x - 6)$
+2. $V'(x) = 12x^2 - 96x + 144$ $= 12(x - 2)(x - 6)$
 3. $V'$ changes from $+$ to $-$ at $x = 2$: a maximum.
 4. Answer: $x = 2$, $V = 128$.
 :::

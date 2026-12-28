@@ -1530,7 +1530,7 @@ margin-right: 0; }
       const f = [[a, n], [b, 1], [c, 0]];
       return {
         f: poly(f),
-        choices: [diff(f), [[a * n, n], [b, 0]], [[a, n - 1], [b, 0]], [...diff(f), [c, 0]], [[a * n, n - 1]]]
+        choices: [diff(f), [[a * n, n], [b, 0]], [[a, n - 1], [b, 0]], [[a * n, n - 1], [b + c, 0]], [[a * n, n - 1]]]
           .map(t => [poly(t), x => value(t, x)]),
         why: ['Power rule: (xⁿ)′ = n·xⁿ⁻¹. Differentiate term by term; a constant gives 0.'],
       };

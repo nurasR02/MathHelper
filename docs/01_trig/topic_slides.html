@@ -2334,8 +2334,9 @@ margin-right: 0; }
   }
   // Curves run a unit past the grid; the svg box can be wider than the viewBox, so clip them.
   let clips = 0;
-  const clipped = (r, s, body) => `<clipPath id="clip${++clips}"><rect x="${-r * s}" y="${-r * s}" width="${2 * r * s}" height="${2 * r * s}"/></clipPath>`
+  const clipBox = (x, y, w, h, body) => `<clipPath id="clip${++clips}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`
     + `<g clip-path="url(#clip${clips})">${body}</g>`;
+  const clipped = (r, s, body) => clipBox(-r * s, -r * s, 2 * r * s, 2 * r * s, body);
   const frame = (r, s, label, body) => svg(`${-r * s} ${-r * s} ${2 * r * s} ${2 * r * s}`, 2 * r * s, 2 * r * s, label,
     axes(r, s) + clipped(r, s, body));
   const press = (buttons, on) => buttons.forEach(b => {
@@ -2646,10 +2647,14 @@ margin-right: 0; }
         `Graph of y = x²/2 with the ${h ? 'secant PQ' : 'tangent at P'}`,
         line(grid, GRID) + line(`M${X(-3)},0H${X(5)}M0,${Y(8.5)}V${Y(-1)}`, MUTED, 2)
         + line(path(-3, 4.1, x => `${X(x)},${Y(f(x))}`), BLUE, 4)
-        + through(X(1), Y(0.5), secant(h), 3 * S / Math.hypot(1, secant(h)), h ? ORANGE : GREEN)
+        // Long enough to reach Q however far it is dragged.
+        + clipBox(X(-3), Y(8.5), 8 * S, 9.5 * S, through(X(1), Y(0.5), secant(h),
+          Math.max(3 * S / Math.hypot(1, secant(h)), Math.abs(h) * S + 30), h ? ORANGE : GREEN))
         + `<circle cx="${X(1)}" cy="${Y(0.5)}" r="7" fill="${NAVY}"/>`
         + knob(X(1 + h), Y(f(1 + h)), h ? ORANGE : GREEN)
-        + labels(`<text x="${X(1) + 8}" y="${Y(0.5) + 22}">P</text>` + (h ? `<text x="${X(1 + h) - 26}" y="${Y(f(1 + h)) - 10}">Q</text>` : '')));
+        + labels([-2, -1, 1, 2, 3, 4].map(k => `<text x="${X(k)}" y="18" text-anchor="middle">${plain(k)}</text>`).join('')
+          + [1, 2, 3, 4, 5, 6, 7].map(k => `<text x="-7" y="${Y(k) + 5}" text-anchor="end">${k}</text>`).join('')
+          + `<text x="${X(1) + 8}" y="${Y(0.5) + 22}">P</text>` + (h ? `<text x="${X(1 + h) - 26}" y="${Y(f(1 + h)) - 10}">Q</text>` : '')));
       el.querySelector('.readout').innerHTML = `h = ${plain(h)} &emsp; `
         + (h ? `secant slope = (f(1 + h) − f(1))/h = <b style="color:${ORANGE}">${plain(secant(h))}</b>`
           : `<b style="color:${GREEN}">tangent: f′(1) = 1</b>`);
@@ -2679,7 +2684,8 @@ margin-right: 0; }
         + line(`M${X(x)},${Y(f(x))}V${D(m)}`, color, 2, 'stroke-dasharray="5 5"')
         + `<circle cx="${X(x)}" cy="${D(m)}" r="7" fill="${color}"/>` + knob(X(x), Y(f(x)), color)
         + labels(`<text x="${X(-2.65)}" y="-108">f(x) = x³/3 − x</text><text x="${X(-2.65)}" y="${D(4.8)}">f′(x)</text>`
-          + [-2, -1, 1, 2].map(k => `<text x="${X(k)}" y="${D(0) + 20}" text-anchor="middle">${plain(k)}</text>`).join('')));
+          + [-2, -1, 1, 2].map(k => `<text x="${X(k)}" y="${D(0) + 20}" text-anchor="middle">${plain(k)}</text>`).join('')
+          + [-1, 1, 2, 3, 4, 5].map(k => `<text x="-7" y="${D(k) + (k < 0 ? 18 : 5)}" text-anchor="end">${plain(k)}</text>`).join('')));
       el.querySelector('.readout').innerHTML = `x = ${plain(x)} &emsp; slope f′(x) = <b style="color:${color}">${num(m, 2)}</b> &emsp; `
         + (m > 0 ? 'f is increasing' : m < 0 ? 'f is decreasing' : x < 0 ? 'local maximum' : 'local minimum');
       sync();

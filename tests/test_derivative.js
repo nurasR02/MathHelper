@@ -96,6 +96,7 @@ function check(q, label) {
   assert.strictEqual(q.options.length, 4, label);
   assert.strictEqual(new Set(q.options).size, 4, label);
   const text = [q.prompt, ...q.options, ...q.solution].join(' ');
+  for (const o of q.options) assert(o.split(/ [+−] /).filter(t => /^−?\d+$/.test(t)).length <= 1, `${label} two constants ${o}`);
   assert(!/NaN|Infinity|undefined|null|\+ −|− −|\+ \+|(^|\D)1x|(^|\s)0x/.test(text), `${label} ${text}`);
   assert(q.solution.at(-1).endsWith(` ${q.options[q.answer]}.`), `${label} ${q.solution.at(-1)}`);
   checks[kind(q)](q, label);

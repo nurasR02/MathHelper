@@ -152,8 +152,8 @@ $<$ and $>$ leave the ends out. $\le$ and $\ge$ include them.
 ## Example
 
 ::: {.box .good}
-[sin x > 1/2]{.tag}
-The points above the line $y = \dfrac12$ run from $\dfrac{\pi}{6}$ to $\dfrac{5\pi}{6}$:
+[Example]{.tag}
+For $\sin x > \dfrac12$ the points above the line $y = \dfrac12$ run from $\dfrac{\pi}{6}$ to $\dfrac{5\pi}{6}$:
 
 $$\dfrac{\pi}{6} + 2\pi k < x < \dfrac{5\pi}{6} + 2\pi k$$
 :::
