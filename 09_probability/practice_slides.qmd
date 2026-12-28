@@ -1,0 +1,32 @@
+---
+title: "Combinatorics and probability: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Counting
+
+::: {data-practice="count" data-set="probabilitySet"}
+:::
+
+## Classical probability
+
+::: {data-practice="classical" data-set="probabilitySet"}
+:::
+
+## Combining events
+
+::: {data-practice="compound" data-set="probabilitySet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="probabilitySet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/probability.js"></script>
+<script src="../assets/practice.js"></script>
+```

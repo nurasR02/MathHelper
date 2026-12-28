@@ -1,0 +1,248 @@
+---
+title: "Combinatorics and probability"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Sum and product rules](#rules)
+:::
+::: {.box}
+[2. Permutations, arrangements, combinations](#counting)
+:::
+::: {.box}
+[3. Binomial theorem](#binomial)
+:::
+::: {.box}
+[4. Probability](#probability)
+:::
+::: {.box}
+[5. Conditional probability, Bernoulli trials](#trials)
+:::
+::::
+
+# Sum and product rules {#rules .section-slide}
+
+Counting without listing.
+
+## Two rules
+
+::: {.box .key}
+[Sum rule]{.tag}
+If an object can be chosen in $m$ ways **or** in $n$ other ways, with no overlap, there are $m + n$ choices.
+:::
+
+::: {.box .good .fragment}
+[Product rule]{.tag}
+If a first choice has $m$ ways and after **each** of them a second has $n$ ways, there are $mn$ choices.
+:::
+
+::: {.box .fragment}
+[Example]{.tag}
+3 shirts and 4 ties: $3 \cdot 4 = 12$ outfits.
+:::
+
+# Permutations, arrangements, combinations {#counting .section-slide}
+
+Does the order matter?
+
+## Permutations
+
+::: {.box .key}
+[All n different objects in a row]{.tag}
+$$P_n = n! = 1 \cdot 2 \cdots n, \qquad 0! = 1$$
+:::
+
+::: {.box .fragment}
+[With repeated objects]{.tag}
+If there are $n_1$ alike of one kind, …, $n_k$ of another, $n_1 + \dots + n_k = n$:
+
+$$\dfrac{n!}{n_1! \, n_2! \cdots n_k!}$$
+:::
+
+## Arrange the letters
+
+::: {.widget .letters-widget data-prevent-swipe="true"}
+```{=html}
+<p class="prompt"></p>
+<div class="ctl tiles"></div>
+<p class="made" aria-live="polite"></p>
+<div class="ctl"><button type="button" class="clear">Clear</button><button type="button" class="next">Another word</button></div>
+<div class="readout" aria-live="polite"></div>
+<p class="found"></p>
+```
+:::
+
+## Arrangements and combinations
+
+::: {.box}
+[Ordered choice of k from n, no repeats]{.tag}
+$$A_n^k = \dfrac{n!}{(n - k)!}, \qquad 0 \le k \le n$$
+:::
+
+::: {.box .key .fragment}
+[Unordered choice of k from n]{.tag}
+$$C_n^k = \dfrac{n!}{k!\,(n - k)!}, \qquad 0 \le k \le n$$
+:::
+
+::: {.box .fragment}
+[Ordered, repeats allowed]{.tag}
+$n^k$ ways.
+:::
+
+## Which one?
+
+::: {.box .good}
+[From 10 students]{.tag}
+Captain and deputy: $A_{10}^2 = 90$.
+
+Team of two: $C_{10}^2 = 45$.
+:::
+
+# Binomial theorem {#binomial .section-slide}
+
+Powers of a sum.
+
+## The theorem
+
+::: {.box .key}
+[Natural n]{.tag}
+$$(a + b)^n = \sum_{k=0}^{n} C_n^k \, a^{n-k} b^k$$
+:::
+
+::: {.box .fragment}
+[Pascal's rule]{.tag}
+$C_n^k = C_{n-1}^{k-1} + C_{n-1}^{k}$ for $0 < k < n$.
+:::
+
+## Pascal's triangle
+
+::: {.widget .pascal-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.5em; text-align:center"}
+Press any number. Rows start at $n = 0$, places at $k = 0$.
+:::
+
+# Probability {#probability .section-slide}
+
+Measuring chance.
+
+## Classical probability
+
+::: {.box .key}
+[Equally likely outcomes]{.tag}
+$$P(A) = \dfrac{m}{n}$$
+
+$n$ outcomes in all, $m$ of them favourable to $A$. So $0 \le P(A) \le 1$.
+:::
+
+::: {.box .good .fragment}
+[Complement]{.tag}
+$P(\text{not } A) = 1 - P(A)$
+:::
+
+## Addition and multiplication
+
+::: {.box}
+[Addition]{.tag}
+$P(A \cup B) = P(A) + P(B) - P(A \cap B)$. For events that cannot happen together, the last term is $0$.
+:::
+
+::: {.box .key .fragment}
+[Independent events]{.tag}
+$A$ and $B$ are independent when $P(A \cap B) = P(A) \, P(B)$.
+:::
+
+## Build a tree
+
+::: {.widget .tree-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-ball="r" data-step="-1" aria-label="one red ball fewer">− red</button><button type="button" data-ball="r" data-step="1" aria-label="one red ball more">+ red</button><button type="button" data-ball="b" data-step="-1" aria-label="one blue ball fewer">− blue</button><button type="button" data-ball="b" data-step="1" aria-label="one blue ball more">+ blue</button><button type="button" class="mode"></button></div>
+<div class="figure"></div>
+<div class="ctl"><button type="button" data-event="RR">both red</button><button type="button" data-event="one">one of each</button><button type="button" data-event="least">at least one red</button><button type="button" data-event="same">same colour</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Experiment
+
+::: {.widget .sim-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><button type="button" data-exp>Coin</button><button type="button" data-exp>Two dice</button><button type="button" data-exp>Urn</button><button type="button" data-exp>Four rolls</button></div>
+<div class="figure"></div>
+<div class="ctl"><button type="button" data-run="10">Run 10</button><button type="button" data-run="100">Run 100</button><button type="button" data-run="1000">Run 1000</button><button type="button" class="reset">Reset</button></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+# Conditional probability, Bernoulli trials {#trials .section-slide}
+
+New information, repeated tries.
+
+## Conditional probability
+
+::: {.box .key}
+[Given that B happened]{.tag}
+$$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}, \qquad P(B) > 0$$
+:::
+
+::: {.box .good .fragment}
+[Multiplication rule]{.tag}
+$P(A \cap B) = P(B) \, P(A \mid B)$
+:::
+
+::: {.box .fragment}
+[Example]{.tag}
+3 red and 2 blue balls, no return: $P(\text{both red}) = \dfrac35 \cdot \dfrac24 = \dfrac{3}{10}$.
+:::
+
+## Bernoulli trials
+
+::: {.box .key}
+[n independent trials, the same p]{.tag}
+The probability of exactly $k$ successes is
+
+$$P_n(k) = C_n^k \, p^k q^{n-k}, \qquad q = 1 - p.$$
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+Exactly 2 heads in 4 tosses: $C_4^2 \left(\frac12\right)^4 = \dfrac38$.
+:::
+
+## Where next
+
+::: {.box}
+[Polynomials]{.tag}
+The binomial theorem expands powers into [polynomials](../07_polynomials/topic_slides.html).
+:::
+
+```{=html}
+<style>
+.reveal .pascal-widget .figure div { display:flex; justify-content:center; gap:.2em; margin-block:.2em; }
+.reveal .pascal-widget button { inline-size:2.3em; block-size:1.8em; padding:0; }
+.reveal .pascal-widget button.parent { border-style:dashed; border-color:var(--orange); border-width:4px; }
+.reveal :is(.tree-widget, .sim-widget) .figure { width:100%; }
+.reveal :is(.tree-widget, .sim-widget) svg { width:100%; height:auto; max-height:310px; }
+.reveal :is(.tree-widget, .sim-widget) .ctl { gap:.5em; margin-block:.2em; }
+.reveal .letters-widget .tiles button { min-inline-size:2em; font-size:1.3em; }
+.reveal .letters-widget .tiles button[aria-disabled="true"] { opacity:.35; border-style:dashed; }
+.reveal .letters-widget .made { min-block-size:1.4em; margin:.3em 0; text-align:center; letter-spacing:.3em; font-weight:700; }
+.reveal .letters-widget .found { font-size:.6em; text-align:center; white-space:pre-wrap; }
+@media (max-width:600px) and (orientation:portrait) {
+  .reveal :is(.tree-widget, .sim-widget) svg { max-height:560px; }
+}
+</style>
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/probability_widgets.js"></script>
+```
