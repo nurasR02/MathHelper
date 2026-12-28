@@ -741,6 +741,25 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 }
 
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
+
+.reveal :is(.secant-widget, .trace-derivative, .box-widget) .figure { width:100%; }
+.reveal :is(.secant-widget, .trace-derivative, .box-widget) svg { width:100%; height:auto; max-height:460px; }
+.reveal .trace-derivative svg { max-height:490px; }
+.reveal .slope-game svg { max-height:360px; }
+@media (max-width:600px) and (orientation:portrait) {
+.reveal :is(.secant-widget, .trace-derivative, .box-widget, .slope-game) svg { max-height:760px; }
+.reveal .slope-game .figure { width:100%; }
+.reveal .slope-game svg { width:100%; height:auto; }
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+.reveal .solve-game svg { width:100%; height:auto; max-height:none; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+.reveal .solve-game { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto 1fr; column-gap:1em; align-items:center; }
+.reveal .solve-game .figure { grid-row:1 / 4; grid-column:1; }
+.reveal .solve-game svg { width:auto; height:540px; max-height:none; }
+}
 </style>
   <style type="text/css">.reveal
 div.sourceCode

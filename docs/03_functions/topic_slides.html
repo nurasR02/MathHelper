@@ -741,6 +741,25 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 }
 
 .slide-tool-item:has([onclick*="toggleScrollView"]) { display:none !important; }
+
+.reveal :is(.secant-widget, .trace-derivative, .box-widget) .figure { width:100%; }
+.reveal :is(.secant-widget, .trace-derivative, .box-widget) svg { width:100%; height:auto; max-height:460px; }
+.reveal .trace-derivative svg { max-height:490px; }
+.reveal .slope-game svg { max-height:360px; }
+@media (max-width:600px) and (orientation:portrait) {
+.reveal :is(.secant-widget, .trace-derivative, .box-widget, .slope-game) svg { max-height:760px; }
+.reveal .slope-game .figure { width:100%; }
+.reveal .slope-game svg { width:100%; height:auto; }
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+.reveal .solve-game svg { width:100%; height:auto; max-height:none; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+.reveal .solve-game { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto 1fr; column-gap:1em; align-items:center; }
+.reveal .solve-game .figure { grid-row:1 / 4; grid-column:1; }
+.reveal .solve-game svg { width:auto; height:540px; max-height:none; }
+}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1845,8 +1864,22 @@ margin-right: 0; }
     return { ok: false, message: `✗ ${parts.filter(Boolean).join('; ')}.` };
   }
 
+  // Derivative: the secant of y = x²/2 through x = 1 and x = 1 + h (the tangent when h = 0).
+  const secant = h => 1 + h / 2;
+  const cubic = { f: x => x * x * x / 3 - x, df: x => x * x - 1 };
+  // Volume of the open box cut from a 12 by 12 sheet with corner squares of side x.
+  const boxVolume = x => x * (12 - 2 * x) ** 2;
+  const CURVES = {
+    cup: ['y = x²/4', x => x * x / 4, x => x / 2, [-3, -1, 1, 2, 3]],
+    cap: ['y = 3 − x²/2', x => 3 - x * x / 2, x => -x, [-1.5, -1, 0, 1, 2]],
+    cubic: ['y = x³/4 − x', x => x * x * x / 4 - x, x => 3 * x * x / 4 - 1, [-2, 0, 2]],
+  };
+  const SLOPE_ROUNDS = Object.values(CURVES).flatMap(([name, f, df, xs]) => xs.map(x => ({ name, f, x, m: df(x) })));
+  // Slope, to the nearest half and at most 4 either way, of the line to a point (dx, dy) away, y up.
+  const slopeThrough = (dx, dy) => Math.max(-4, Math.min(4, Math.round(2 * (dx ? dy / dx : Math.sign(dy) * 4)) / 2));
+
   if (typeof module === 'object') {
-    module.exports = { STOPS, levelText, satisfies, ROUND_SPECS, checkPicks, circleValues, waveFacts, inverseValues, angleAt, traceText, mirrorValues, ROUNDS, checkAngle,
+    module.exports = { secant, cubic, boxVolume, SLOPE_ROUNDS, slopeThrough, STOPS, levelText, satisfies, ROUND_SPECS, checkPicks, circleValues, waveFacts, inverseValues, angleAt, traceText, mirrorValues, ROUNDS, checkAngle,
       zigzag, zigzagInfo, transformFacts, PARITY, machineSteps };
     return;
   }
@@ -2412,8 +2445,8 @@ margin-right: 0; }
       + tools.ANGLES.map(d => {
         const x = R * Math.cos(d * Math.PI / 180), y = -R * Math.sin(d * Math.PI / 180);
         return `<g class="spot" role="button" tabindex="0" data-deg="${d}" aria-label="${piFrac(d, 180)}">`
-          + `<circle cx="${x}" cy="${y}" r="19" fill="transparent"/><circle class="mark" cx="${x}" cy="${y}" r="10"/>`
-          + `<text x="${x * 1.2}" y="${y * 1.17 + 5}" font-size="13" text-anchor="middle">${piFrac(d, 180)}</text></g>`;
+          + `<circle cx="${x}" cy="${y}" r="19.5" fill="transparent"/><circle class="mark" cx="${x}" cy="${y}" r="12"/>`
+          + `<text x="${x * 1.22}" y="${y * 1.18 + 5}" font-size="13" text-anchor="middle">${piFrac(d, 180)}</text></g>`;
       }).join(''));
     const spots = [...figure.querySelectorAll('.spot')];
     const show = () => spots.forEach(s => s.setAttribute('aria-pressed', picks.has(+s.dataset.deg)));
@@ -2447,6 +2480,151 @@ margin-right: 0; }
       if (r.ok && !solved) { score++; solved = true; }
       el.querySelector('.score').textContent = `Solved: ${score}`;
       result.textContent = r.message;
+    });
+    next.addEventListener('click', start);
+    start();
+  }
+  // Derivative widgets. Coordinates are SVG units, y down.
+  const path = (from, to, at) => {
+    const n = 120;
+    return to > from ? 'M' + Array.from({ length: n + 1 }, (_, i) => at(from + (to - from) * i / n)).join('L') : '';
+  };
+  const labels = text => `<g font-size="16" fill="${NAVY}" paint-order="stroke" stroke="#fff" stroke-width="4">${text}</g>`;
+  const through = (x, y, m, half, color, dash = '') =>
+    line(`M${x - half},${y + m * half}L${x + half},${y - m * half}`, color, 3, dash);
+
+  // Drag the second point Q towards P: the secant turns into the tangent.
+  for (const el of document.querySelectorAll('.secant-widget')) {
+    const S = 50, X = x => x * S, Y = y => -y * S, f = x => x * x / 2;
+    let h = 2.5;
+    const sync = draggable(el.querySelector('.figure'), {
+      label: 'Distance h from P to the second point Q', min: -3, max: 3, step: 0.25,
+      get: () => h, set: v => { h = v; draw(); }, at: px => px / S - 1,
+      text: v => `h ${v}, slope ${secant(v)}`,
+    });
+    const draw = () => {
+      let grid = '';
+      for (let k = -3; k <= 5; k++) grid += `M${X(k)},${Y(8.5)}V${Y(-1)}`;
+      for (let k = -1; k <= 8; k++) grid += `M${X(-3)},${Y(k)}H${X(5)}`;
+      el.querySelector('.figure').innerHTML = svg(`${X(-3)} ${Y(8.5)} ${8 * S} ${9.5 * S}`, 400, 475,
+        `Graph of y = x²/2 with the ${h ? 'secant PQ' : 'tangent at P'}`,
+        line(grid, GRID) + line(`M${X(-3)},0H${X(5)}M0,${Y(8.5)}V${Y(-1)}`, MUTED, 2)
+        + line(path(-3, 4.1, x => `${X(x)},${Y(f(x))}`), BLUE, 4)
+        + through(X(1), Y(0.5), secant(h), 3 * S / Math.hypot(1, secant(h)), h ? ORANGE : GREEN)
+        + `<circle cx="${X(1)}" cy="${Y(0.5)}" r="7" fill="${NAVY}"/>`
+        + knob(X(1 + h), Y(f(1 + h)), h ? ORANGE : GREEN)
+        + labels(`<text x="${X(1) + 8}" y="${Y(0.5) + 22}">P</text>` + (h ? `<text x="${X(1 + h) - 26}" y="${Y(f(1 + h)) - 10}">Q</text>` : '')));
+      el.querySelector('.readout').innerHTML = `h = ${plain(h)} &emsp; `
+        + (h ? `secant slope = (f(1 + h) − f(1))/h = <b style="color:${ORANGE}">${plain(secant(h))}</b>`
+          : `<b style="color:${GREEN}">tangent: f′(1) = 1</b>`);
+      sync();
+    };
+    draw();
+  }
+
+  // Drag along the graph: the tangent slope is plotted underneath, drawing f′.
+  for (const el of document.querySelectorAll('.trace-derivative')) {
+    const S = 80, X = x => x * S, Y = y => -y * 40, D = y => 300 - y * 30, { f, df } = cubic;
+    let x = -1.75;
+    const sync = draggable(el.querySelector('.figure'), {
+      label: 'Point x on the graph of f', min: -2.5, max: 2.5, step: 0.25,
+      get: () => x, set: v => { x = v; draw(); }, at: px => px / S,
+      text: v => `x ${v}, slope ${df(v)}`,
+    });
+    const draw = () => {
+      const m = df(x), color = m > 0 ? GREEN : m < 0 ? PINK : ORANGE;
+      const axis = (y0, top, bottom) => line(`M${X(-2.7)},${y0}H${X(2.7)}M0,${top}V${bottom}`, MUTED, 2)
+        + line([-2, -1, 1, 2].map(k => `M${X(k)},${top}V${bottom}`).join(''), GRID);
+      el.querySelector('.figure').innerHTML = svg(`${X(-2.7)} -130 ${X(5.4)} 480`, 432, 480, 'Graph of f above the graph of its derivative',
+        axis(0, -125, 115) + axis(D(0), D(5.5), D(-1.4))
+        + line(path(-2.5, 2.5, t => `${X(t)},${Y(f(t))}`), BLUE, 4)
+        + through(X(x), Y(f(x)), m * 40 / S, 70 / Math.hypot(1, m * 40 / S), color)
+        + line(path(-2.5, x, t => `${X(t)},${D(df(t))}`), NAVY, 4)
+        + line(`M${X(x)},${Y(f(x))}V${D(m)}`, color, 2, 'stroke-dasharray="5 5"')
+        + `<circle cx="${X(x)}" cy="${D(m)}" r="7" fill="${color}"/>` + knob(X(x), Y(f(x)), color)
+        + labels(`<text x="${X(-2.65)}" y="-108">f(x) = x³/3 − x</text><text x="${X(-2.65)}" y="${D(4.8)}">f′(x)</text>`
+          + [-2, -1, 1, 2].map(k => `<text x="${X(k)}" y="${D(0) + 20}" text-anchor="middle">${plain(k)}</text>`).join('')));
+      el.querySelector('.readout').innerHTML = `x = ${plain(x)} &emsp; slope f′(x) = <b style="color:${color}">${num(m, 2)}</b> &emsp; `
+        + (m > 0 ? 'f is increasing' : m < 0 ? 'f is decreasing' : x < 0 ? 'local maximum' : 'local minimum');
+      sync();
+    };
+    draw();
+  }
+
+  // Cut squares from a sheet, fold up a box, watch the volume.
+  for (const el of document.querySelectorAll('.box-widget')) {
+    const U = 22, figure = el.querySelector('.figure');
+    // Graph origin and size: beside the sheet, or under it on a portrait phone.
+    const layout = () => tall.matches ? { gx: 20, gy: 530, box: '-10 -10 310 570', w: 310, h: 570 }
+      : { gx: 340, gy: 250, box: '-10 -10 640 290', w: 640, h: 290 };
+    let x = 1;
+    const sync = draggable(figure, {
+      label: 'Side x of the cut squares', min: 0, max: 6, step: 0.25,
+      get: () => x, set: v => { x = v; draw(); },
+      at: (px, py) => {
+        const { gx } = layout();
+        const onGraph = tall.matches ? py > 12 * U + 5 : px > gx - 30;
+        return onGraph ? (px - gx) / 45 : Math.min(px, py) / U;
+      },
+      text: v => `x ${v}, volume ${boxVolume(v)}`,
+    });
+    const draw = () => {
+      const { gx, gy, box, w, h } = layout(), c = x * U, side = 12 * U, X = t => gx + 45 * t, Y = v => gy - 1.6 * v;
+      const corners = [[0, 0], [side - c, 0], [0, side - c], [side - c, side - c]]
+        .map(([a, b]) => `<rect x="${a}" y="${b}" width="${c}" height="${c}" fill="#fff" stroke="${PINK}" stroke-width="2" stroke-dasharray="5 4"/>`).join('');
+      figure.innerHTML = svg(box, w, h, 'A square sheet with cut corners, and the graph of the box volume',
+        `<rect width="${side}" height="${side}" fill="#eef4fb" stroke="${NAVY}" stroke-width="2"/>` + corners
+        + line(`M${c},${c}H${side - c}V${side - c}H${c}Z`, BLUE, 2, 'stroke-dasharray="7 5"') + knob(c, c)
+        + line(`M${X(0)},${Y(145)}V${gy}H${X(6.1)}`, MUTED, 2) + line(path(0, 6, t => `${X(t)},${Y(boxVolume(t))}`), BLUE, 4)
+        + line(`M${X(x)},${gy}V${Y(boxVolume(x))}H${X(0)}`, ORANGE, 2, 'stroke-dasharray="4 4"')
+        + knob(X(x), Y(boxVolume(x)), x === 2 ? GREEN : ORANGE)
+        + labels(`<text x="${side / 2}" y="${side / 2}" text-anchor="middle">12 − 2x = ${plain(12 - 2 * x)}</text>`
+          + `<text x="${X(0) + 8}" y="${Y(140)}">V(x)</text>`
+          + [2, 4, 6].map(k => `<text x="${X(k)}" y="${gy + 20}" text-anchor="middle">${k}</text>`).join('')));
+      el.querySelector('.readout').innerHTML = `x = ${plain(x)} &emsp; V = x(12 − 2x)² = <b>${plain(+boxVolume(x).toFixed(2))}</b>`
+        + (x === 2 ? ` &emsp; <b style="color:${GREEN}">the largest box</b>` : '');
+      sync();
+    };
+    tall.addEventListener('change', draw);
+    draw();
+  }
+
+  // Game: turn a line until it looks tangent, then check.
+  for (const el of document.querySelectorAll('.slope-game')) {
+    const [check, next] = el.querySelectorAll('button'), result = el.querySelector('.readout');
+    const S = 50;
+    let round, m, score = 0, solved, shown;
+    const sync = draggable(el.querySelector('.figure'), {
+      label: 'Slope of your line', min: -4, max: 4, step: 0.5, snap: 0.5,
+      get: () => m, set: v => { m = v; shown = false; result.textContent = ''; draw(); },
+      at: (px, py) => slopeThrough(px - round.x * S, -round.f(round.x) * S - py),
+      text: v => `slope ${v}`,
+    });
+    const draw = () => {
+      const px = round.x * S, py = -round.f(round.x) * S;
+      el.querySelector('.figure').innerHTML = svg('-200 -200 400 400', 400, 400, `Graph of ${round.name} with your line`,
+        axes(4, S) + line(curve(round.f, 4, S), BLUE, 4) + (shown ? through(px, py, round.m, 150 / Math.hypot(1, round.m), GREEN) : '')
+        + through(px, py, m, 110 / Math.hypot(1, m), ORANGE, 'stroke-dasharray="10 6"') + knob(px, py));
+      el.querySelector('.prompt').textContent = `${round.name}: turn the line to match the tangent at x = ${plain(round.x)}. Your slope: ${plain(m)}`;
+      sync();
+    };
+    const start = () => {
+      let pick;
+      do pick = tools.pick(Math.random, SLOPE_ROUNDS); while (pick === round);
+      round = pick;
+      m = round.m === 0 ? 2 : 0;
+      solved = shown = false;
+      result.textContent = '';
+      draw();
+    };
+    check.addEventListener('click', () => {
+      const ok = m === round.m;
+      if (ok && !solved) { score++; solved = true; }
+      shown = ok;
+      el.querySelector('.score').textContent = `Solved: ${score}`;
+      draw();
+      result.textContent = ok ? `✓ Correct: f′(${plain(round.x)}) = ${plain(round.m)}.`
+        : `✗ Your line is too ${m < round.m ? 'low' : 'high'} in slope. Try again.`;
     });
     next.addEventListener('click', start);
     start();

@@ -1,0 +1,32 @@
+---
+title: "Derivative and its use: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## Differentiate
+
+::: {data-practice="differentiate" data-set="derivativeSet"}
+:::
+
+## Tangent lines
+
+::: {data-practice="tangent" data-set="derivativeSet"}
+:::
+
+## Greatest and least values
+
+::: {data-practice="extreme" data-set="derivativeSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="derivativeSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/derivative.js"></script>
+<script src="../assets/practice.js"></script>
+```
