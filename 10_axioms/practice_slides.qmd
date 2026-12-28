@@ -1,0 +1,33 @@
+---
+title: "Axioms of solid geometry: practice"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Lesson](topic_slides.html)"
+---
+
+## On one line, in one plane
+
+::: {data-practice="flat" data-set="axiomSet"}
+:::
+
+## Exactly one plane
+
+::: {data-practice="unique" data-set="axiomSet"}
+:::
+
+## Where planes meet
+
+::: {data-practice="meet" data-set="axiomSet"}
+:::
+
+## Timed quiz
+
+::: {data-quiz="true" data-set="axiomSet"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/axioms.js"></script>
+<script src="../assets/practice.js"></script>
+```

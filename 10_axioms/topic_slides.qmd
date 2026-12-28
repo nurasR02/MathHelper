@@ -1,0 +1,199 @@
+---
+title: "Axioms of solid geometry"
+format:
+  revealjs:
+    footer: "[All topics](../index.html) · [Practice](practice_slides.html) · Next: [Parallel lines](../06_parallel/topic_slides.html)"
+---
+
+## Contents
+
+:::: {.cards .stack .toc}
+::: {.box}
+[1. Points, lines, planes](#basics)
+:::
+::: {.box}
+[2. The axioms](#axioms)
+:::
+::: {.box}
+[3. Consequences](#consequences)
+:::
+::: {.box}
+[4. Coplanar and collinear](#coplanar)
+:::
+::: {.box}
+[5. Where two planes meet](#meet)
+:::
+::::
+
+# Points, lines, planes {#basics .section-slide}
+
+The three things space is built from.
+
+## Notation
+
+::: {.box}
+[Basic notions]{.tag}
+Point, line and plane are not defined. The axioms say how they behave.
+:::
+
+::: {.box .good .fragment}
+[Names]{.tag}
+Points: $A, B, C$. Lines: $a, b$ or $AB$. Planes: $\alpha, \beta$ or $(ABC)$.
+:::
+
+::: {.box .key .fragment}
+[Symbols]{.tag}
+$A \in a$: the point is on the line. $B \notin \alpha$: the point is not in the plane. $a \subset \alpha$: the line lies in the plane. $\alpha \cap \beta = c$: the planes meet in the line $c$.
+:::
+
+# The axioms {#axioms .section-slide}
+
+Accepted without proof.
+
+## Planes and points
+
+::: {.box .key}
+[Axiom 1]{.tag}
+Through any three points **not on one line** there passes a plane, and only one.
+:::
+
+::: {.box .key .fragment}
+[Axiom 2]{.tag}
+If **two** points of a line lie in a plane, then every point of the line lies in that plane.
+:::
+
+## Two planes and space
+
+::: {.box .key}
+[Axiom 3]{.tag}
+If two different planes have a common point, they have a common line through it, and all their common points lie on that line.
+:::
+
+::: {.box .fragment}
+[Axiom 4]{.tag}
+In any plane the theorems of plane geometry hold. There are points outside every plane.
+:::
+
+## Turn a plane about a line
+
+::: {.widget .solid-widget .hinge-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Turn the plane <input type="range" min="-90" max="90" step="5" value="-60"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+Many planes pass through the line AB. How many of them also contain C?
+:::
+
+# Consequences {#consequences .section-slide}
+
+Three more ways to fix a plane.
+
+## Three theorems
+
+::: {.box .good}
+[A line and a point]{.tag}
+Through a line and a point **not on it** there passes exactly one plane.
+:::
+
+::: {.box .good .fragment}
+[Two intersecting lines]{.tag}
+Through two intersecting lines there passes exactly one plane.
+:::
+
+::: {.box .good .fragment}
+[Two parallel lines]{.tag}
+Through two parallel lines there passes exactly one plane.
+:::
+
+::: {.box .warn .fragment}
+[Not skew lines]{.tag}
+Skew lines lie in no common plane.
+:::
+
+## Why the first one is true
+
+::: {.incremental}
+1. Take two points $B$ and $C$ on the line $a$, and the point $A$ not on $a$.
+2. $A, B, C$ are not on one line, so exactly one plane $\alpha$ passes through them (axiom 1).
+3. $B$ and $C$ are in $\alpha$, so the whole line $a$ is in $\alpha$ (axiom 2).
+4. Any plane containing $a$ and $A$ contains $A, B, C$, so it is $\alpha$.
+:::
+
+# Coplanar and collinear {#coplanar .section-slide}
+
+Do the points share a line, or a plane?
+
+## Words
+
+::: {.box}
+[Collinear]{.tag}
+Points that lie on one line. Any two points are collinear.
+:::
+
+::: {.box .good .fragment}
+[Coplanar]{.tag}
+Points or lines that lie in one plane. Any three points are coplanar; four need not be.
+:::
+
+::: {.box .key .fragment}
+[How to check four points]{.tag}
+Take the plane of three of them that are not collinear, and see whether the fourth is in it.
+:::
+
+## Pick the points
+
+::: {.widget .solid-widget .points-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl" style="gap:.3em"><button type="button" data-point="A">A</button><button type="button" data-point="B">B</button><button type="button" data-point="C">C</button><button type="button" data-point="D">D</button><button type="button" data-point="A₁">A₁</button><button type="button" data-point="B₁">B₁</button><button type="button" data-point="C₁">C₁</button><button type="button" data-point="D₁">D₁</button><button type="button" data-point="K">K</button><button type="button" data-point="O">O</button><button type="button" data-clear>Clear</button></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {style="font-size:.55em; text-align:center"}
+K is the middle of AB, O is the centre of the cube. Drag to turn.
+:::
+
+# Where two planes meet {#meet .section-slide}
+
+Always in a straight line, if at all.
+
+## Finding the line
+
+::: {.box .key}
+[Method]{.tag}
+Find **two** points that belong to both planes. The line through them is the line of intersection.
+:::
+
+::: {.box .good .fragment}
+[Example]{.tag}
+In the cube ABCDA₁B₁C₁D₁, the points A and C₁ lie in both (ABC₁) and (ACC₁). So the planes meet in the line AC₁.
+:::
+
+## See the common line
+
+::: {.widget .solid-widget .meet-widget data-prevent-swipe="true"}
+```{=html}
+<div class="ctl" style="gap:.5em"><button type="button" data-planes="ABCD ABB₁A₁" data-line="0,0,0 2,0,0" data-fact="(ABC) and (ABB₁) meet in the line AB.">Two faces</button><button type="button" data-planes="ACC₁A₁ BDD₁B₁" data-line="1,1,0 1,1,2" data-fact="(ACC₁) and (BDD₁) meet in the line joining the centres of the bottom and top faces.">Two diagonal planes</button><button type="button" data-planes="ABC₁D₁ ABCD" data-line="0,0,0 2,0,0" data-fact="(ABC₁) and (ABC) meet in the line AB.">Slanted and base</button><button type="button" data-planes="ACC₁A₁ A₁B₁C₁D₁" data-line="0,0,2 2,2,2" data-fact="(ACC₁) and (A₁B₁C₁) meet in the line A₁C₁.">Diagonal and top</button></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+## Decide
+
+::: {.widget .axiom-game data-prevent-swipe="true"}
+:::
+
+```{=html}
+<script src="../assets/trig.js"></script>
+<script src="../assets/interact.js"></script>
+<script src="../assets/parallel.js"></script>
+<script src="../assets/solids.js"></script>
+<script src="../assets/axioms.js"></script>
+<script src="../assets/axioms_widgets.js"></script>
+```
