@@ -161,6 +161,9 @@
     return;
   }
   const { keepKeys, draggable } = window.interact;
+  // Real fractions when frac.js is on the page.
+  const put = (node, text) => { if (window.mathHtml) node.innerHTML = window.mathHtml(text); else node.textContent = text; };
+  const piLabel = (text, x, y, size) => window.mathSvg ? window.mathSvg(text, x, y, size) : `<text x="${x}" y="${y}">${text}</text>`;
   document.querySelectorAll('.widget').forEach(keepKeys);
 
   const svg = (box, w, h, label, body) =>
@@ -174,7 +177,7 @@
     let grid = '', text = '';
     for (let k = -4; k <= 4; k++) {
       grid += `M${X(k)},${top}v${h}`;
-      if (k && Math.abs(k) < 4) text += `<text x="${X(k)}" y="${Y(0) + 20}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+      if (k && Math.abs(k) < 4) text += piLabel((k < 0 ? '−' : '') + piFrac(Math.abs(k), 2), X(k), Y(0) + 20, 18);
     }
     for (let y = -Math.floor(r); y <= r; y++) {
       grid += `M0,${Y(y)}h${w}`;
@@ -218,6 +221,9 @@
   const knob = (x, y, color = NAVY) => `<circle cx="${x}" cy="${y}" r="18" fill="${color}" opacity=".2"/>`
     + `<circle cx="${x}" cy="${y}" r="8" fill="${color}"/>`;
 
+  // For trig_widgets.js.
+  window.widgetKit = { svg, line, plot, tanCurves, unitCircle, knob, put, R };
+
   for (const el of document.querySelectorAll('.circle-widget')) {
     const slider = el.querySelector('input');
     const sync = draggable(el.querySelector('.figure'), {
@@ -231,10 +237,12 @@
         unitCircle() + line(`M0,0L${x},${y}`, NAVY, 2) + line(`M0,0H${x}`, BLUE, 6) + line(`M${x},0V${y}`, ORANGE, 6)
         + knob(x, y));
       const angle = `${deg}° = ${piFrac(deg, 180)}`;
-      el.querySelector('output').textContent = angle;
+      put(el.querySelector('output'), angle);
       slider.setAttribute('aria-valuetext', angle);
-      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">sin θ = ${v.sin}</span> &emsp; `
-        + `<span style="color:${BLUE}">cos θ = ${v.cos}</span> &emsp; tan θ = ${v.tan}`;
+      // Before the definition the two lengths are only "height" and "side".
+      const early = el.dataset.names === 'plain';
+      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">${early ? 'height' : 'sin θ'} = ${v.sin}</span> &emsp; `
+        + `<span style="color:${BLUE}">${early ? 'side' : 'cos θ'} = ${v.cos}</span>` + (early ? '' : ` &emsp; tan θ = ${v.tan}`);
       sync();
     };
     slider.addEventListener('input', draw);
@@ -246,13 +254,13 @@
     const draw = () => {
       const [a, b, k, d] = sliders.map(s => +s.value), c = k * Math.PI / 6, f = waveFacts(a, b, k, d);
       const shown = [plain(a), plain(b), (k < 0 ? '−' : '') + piFrac(Math.abs(k), 6), plain(d)];
-      el.querySelectorAll('output').forEach((o, i) => { o.textContent = shown[i]; });
+      el.querySelectorAll('output').forEach((o, i) => { put(o, shown[i]); });
       sliders.forEach((s, i) => s.setAttribute('aria-valuetext', shown[i]));
       el.querySelector('.figure').innerHTML = plot(6, 800, 340, `Graph with a = ${a}, b = ${b}, c = ${shown[2]}, d = ${d}`,
         full => line(wavePath(1, 1, 0, 0, 800, full), MUTED, 2, 'stroke-dasharray="6 5"')
           + line(wavePath(a, b, c, d, 800, full), BLUE, 3));
-      el.querySelector('.readout').textContent = (a ? `Amplitude ${f.amplitude} · period ${f.period} · shift ${f.shift}` : 'a = 0: a flat line')
-        + ` · range ${f.range}`;
+      put(el.querySelector('.readout'), (a ? `Amplitude ${f.amplitude} · period ${f.period} · shift ${f.shift}` : 'a = 0: a flat line')
+        + ` · range ${f.range}`);
     };
     sliders.forEach(s => s.addEventListener('input', draw));
     draw();
@@ -327,10 +335,10 @@
       let ticks = '', labels = '', curve = `M${X(0)},${Y(0)}`;
       for (let k = 1; k <= 4; k++) {
         ticks += `M${X(90 * k)},20v240`;
-        labels += `<text x="${X(90 * k)}" y="275">${piFrac(k, 2)}</text>`;
+        labels += piLabel(piFrac(k, 2), X(90 * k), 270, 20);
       }
       for (let d = 2; d < deg; d += 2) curve += `L${X(d)},${Y(d)}`;
-      el.querySelector('.figure').innerHTML = svg('0 0 800 280', 800, 280,
+      el.querySelector('.figure').innerHTML = svg('0 0 800 300', 800, 300,
         `A point turning on the unit circle draws y = sin x, now at ${Math.round(deg)} degrees`,
         line(ticks + 'M300,30H780M300,250H780', GRID) + line('M15,140H790M140,15V265M300,15V265', MUTED, 2)
         + `<circle cx="140" cy="140" r="110" fill="none" stroke="${NAVY}" stroke-width="2"/>`
@@ -438,7 +446,7 @@
       round = pick;
       deg = 0;
       solved = false;
-      el.querySelector('.prompt').textContent = round.prompt;
+      put(el.querySelector('.prompt'), round.prompt);
       result.textContent = '';
       draw();
     };
@@ -446,7 +454,7 @@
       const r = checkAngle(round, deg);
       if (r.ok && !solved) { score++; solved = true; }
       el.querySelector('.score').textContent = `Solved: ${score}`;
-      result.textContent = r.message;
+      put(result, r.message);
     });
     next.addEventListener('click', start);
     start();

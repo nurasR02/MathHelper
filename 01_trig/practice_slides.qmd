@@ -10,7 +10,7 @@ format:
 ::: {data-practice="exact"}
 :::
 
-## Period and amplitude
+## Read the formula
 
 ::: {data-practice="period"}
 :::
@@ -26,6 +26,7 @@ format:
 :::
 
 ```{=html}
+<script src="../assets/frac.js"></script>
 <script src="../assets/trig.js"></script>
 <script src="../assets/practice.js"></script>
 ```

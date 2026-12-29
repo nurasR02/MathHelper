@@ -771,6 +771,44 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 @media (max-width:600px) and (orientation:portrait) {
 .reveal .solid-widget svg { max-height:640px; }
 }
+
+.reveal .run { white-space:nowrap; }
+.reveal .run :is(mi, mn) { font-family:var(--r-main-font); text-transform:none; }
+.reveal .snug { font-size:.88em; }
+.reveal .snug .plot svg { max-height:215px; }
+.reveal .verdict ~ .box p { line-height:1.5; }
+.reveal .verdict ~ .box math[display=block] { margin-block:.35em; }
+.reveal .levels { display:flex; justify-content:center; align-items:center; gap:.6em; margin-block-end:.2em; font-size:.75em; color:var(--muted); }
+.reveal .quiz .status.hint:not(:empty) { margin:.2em auto .5em; padding:.35em .8em; border-radius:10px; background:var(--orange-soft); font-size:.74em; }
+.reveal .quiz .status.good:not(:empty) { background:var(--green-soft); }
+.reveal .quiz .short .opts { grid-template-columns:repeat(4, 1fr); }
+.reveal .quiz .solution { position:relative; }
+.reveal .quiz .solution:has(.drawing) { padding-inline-end:190px; min-block-size:165px; }
+.reveal .quiz .solution .drawing { position:absolute; inset:0 0 auto auto; list-style:none; margin:0; }
+.reveal .guess .prompt { margin-block:0 .3em; text-align:center; }
+.reveal .guess .note { min-inline-size:8.5em; font-size:.9em; color:var(--muted); }
+.reveal .guess .ctl { margin-block-end:.4em; }
+.reveal .guess + .widget svg { max-height:350px; }
+.reveal .guess + .circle-widget svg { max-height:300px; }
+.reveal .guess + .widget .readout { margin-block:.2em 0; }
+
+.reveal .quiz .beside { display:grid; grid-template-columns:auto 1fr; gap:1.4em; align-items:start; }
+.reveal .quiz .beside .opts { grid-template-columns:1fr; gap:.3em; margin-block:0 .4em; }
+.reveal .quiz .beside .opts button { padding-block:.12em; }
+.reveal .quiz .beside.short .opts { grid-template-columns:1fr 1fr; }
+
+.reveal .quiz ol.tight { font-size:.58em; }
+.reveal .tight li { display:flow-root list-item; }
+.reveal .quiz .tight svg { float:right; max-height:96px; width:auto; }
+.reveal .quiz .beside svg { margin-inline:0; max-height:185px; }
+.reveal .verdict { margin-block:0 .4em; font-weight:700; color:var(--navy); }
+.reveal .try { margin-block:.3em 0; font-size:.62em; text-align:center; }
+@media (max-width:600px) and (orientation:portrait) {
+.reveal .quiz .short .opts { grid-template-columns:1fr 1fr; }
+.reveal .quiz .beside { grid-template-columns:1fr; gap:.2em; }
+.reveal .quiz .beside svg { margin-inline:auto; }
+.reveal :is(.shift-widget, .line-widget) :is(.figure, svg) { width:100%; }
+}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1287,7 +1325,7 @@ margin-right: 0; }
 <p><a href="#/graphs">2. Graphs of sin, cos and tan</a></p>
 </div>
 <div class="box">
-<p><a href="#/properties">3. Properties: domain, range, period, parity</a></p>
+<p><a href="#/properties">3. Properties: range, period, parity</a></p>
 </div>
 <div class="box">
 <p><a href="#/shifts-and-stretches">4. Shifts and stretches</a></p>
@@ -1297,12 +1335,29 @@ margin-right: 0; }
 <section>
 <section id="unit-circle" class="title-slide slide level1 section-slide center">
 <h1>Unit circle</h1>
-<p>One circle that gives sine, cosine and tangent for any angle.</p>
+<p>Guess first. Then play. Then read the rule.</p>
+</section>
+<section id="one-radius-along-the-circle" class="slide level2">
+<h2>One radius along the circle</h2>
+<div class="guess" data-guess="radian" data-answer="about 57°" data-prevent-swipe="true">
+<p class="prompt">Walk along the circle exactly as far as its radius. What angle do you turn?</p>
+<div class="ctl"><button type="button">45°</button><button type="button">about 57°</button><button type="button">60°</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget arc-widget" data-prevent-swipe="true">
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Drag the point, or focus the picture and use the arrow keys. Then try half a turn.</p>
+</div>
 </section>
 <section id="degrees-and-radians" class="slide level2">
 <h2>Degrees and radians</h2>
+<div class="verdict" data-for="radian">
+
+</div>
 <div class="box">
-<p><span class="tag">Definition</span> <strong>1 radian</strong> is the central angle whose arc is as long as the radius. A full turn is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> radians, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>180</mn><mo>∘</mo></msup><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">180^\circ = \pi</annotation></semantics></math>.</p>
+<p><span class="tag">Definition</span> <strong>1 radian</strong> is the central angle whose arc is as long as the radius. A full turn is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> radians, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>180</mn><mo>∘</mo></msup><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">180^\circ = \pi</annotation></semantics></math> and 1 radian is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>57.3</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">57.3^\circ</annotation></semantics></math>.</p>
 </div>
 <div class="box key fragment">
 <p><span class="tag">Converting</span> Degrees to radians: multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>180</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{180}</annotation></semantics></math>. Radians to degrees: multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>180</mn><mi>π</mi></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{180}{\pi}</annotation></semantics></math>.</p>
@@ -1311,40 +1366,79 @@ margin-right: 0; }
 <p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>120</mn><mo>∘</mo></msup><mo>=</mo><mn>120</mn><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>180</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">120^\circ = 120 \cdot \dfrac{\pi}{180} = \dfrac{2\pi}{3}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>4</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>5</mn><mo>⋅</mo><msup><mn>180</mn><mo>∘</mo></msup></mrow><mn>4</mn></mfrac></mstyle><mo>=</mo><msup><mn>225</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\dfrac{5\pi}{4} = \dfrac{5 \cdot 180^\circ}{4} = 225^\circ</annotation></semantics></math>.</p>
 </div>
 </section>
-<section id="sine-cosine-tangent" class="slide level2">
-<h2>Sine, cosine, tangent</h2>
-<div class="box">
-<p><span class="tag">Definition</span> Turn the point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1, 0)</annotation></semantics></math> by the angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> around the origin: counterclockwise if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta &gt; 0</annotation></semantics></math>, clockwise if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta &lt; 0</annotation></semantics></math>. If it lands at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x, y)</annotation></semantics></math> on the circle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2 + y^2 = 1</annotation></semantics></math>, then <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>=</mo><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>=</mo><mfrac><mi>y</mi><mi>x</mi></mfrac><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos\theta = x, \qquad \sin\theta = y, \qquad \tan\theta = \frac{y}{x} = \frac{\sin\theta}{\cos\theta}.</annotation></semantics></math></p>
+<section id="how-high-is-the-point" class="slide level2">
+<h2>How high is the point?</h2>
+<div class="guess" data-guess="height" data-answer="1/2" data-prevent-swipe="true">
+<p class="prompt">The radius is 1. At 90° the point is at height 1. How high is it at 30°?</p>
+<div class="ctl"><button type="button">1/3</button><button type="button">1/2</button><button type="button">2/3</button><span class="note" role="status"></span></div>
 </div>
-<div class="box key fragment">
-<p><span class="tag">Main identity</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sin^2\theta + \cos^2\theta = 1</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is on the circle.</p>
+<div class="widget circle-widget" data-names="plain" data-prevent-swipe="true">
+<div class="ctl"><label>Angle <input type="range" min="0" max="360" step="5" value="90"></label><output></output></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
 </div>
-<div class="box warn fragment">
-<p><span class="tag">Warning</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tan\theta</annotation></semantics></math> is undefined when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\cos\theta = 0</annotation></semantics></math>, that is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>90</mn><mo>∘</mo></msup><mo>+</mo><msup><mn>180</mn><mo>∘</mo></msup><mo>⋅</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">90^\circ + 180^\circ \cdot n</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is any integer.</p>
+<div class="try">
+<p>Where is the height equal to the side? Where is it below zero?</p>
 </div>
 </section>
-<section id="move-the-point" class="slide level2">
-<h2>Move the point</h2>
+<section id="sine-and-cosine" class="slide level2">
+<h2>Sine and cosine</h2>
+<div class="verdict" data-for="height">
+
+</div>
+<div class="box">
+<p><span class="tag">Definition</span> Turn the point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1, 0)</annotation></semantics></math> by the angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> around the origin: counterclockwise if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta &gt; 0</annotation></semantics></math>, clockwise if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta &lt; 0</annotation></semantics></math>. If it lands at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x, y)</annotation></semantics></math> on the circle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2 + y^2 = 1</annotation></semantics></math>, then the side is the cosine and the height is the sine: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi><mo>=</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos\,\theta = x, \qquad \sin\,\theta = y.</annotation></semantics></math></p>
+</div>
+<div class="box key fragment">
+<p><span class="tag">Main identity</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>θ</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>θ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sin^2\,\theta + \cos^2\,\theta = 1</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is on the circle.</p>
+</div>
+</section>
+<section id="a-ray-and-a-wall" class="slide level2">
+<h2>A ray and a wall</h2>
+<div class="guess" data-guess="wall" data-answer="it grows without limit" data-prevent-swipe="true">
+<p class="prompt">The ray turns up towards 90°. What happens to its height on the wall x = 1?</p>
+<div class="ctl"><button type="button">it stops at 1</button><button type="button">it grows without limit</button><button type="button">it comes back down</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget wall-widget" data-prevent-swipe="true">
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Drag the ray. Try 45°, then 80°, then 89°.</p>
+</div>
+</section>
+<section id="tangent" class="slide level2">
+<h2>Tangent</h2>
+<div class="verdict" data-for="wall">
+
+</div>
+<div class="box">
+<p><span class="tag">Definition</span> The ray through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x, y)</annotation></semantics></math> hits the wall at a height called the <strong>tangent</strong>: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi><mo>=</mo><mfrac><mi>y</mi><mi>x</mi></mfrac><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi></mrow><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\tan\,\theta = \frac{y}{x} = \frac{\sin\,\theta}{\cos\,\theta}, \qquad \cos\,\theta \ne 0.</annotation></semantics></math> On the left half of the circle, extend the ray back through the centre to the wall.</p>
+</div>
+<div class="box warn fragment">
+<p><span class="tag">Warning</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tan\,\theta</annotation></semantics></math> is undefined when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\cos\,\theta = 0</annotation></semantics></math>, that is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>90</mn><mo>∘</mo></msup><mo>+</mo><msup><mn>180</mn><mo>∘</mo></msup><mo>⋅</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">90^\circ + 180^\circ \cdot n</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is any integer. The ray is parallel to the wall there.</p>
+</div>
+</section>
+<section id="hunt-for-signs" class="slide level2">
+<h2>Hunt for signs</h2>
+<div class="guess" data-guess="signs" data-answer="I and III" data-prevent-swipe="true">
+<p class="prompt">In which quadrants is the tangent positive?</p>
+<div class="ctl"><button type="button">only I</button><button type="button">I and II</button><button type="button">I and III</button><span class="note" role="status"></span></div>
+</div>
 <div class="widget circle-widget" data-prevent-swipe="true">
 <div class="ctl"><label>Angle θ <input type="range" min="0" max="360" step="5" value="30"></label><output></output></div>
 <div class="figure"></div>
 <div class="readout" aria-live="polite"></div>
 </div>
-<div style="font-size:.6em; text-align:center">
-<p>Drag the point round the circle, or focus it and use the arrow keys.</p>
+<div class="try">
+<p>Visit all four quadrants and watch the signs.</p>
 </div>
 </section>
-<section id="game-find-the-angle" class="slide level2">
-<h2>Game: find the angle</h2>
-<div class="widget angle-game" data-game="radians" data-prevent-swipe="true">
-<p class="prompt" aria-live="polite"></p>
-<div class="figure"></div>
-<div class="ctl"><button type="button">Check</button><button type="button">Next angle</button><span class="score">Solved: 0</span></div>
-<div class="readout" aria-live="polite"></div>
+<section id="signs" class="slide level2">
+<h2>Signs</h2>
+<div class="verdict" data-for="signs">
+
 </div>
-</section>
-<section id="signs-and-special-angles" class="slide level2">
-<h2>Signs and special angles</h2>
 <p>Signs in quadrants I, II, III, IV:</p>
 <table class="caption-top">
 <thead>
@@ -1380,75 +1474,106 @@ margin-right: 0; }
 </tr>
 </tbody>
 </table>
-<div class="fragment">
-<table class="caption-top">
+<div class="box key fragment">
+<p>Tangent is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, so it is positive exactly where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> have the same sign.</p>
+</div>
+</section>
+<section id="special-angles" class="slide level2">
+<h2>Special angles</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
 <th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></th>
 <th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></th>
-<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\pi/6</annotation></semantics></math></th>
-<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\pi/4</annotation></semantics></math></th>
-<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi/3</annotation></semantics></math></th>
-<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>6</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{6}</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>4</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{4}</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>3</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{3}</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{2}</annotation></semantics></math></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\sin\theta</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi></mrow><annotation encoding="application/x-tex">\sin\,\theta</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt2/2</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt3/2</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac12</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt2}{2}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt3}{2}</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
 </tr>
 <tr class="even">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\cos\theta</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi></mrow><annotation encoding="application/x-tex">\cos\,\theta</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt3/2</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt2/2</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt3}{2}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt2}{2}</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac12</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tan\theta</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tan\,\theta</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\sqrt3/3</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\sqrt3}{3}</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
 <td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>3</mn></msqrt><annotation encoding="application/x-tex">\sqrt3</annotation></semantics></math></td>
 <td style="text-align: center;">undefined</td>
 </tr>
 </tbody>
 </table>
+<div class="box fragment">
+<p>In quadrants II, III and IV use the same numbers with the sign of the quadrant.</p>
 </div>
 </section>
 <section id="worked-example" class="slide level2">
 <h2>Worked example</h2>
-<p>Find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><msup><mn>225</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\cos 225^\circ</annotation></semantics></math>.</p>
+<p>Find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><msup><mn>225</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\cos\,225^\circ</annotation></semantics></math>.</p>
 <ol type="1">
 <li class="fragment"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>225</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">225^\circ</annotation></semantics></math> is between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>: quadrant III.</li>
 <li class="fragment">Cosine is negative there.</li>
 <li class="fragment">The reference angle (to the x-axis) is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>225</mn><mo>∘</mo></msup><mo>−</mo><msup><mn>180</mn><mo>∘</mo></msup><mo>=</mo><msup><mn>45</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">225^\circ - 180^\circ = 45^\circ</annotation></semantics></math>.</li>
-<li class="fragment">So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><msup><mn>225</mn><mo>∘</mo></msup><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><msup><mn>45</mn><mo>∘</mo></msup><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\cos 225^\circ = -\cos 45^\circ = -\dfrac{\sqrt2}{2}</annotation></semantics></math>.</li>
+<li class="fragment">So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><msup><mn>225</mn><mo>∘</mo></msup><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><msup><mn>45</mn><mo>∘</mo></msup><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\cos\,225^\circ = -\cos\,45^\circ = -\dfrac{\sqrt2}{2}</annotation></semantics></math>.</li>
 </ol>
+</section>
+<section id="game-find-the-angle" class="slide level2">
+<h2>Game: find the angle</h2>
+<div class="widget angle-game" data-game="radians" data-prevent-swipe="true">
+<p class="prompt" aria-live="polite"></p>
+<div class="figure"></div>
+<div class="ctl"><button type="button">Check</button><button type="button">Next angle</button><span class="score">Solved: 0</span></div>
+<div class="readout" aria-live="polite"></div>
+</div>
 </section></section>
 <section>
 <section id="graphs" class="title-slide slide level1 section-slide center">
 <h1>Graphs</h1>
-<p>Plot the value against the angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, in radians.</p>
+<p>What does the turning point draw?</p>
 </section>
 <section id="from-circle-to-wave" class="slide level2">
 <h2>From circle to wave</h2>
+<div class="guess" data-guess="wave" data-answer="a smooth wave" data-prevent-swipe="true">
+<p class="prompt">The point turns evenly. We draw its height at every angle. What comes out?</p>
+<div class="ctl"><button type="button">a zigzag of straight lines</button><button type="button">half-circles in a row</button><button type="button">a smooth wave</button><span class="note" role="status"></span></div>
+</div>
 <div class="widget trace-widget" data-prevent-swipe="true">
 <div class="figure"></div>
 <div class="ctl"><button type="button">Play</button><button type="button">Restart</button></div>
 <div class="readout" aria-live="polite"></div>
 </div>
-<div style="font-size:.6em; text-align:center">
+<div class="try">
 <p>The orange height on the circle is the height of the blue graph at the same angle.</p>
 </div>
 </section>
 <section id="y-sin-x" class="slide level2">
 <h2>y = sin x</h2>
+<div class="verdict" data-for="wave">
+
+</div>
 <div class="plot" data-fn="sin">
 
 </div>
@@ -1456,8 +1581,26 @@ margin-right: 0; }
 <p><span class="tag">Key points</span> Zeros at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x = \pi n</annotation></semantics></math>. Maximum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo>+</mo><mn>2</mn><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x = \dfrac{\pi}{2} + 2\pi n</annotation></semantics></math>, minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo>+</mo><mn>2</mn><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x = -\dfrac{\pi}{2} + 2\pi n</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is any integer.</p>
 </div>
 </section>
-<section id="y-cos-x" class="slide level2">
+<section id="turn-sine-into-cosine" class="slide level2">
+<h2>Turn sine into cosine</h2>
+<div class="guess" data-guess="cosine" data-answer="π/2" data-prevent-swipe="true">
+<p class="prompt">How far to the left must the sine graph go to become the cosine graph?</p>
+<div class="ctl"><button type="button">π/4</button><button type="button">π/2</button><button type="button">π</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget shift-widget" data-fn="sin" data-target="cos" data-dir="left" data-prevent-swipe="true">
+<div class="ctl"><label>Slide left <input type="range" min="0" max="12" step="1" value="0"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Blue: the moving graph of sin. Dashed: y = cos x.</p>
+</div>
+</section>
+<section id="y-cos-x" class="slide level2 snug">
 <h2>y = cos x</h2>
+<div class="verdict" data-for="cosine">
+
+</div>
 <div class="plot" data-fn="cos">
 
 </div>
@@ -1465,7 +1608,7 @@ margin-right: 0; }
 <p><span class="tag">Key points</span> Zeros at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x = \dfrac{\pi}{2} + \pi n</annotation></semantics></math>. Maximum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x = 2\pi n</annotation></semantics></math>, minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>π</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x = \pi + 2\pi n</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is any integer.</p>
 </div>
 <div class="box good fragment">
-<p>The cosine graph is the sine graph moved <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math> to the left: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>x</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos x = \sin\left(x + \dfrac{\pi}{2}\right)</annotation></semantics></math>.</p>
+<p>The cosine graph is the sine graph moved <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\pi}{2}</annotation></semantics></math> to the left: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos\,x = \sin\left(x + \dfrac{\pi}{2}\right)</annotation></semantics></math>.</p>
 </div>
 </section>
 <section id="y-tan-x" class="slide level2">
@@ -1480,10 +1623,27 @@ margin-right: 0; }
 <section>
 <section id="properties" class="title-slide slide level1 section-slide center">
 <h1>Properties</h1>
-<p>Domain, range, period and parity.</p>
+<p>What stays the same, and what can never happen?</p>
 </section>
-<section id="domain-and-range" class="slide level2">
+<section id="can-the-line-miss-the-wave" class="slide level2">
+<h2>Can the line miss the wave?</h2>
+<div class="guess" data-guess="range" data-answer="no" data-prevent-swipe="true">
+<p class="prompt">Is there an angle whose sine is 1.2?</p>
+<div class="ctl"><button type="button">yes, one</button><button type="button">yes, many</button><button type="button">no</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget line-widget" data-prevent-swipe="true">
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Drag the orange line up and down. When does it lose the wave?</p>
+</div>
+</section>
+<section id="domain-and-range" class="slide level2 snug">
 <h2>Domain and range</h2>
+<div class="verdict" data-for="range">
+
+</div>
 <div class="box">
 <p><span class="tag">Definition</span> The <strong>domain</strong> is the set of allowed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. The <strong>range</strong> is the set of values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> the function takes.</p>
 </div>
@@ -1502,28 +1662,46 @@ margin-right: 0; }
 </thead>
 <tbody>
 <tr class="odd">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin\,x</annotation></semantics></math></td>
 <td>all real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math></td>
 </tr>
 <tr class="even">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos\,x</annotation></semantics></math></td>
 <td>all real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan\,x</annotation></semantics></math></td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>π</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">x \ne \dfrac{\pi}{2} + \pi n</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℤ</mi></mrow><annotation encoding="application/x-tex">n \in \mathbb{Z}</annotation></semantics></math></td>
 <td>all real numbers</td>
 </tr>
 </tbody>
 </table>
 <div class="box good fragment">
-<p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 3\cos x + 1</annotation></semantics></math>: since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>≤</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>x</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \le \cos x \le 1</annotation></semantics></math>, we get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">-2 \le y \le 4</annotation></semantics></math>.</p>
+<p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 3\,\cos\,x + 1</annotation></semantics></math>: since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>≤</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \le \cos\,x \le 1</annotation></semantics></math>, we get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">-2 \le y \le 4</annotation></semantics></math>.</p>
+</div>
+</section>
+<section id="slide-the-tangent" class="slide level2">
+<h2>Slide the tangent</h2>
+<div class="guess" data-guess="period" data-answer="π" data-prevent-swipe="true">
+<p class="prompt">How far to the right must the tangent graph go to cover itself?</p>
+<div class="ctl"><button type="button">π/2</button><button type="button">π</button><button type="button">2π</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget shift-widget" data-fn="tan" data-target="tan" data-dir="right" data-prevent-swipe="true">
+<div class="ctl"><label>Slide right <input type="range" min="0" max="12" step="1" value="0"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Blue: the moving graph. Dashed: y = tan x where it started. Is there more than one answer?</p>
 </div>
 </section>
 <section id="period" class="slide level2">
 <h2>Period</h2>
+<div class="verdict" data-for="period">
+
+</div>
 <div class="box">
 <p><span class="tag">Definition</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T \ne 0</annotation></semantics></math> is a <strong>period</strong> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">x + T</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">x - T</annotation></semantics></math> are in the domain whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x + T) = f(x)</annotation></semantics></math>. “The period” means the smallest positive one.</p>
 </div>
@@ -1531,38 +1709,77 @@ margin-right: 0; }
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">sin</mi><annotation encoding="application/x-tex">\sin</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">cos</mi><annotation encoding="application/x-tex">\cos</annotation></semantics></math> have period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">tan</mi><annotation encoding="application/x-tex">\tan</annotation></semantics></math> has period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</p>
 </div>
 <div class="box good fragment">
-<p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mstyle displaystyle="true"><mfrac><mrow><mn>13</mn><mi>π</mi></mrow><mn>6</mn></mfrac></mstyle><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>6</mn></mfrac></mstyle><mo>+</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>6</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\sin\dfrac{13\pi}{6} = \sin\left(\dfrac{\pi}{6} + 2\pi\right) = \sin\dfrac{\pi}{6} = \dfrac12</annotation></semantics></math>.</p>
+<p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mstyle displaystyle="true"><mfrac><mrow><mn>13</mn><mi>π</mi></mrow><mn>6</mn></mfrac></mstyle><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>6</mn></mfrac></mstyle><mo>+</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>6</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\sin\,\dfrac{13\pi}{6} = \sin\left(\dfrac{\pi}{6} + 2\pi\right) = \sin\,\dfrac{\pi}{6} = \dfrac12</annotation></semantics></math>.</p>
 </div>
 </section>
-<section id="parity" class="slide level2">
+<section id="turn-the-other-way" class="slide level2">
+<h2>Turn the other way</h2>
+<div class="guess" data-guess="parity" data-answer="only the height" data-prevent-swipe="true">
+<p class="prompt">Turn by −θ in place of θ. What changes its sign?</p>
+<div class="ctl"><button type="button">only the height</button><button type="button">only the side</button><button type="button">both</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget pair-widget" data-prevent-swipe="true">
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Drag the point, or focus the picture and use the arrow keys.</p>
+</div>
+</section>
+<section id="parity" class="slide level2 snug">
 <h2>Parity</h2>
+<div class="verdict" data-for="parity">
+
+</div>
 <div class="cards">
 <div class="box">
 <p><span class="tag">Even</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(-x) = f(x)</annotation></semantics></math>. Graph is symmetric about the y-axis.</p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos(-x) = \cos x</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos(-x) = \cos\,x</annotation></semantics></math></p>
 </div>
 <div class="box key">
 <p><span class="tag">Odd</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(-x) = -f(x)</annotation></semantics></math>. Graph is symmetric about the origin.</p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin(-x) = -\sin x</annotation></semantics></math><br> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan(-x) = -\tan x</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin(-x) = -\sin\,x</annotation></semantics></math><br> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">tan</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan(-x) = -\tan\,x</annotation></semantics></math></p>
 </div>
 </div>
 <div class="box good fragment">
-<p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mn>30</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\sin(-30^\circ) = -\dfrac12</annotation></semantics></math>, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mn>60</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><msup><mn>60</mn><mo>∘</mo></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\cos(-60^\circ) = \cos 60^\circ = \dfrac12</annotation></semantics></math>.</p>
+<p><span class="tag">Example</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mn>30</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\sin(-30^\circ) = -\dfrac12</annotation></semantics></math>, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mn>60</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><msup><mn>60</mn><mo>∘</mo></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\cos(-60^\circ) = \cos\,60^\circ = \dfrac12</annotation></semantics></math>.</p>
 </div>
 <div class="box warn fragment">
-<p><span class="tag">Warning</span> A function can be neither: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = \sin x + 1</annotation></semantics></math> is not even and not odd.</p>
+<p><span class="tag">Warning</span> A function can be neither: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) = \sin\,x + 1</annotation></semantics></math> is not even and not odd.</p>
 </div>
 </section></section>
 <section>
 <section id="shifts-and-stretches" class="title-slide slide level1 section-slide center">
 <h1>Shifts and stretches</h1>
-<p>The graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = a\sin(bx + c) + d</annotation></semantics></math>.</p>
+<p>The graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = a\,\sin(bx + c) + d</annotation></semantics></math>.</p>
 </section>
-<section id="what-a-b-c-d-do" class="slide level2">
+<section id="four-sliders" class="slide level2">
+<h2>Four sliders</h2>
+<div class="guess" data-guess="sliders" data-answer="b" data-prevent-swipe="true">
+<p class="prompt">Which slider changes how long one wave is?</p>
+<div class="ctl"><button type="button">a</button><button type="button">b</button><button type="button">c</button><button type="button">d</button><span class="note" role="status"></span></div>
+</div>
+<div class="widget wave-widget" data-prevent-swipe="true">
+<div class="ctl">
+<label>a <input type="range" min="-3" max="3" step="0.5" value="2"></label><output></output>
+<label>b <input type="range" min="0.5" max="3" step="0.5" value="1"></label><output></output>
+<label>c <input type="range" min="-6" max="6" step="1" value="0"></label><output></output>
+<label>d <input type="range" min="-3" max="3" step="1" value="0"></label><output></output>
+</div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+</div>
+<div class="try">
+<p>Blue: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = a\,\sin(bx + c) + d</annotation></semantics></math>. Dashed: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">y = \sin\,x</annotation></semantics></math>.</p>
+</div>
+</section>
+<section id="what-a-b-c-d-do" class="slide level2 snug">
 <h2>What a, b, c, d do</h2>
-<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \ne 0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \ne 0</annotation></semantics></math>.</p>
+<div class="verdict" data-for="sliders">
+
+</div>
 <div class="box">
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math> is the <strong>amplitude</strong> (vertical stretch). If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &lt; 0</annotation></semantics></math>, the wave is also flipped over its middle line.</p>
+<p>Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \ne 0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \ne 0</annotation></semantics></math>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math> is the <strong>amplitude</strong> (vertical stretch). If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &lt; 0</annotation></semantics></math>, the wave is also flipped over its middle line.</p>
 </div>
 <div class="box key fragment">
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> squeezes it horizontally: the <strong>period</strong> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{2\pi}{|b|}</annotation></semantics></math> (for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(-2x)</annotation></semantics></math> it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>).</p>
@@ -1574,25 +1791,9 @@ margin-right: 0; }
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> moves it up or down: the <strong>middle line</strong> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = d</annotation></semantics></math> and the <strong>range</strong> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>d</mi><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mspace width="0.278em"></mspace><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[d - |a|,\; d + |a|]</annotation></semantics></math>.</p>
 </div>
 </section>
-<section id="try-the-sliders" class="slide level2">
-<h2>Try the sliders</h2>
-<div class="widget wave-widget" data-prevent-swipe="true">
-<div class="ctl">
-<label>a <input type="range" min="-3" max="3" step="0.5" value="2"></label><output></output>
-<label>b <input type="range" min="0.5" max="3" step="0.5" value="1"></label><output></output>
-<label>c <input type="range" min="-6" max="6" step="1" value="0"></label><output></output>
-<label>d <input type="range" min="-3" max="3" step="1" value="0"></label><output></output>
-</div>
-<div class="figure"></div>
-<div class="readout" aria-live="polite"></div>
-</div>
-<div style="font-size:.6em; text-align:center">
-<p>Blue: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = a\sin(bx + c) + d</annotation></semantics></math>. Dashed: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">y = \sin x</annotation></semantics></math>.</p>
-</div>
-</section>
 <section id="worked-example-1" class="slide level2">
 <h2>Worked example</h2>
-<p>Describe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>3</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 3\sin\left(2x + \dfrac{\pi}{3}\right) - 1</annotation></semantics></math>.</p>
+<p>Describe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>3</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 3\,\sin\left(2x + \dfrac{\pi}{3}\right) - 1</annotation></semantics></math>.</p>
 <ol type="1">
 <li class="fragment">Amplitude: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|a| = 3</annotation></semantics></math>.</li>
 <li class="fragment">Period: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>2</mn></mfrac></mstyle><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\dfrac{2\pi}{2} = \pi</annotation></semantics></math>.</li>
@@ -1600,8 +1801,71 @@ margin-right: 0; }
 <li class="fragment">Middle line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y = -1</annotation></semantics></math>, range <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-4, 2]</annotation></semantics></math>.</li>
 </ol>
 <div class="box warn fragment">
-<p><span class="tag">Warning</span> The shift is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">c/b</annotation></semantics></math>, not <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> out of the bracket first.</p>
+<p><span class="tag">Warning</span> The shift is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>c</mi><mi>b</mi></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{c}{b}</annotation></semantics></math>, not <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> out of the bracket first.</p>
 </div>
+<script>// Draws fractions written with a slash ("−√3/2", "sin(7π/6)") with a horizontal bar.
+// Load it first: practice.js and widgets.js use it when it is on the page. Also require()-able.
+(function () {
+  const PART = '(?:\\d+)?(?:√\\d+|[πxy])|\\d+|\\|[a-z]\\||[a-z]';
+  const FRAC = `(?<![\\wπ√|])(?:${PART})/(?:${PART})(?![\\wπ])`;
+  const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // A whole number, a root, a letter or a sign; √3 gets a real root bar.
+  const TOKEN = new RegExp(`${FRAC}|√\\d+|\\d+(?:\\.\\d+)?|sin|cos|tan|[a-zA-Zθπ]|\\S`, 'g');
+
+  function atoms(text) {
+    let start = true;
+    return (text.match(TOKEN) || []).map(t => {
+      const first = start;
+      start = false;
+      if (t.length > 2 && t.includes('/')) return `<mfrac>${t.split('/').map(part => {
+        const inside = atoms(part);
+        return /^(\d+|√\d+|[a-zπ])$/.test(part) ? inside : `<mrow>${inside}</mrow>`;
+      }).join('')}</mfrac>`;
+      if (t[0] === '√') return `<msqrt><mn>${t.slice(1)}</mn></msqrt>`;
+      if (/^\d/.test(t)) return `<mn>${t}</mn>`;
+      if (/^[a-zA-Zθπ]/.test(t)) return `<mi>${t}</mi>`;
+      start = t !== ')';
+      // A minus at the start or after another sign belongs to the number, so no space after it.
+      return `<mo${first && t === '−' ? ' form="prefix"' : ''}${t === '|' ? ' stretchy="false"' : ''}>${escape(t)}</mo>`;
+    }).join('');
+  }
+  const math = inside => `<math displaystyle="true">${inside}</math>`;
+  // A run that must stay on one line: "sin(…)" or "−a/b", with its sign and punctuation.
+  const RUN = new RegExp(`−?(?:(?:sin|cos|tan)?\\([^()]*?${FRAC}[^()]*\\)|${FRAC})[.,:;?\\])]*`, 'g');
+  const LONE = new RegExp(`^(−?)\\((${FRAC})\\)$`);
+
+  function mathHtml(text) {
+    let out = '', from = 0;
+    for (const m of text.matchAll(RUN)) {
+      const [, run, tail] = m[0].match(/^(.*?)([.,:;?\]]*)$/);
+      const [, sign, name, body] = run.match(/^(−?)(sin|cos|tan)?\((.*)\)$/) || [];
+      // "(1/2) sin x": the bar makes these brackets needless.
+      const inside = LONE.test(run) ? atoms(run.replace(LONE, '$1$2'))
+        : body ? `${sign && atoms(sign)}${name ? `<mi>${name}</mi>` : ''}<mrow><mo>(</mo><mrow>${atoms(body)}</mrow><mo>)</mo></mrow>`
+          : atoms(run);
+      out += `${escape(text.slice(from, m.index))}<span class="run">${math(inside)}${escape(tail)}</span>`;
+      from = m.index + m[0].length;
+    }
+    return out + escape(text.slice(from));
+  }
+
+  // The same for an SVG label centred at x with its first baseline at y.
+  function mathSvg(text, x, y, size) {
+    const m = text.match(/^(−?)(.+)\/(.+)$/);
+    if (!m) return `<text x="${x}" y="${y}">${text}</text>`;
+    const half = Math.max(m[2].length, m[3].length) * size * 0.3 + 1, bar = y + size * 0.3;
+
+    return `<rect x="${x - half}" y="${bar - 3}" width="${2 * half}" height="6" fill="#fff" stroke="none"/>`
+      + `<text x="${x}" y="${y}">${m[2]}</text><text x="${x}" y="${y + size * 1.2}">${m[3]}</text>`
+      + (m[1] && `<text x="${x - half - size * 0.35}" y="${bar + size * 0.33}">−</text>`)
+      + `<path d="M${x - half},${bar}h${2 * half}" stroke="#1b3a5c" stroke-width="1.6"/>`;
+  }
+
+  const api = { mathHtml, mathSvg };
+  if (typeof module === 'object') module.exports = api;
+  else Object.assign(window, api);
+})();
+</script>
 <script>// Question generators for the trigonometry practice deck. Plain <script> or require().
 (function () {
   // mulberry32
@@ -1623,12 +1887,12 @@ margin-right: 0; }
     }
     return out;
   }
-  // choices are [text, value]; the first one is correct.
+  // choices are [text, value] or [text, value, hint for this mistake]; the first one is correct.
   function pack(rand, choices, rest) {
     const mixed = shuffle(rand, choices);
     return Object.assign(rest, {
       options: mixed.map(c => c[0]), value: mixed.map(c => c[1]), answer: mixed.indexOf(choices[0]),
-    });
+    }, choices[1][2] && { hints: mixed.map(c => c[2]) });
   }
   // Keeps the first four choices with different values.
   function four(choices) {
@@ -1647,11 +1911,13 @@ margin-right: 0; }
     q /= x;
     return p === 0 ? '0' : (p === 1 ? '' : p) + 'π' + (q === 1 ? '' : '/' + q);
   }
-  function formula(fn, a, b, d) {
+  // The part of the bracket after x: + or − c·π/q.
+  const phase = (c, q) => c ? (c < 0 ? ' − ' : ' + ') + piFrac(Math.abs(c), q) : '';
+  function formula(fn, a, b, d, inside = '') {
     const k = Math.abs(a) === 1 ? '' : Math.abs(a) === 0.5 ? '(1/2) ' : Math.abs(a) + ' ';
     const x = (b < 0 ? '−' : '') + (Math.abs(b) === 0.5 ? 'x/2' : (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x');
     const shift = d ? (d < 0 ? ' − ' : ' + ') + Math.abs(d) : '';
-    return `y = ${a < 0 ? '−' : ''}${k}${fn}(${x})${shift}`;
+    return `y = ${a < 0 ? '−' : ''}${k}${fn}(${x}${inside})${shift}`;
   }
 
   // Exact values that occur at multiples of 30° and 45°: one spelling per number.
@@ -1661,51 +1927,137 @@ margin-right: 0; }
   const ANGLES = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
   const exactOf = v => EXACT.find(e => Math.abs(e[1] - v) < 1e-9);
 
-  function exact(rand) {
-    const fn = pick(rand, ['sin', 'cos', 'tan']);
-    const deg = pick(rand, ANGLES.filter(t => fn !== 'tan' || t % 180 !== 90));
-    const angle = piFrac(deg, 180);
-    const right = exactOf(Math[fn](deg * Math.PI / 180));
-    const opposite = exactOf(-right[1]);
-    // The sign slip is the common mistake, so offer it first.
-    const choices = four([right, opposite, ...shuffle(rand, EXACT)]);
-    const head = `${angle} = ${deg}°.`;
-    let solution;
-    if (deg % 90 === 0) {
-      const point = ['(1, 0)', '(0, 1)', '(−1, 0)', '(0, −1)'][deg / 90];
-      const rule = { sin: 'sin is the y-coordinate', cos: 'cos is the x-coordinate', tan: 'tan is y divided by x' }[fn];
-      solution = [head, `On the unit circle this angle is the point ${point}.`, `${rule}, so ${fn}(${angle}) = ${right[0]}.`];
-    } else {
-      const ref = Math.min(deg % 180, 180 - deg % 180);
-      const quadrant = ['I', 'II', 'III', 'IV'][Math.floor(deg / 90)];
-      const base = exactOf(Math[fn](ref * Math.PI / 180));
-      solution = [head, `It is in quadrant ${quadrant}, where ${fn} is ${right[1] > 0 ? 'positive' : 'negative'}.`,
-        `The reference angle is ${ref}°, and ${fn} ${ref}° = ${base[0]}.`, `So ${fn}(${angle}) = ${right[0]}.`];
-    }
-    return pack(rand, choices, { fn, deg, prompt: `Find the exact value of ${fn}(${angle}).`, solution });
+  // The unit circle with the point at deg, its height in orange and its side in blue.
+  function circleFigure(deg) {
+    const t = deg * Math.PI / 180, x = Math.round(80 * Math.cos(t)), y = -Math.round(80 * Math.sin(t));
+    const stroke = (d, color, width) => `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none"/>`;
+    return `<svg viewBox="-110 -110 220 220" width="220" height="220" role="img" aria-label="Unit circle with a point at ${String(deg).replace('-', '−')} degrees">`
+      + stroke('M-105,0H105M0,-105V105', '#52606d', 1.5) + '<circle r="80" fill="none" stroke="#1b3a5c" stroke-width="2"/>'
+      + stroke(`M0,0L${x},${y}`, '#1b3a5c', 2) + stroke(`M0,0H${x}`, '#2b6cb0', 5) + stroke(`M${x},0V${y}`, '#dd6b20', 5)
+      + `<circle cx="${x}" cy="${y}" r="6" fill="#1b3a5c"/>`
+      + '<g font-size="16" fill="#1b3a5c"><text x="86" y="17">1</text><text x="7" y="-87">1</text></g></svg>';
   }
 
-  function period(rand) {
+  const RULE = { sin: 'sin is the height y', cos: 'cos is the side x', tan: 'tan is y divided by x' };
+  // What to check after picking the value v for fn at deg.
+  function exactHint(fn, deg, v) {
+    const t = deg * Math.PI / 180, right = Math[fn](t), size = f => Math.abs(Math.abs(v) - Math.abs(f(t))) < 1e-9;
+    if (fn !== 'tan' && Math.abs(v) > 1) return `${fn} is never above 1 or below −1: the circle has radius 1.`;
+    if (Math.abs(v + right) < 1e-9) return `The size is right. Check the sign: where on the circle is the point, and what does that say about ${fn}?`;
+    if (fn === 'sin' && size(Math.cos)) return 'This looks like cos. Which one is the height of the point, and which one is the side?';
+    if (fn === 'cos' && size(Math.sin)) return 'This looks like sin. Which one is the height of the point, and which one is the side?';
+    if (fn === 'tan' && right && Math.abs(Math.abs(v * right) - 1) < 1e-9) return 'The fraction is upside down: tan is y/x, not x/y.';
+    if (fn === 'tan' && (size(Math.sin) || size(Math.cos))) return 'This is sin or cos alone. For tan, divide y by x.';
+    if (deg % 90 === 0) return `The point lands on an axis. Read its two coordinates: ${RULE[fn]}.`;
+    if (v === 0) return `${fn} is 0 only when the point is on ${fn === 'cos' ? 'the y-axis' : 'the x-axis'}. Is it there?`;
+    if (fn !== 'tan' && Math.abs(v) === 1) return `${fn} is 1 or −1 only at the ${fn === 'sin' ? 'top or the bottom' : 'far right or the far left'} of the circle.`;
+    return 'Find the reference angle first: how many degrees is it from the point to the x-axis?';
+  }
+
+  // basic: first quadrant, in degrees. medium: one turn, in radians. hard: negative or more than one turn.
+  function exact(rand, level = 'medium') {
+    const fn = pick(rand, ['sin', 'cos', 'tan']);
+    const at = pick(rand, ANGLES.filter(t => (fn !== 'tan' || t % 180 !== 90) && (level !== 'basic' || t <= 90) && (level !== 'hard' || t % 90)));
+    const deg = level === 'hard' ? at + pick(rand, [-360, 360, 720]) : at;
+    const plain = `${deg < 0 ? '−' : ''}${Math.abs(deg)}°`;
+    const angle = level === 'basic' ? plain : (deg < 0 ? '−' : '') + piFrac(Math.abs(deg), 180);
+    const value = (f, d) => exactOf(Math[f](d * Math.PI / 180));
+    const right = value(fn, at);
+    const other = fn === 'tan' ? value('sin', at) : value(fn === 'sin' ? 'cos' : 'sin', at);
+    // The sign slip and the sin-cos mix-up are the common mistakes, so offer them first.
+    const choices = four([right, exactOf(-right[1]), other, ...shuffle(rand, EXACT)])
+      .map(([text, v], i) => i ? [text, v, exactHint(fn, at, v)] : [text, v]);
+    const solution = level === 'basic' ? [] : [`${angle} = ${plain}.`];
+    if (level === 'hard') {
+      solution.push(`A full turn changes nothing: ${plain} ${deg < 0 ? '+ 360°' : deg > 720 ? '− 720°' : '− 360°'} = ${at}°.`);
+    }
+    if (level === 'basic' || at % 90 === 0) {
+      solution.push(`On the unit circle ${at}° is the point (${value('cos', at)[0]}, ${value('sin', at)[0]}).`,
+        `${RULE[fn]}, so ${fn}(${angle}) = ${right[0]}.`);
+    } else {
+      const ref = Math.min(at % 180, 180 - at % 180);
+      const quadrant = ['I', 'II', 'III', 'IV'][Math.floor(at / 90)];
+      solution.push(`${at}° is in quadrant ${quadrant}, where ${fn} is ${right[1] > 0 ? 'positive' : 'negative'}.`,
+        `The reference angle is ${ref}°, and ${fn} ${ref}° = ${value(fn, ref)[0]}.`, `So ${fn}(${angle}) = ${right[0]}.`);
+    }
+    return pack(rand, choices, {
+      fn, deg, prompt: `Find the exact value of ${fn}(${angle}).`, solution,
+      [level === 'basic' ? 'figure' : 'solutionFigure']: circleFigure(at),
+    });
+  }
+
+  // [text, number] for (p/q)·π and for a plain number.
+  const turns = (p, q, hint) => [piFrac(p, q), p * Math.PI / q, hint];
+  const plain = (n, hint) => [signed(n), n, hint];
+
+  // basic: whole positive a and b. medium: signs, halves and a middle line. hard: range and sideways shift.
+  function period(rand, level = 'medium') {
+    if (level === 'hard') return pick(rand, [range, shiftOf])(rand);
+    const basic = level === 'basic', sizes = basic ? [2, 3, 4, 5] : [0.5, 2, 3, 4, 5], signs = basic ? [1] : [-1, 1];
     const ask = pick(rand, ['period', 'amplitude']);
     const fn = pick(rand, ['sin', 'cos']);
-    const a = pick(rand, [-1, 1]) * pick(rand, [0.5, 2, 3, 4, 5]);
-    const b = pick(rand, [-1, 1]) * pick(rand, [0.5, 2, 3, 4, 5]);
-    const d = pick(rand, [-4, -3, -2, -1, 1, 2, 3, 4]);
+    const a = pick(rand, signs) * pick(rand, sizes);
+    const b = pick(rand, signs) * pick(rand, sizes);
+    const d = basic ? 0 : pick(rand, [-4, -3, -2, -1, 1, 2, 3, 4]);
     const A = Math.abs(a), B = Math.abs(b);
-    // [text, number] for (p/q)·π and for a plain number.
-    const turns = (p, q) => [piFrac(p, q), p * Math.PI / q];
-    const plain = n => [signed(n), n];
+    const divide = `Divide the full turn by the number in front of x, without its sign.`;
     // 2π/B with whole numbers on top and bottom (B may be 1/2).
     const right = B === 0.5 ? turns(4, 1) : turns(2, B);
     const [choices, solution] = ask === 'period'
-      ? [[right, turns(B === 0.5 ? 1 : 2 * B, 1), turns(B === 0.5 ? 2 : 1, B === 0.5 ? 1 : B), plain(B), turns(2, 1), turns(4, 1)],
-        [`For y = a·${fn}(bx) + d the period is 2π/|b|.`, `Here |b| = ${signed(B)}.`]]
-      : [[plain(A), plain(-A), plain(2 * A), plain(B), plain(Math.abs(d)), plain(A + Math.abs(d)), plain(3 * A)],
-        [`For y = a·${fn}(bx) + d the amplitude is |a|.`, `Here a = ${signed(a)}. d only moves the graph up or down.`]];
+      ? [[right,
+        turns(B === 0.5 ? 1 : 2 * B, 1, 'You multiplied. A bigger number in front of x squeezes the wave, so its period gets shorter.'),
+        turns(B === 0.5 ? 2 : 1, B === 0.5 ? 1 : B, 'This is half of the period. A full turn is 2π, not π.'),
+        plain(B, 'This counts how many waves fit in 2π. The question asks how long one wave is.'),
+        turns(2, 1, `This is the period of ${fn} x alone. How does the number in front of x change it?`),
+        turns(4, 1, divide)],
+      [`For y = a ${fn}(bx) + d the period is 2π/|b|.`, `Here |b| = ${signed(B)}.`]]
+      : [[plain(A), plain(-A, 'Amplitude is a distance, so it is never negative.'),
+        plain(2 * A, 'This is the distance from the lowest point to the highest. Amplitude is measured from the middle line.'),
+        plain(B, 'This number stands in front of x: it squeezes the wave sideways.'),
+        ...(basic ? [] : [plain(Math.abs(d), 'This number moves the whole wave up or down. It does not stretch it.'),
+          plain(A + Math.abs(d), 'You added the shift up or down. Amplitude is measured from the middle line, not from the x-axis.')]),
+        plain(3 * A, `Look only at the number in front of ${fn}.`)],
+      [`For y = a ${fn}(bx) + d the amplitude is |a|.`, `Here a = ${signed(a)}.` + (basic ? '' : ' d only moves the graph up or down.')]];
     solution.push(`So the ${ask} is ${choices[0][0]}.`);
     return pack(rand, four(choices), {
       ask, a, b, prompt: `What is the ${ask} of ${formula(fn, a, b, d)}?`, solution,
     });
+  }
+
+  function range(rand) {
+    const fn = pick(rand, ['sin', 'cos']), a = pick(rand, [-5, -4, -3, -2, 2, 3, 4, 5]), b = pick(rand, [2, 3, 4]);
+    const d = pick(rand, [-4, -3, -2, -1, 1, 2, 3, 4]), [c, q] = pick(rand, [[1, 3], [-1, 3], [1, 4], [-1, 4], [1, 6]]), A = Math.abs(a);
+    const span = (lo, hi, hint) => [`[${signed(lo)}, ${signed(hi)}]`, 100 * lo + hi, hint];
+    const choices = [span(d - A, d + A),
+      span(-A, A, 'You found the stretch, but the last number also moves the whole wave up or down.'),
+      span(-d - A, -d + A, 'Check the direction: does the last number move the wave up or down?'),
+      span(d - 1, d + 1, `You used the middle line, but the wave goes further than 1 from it. Look at the number in front of ${fn}.`)];
+    const top = `${signed(d + A)}`, low = `${signed(d - A)}`;
+    return pack(rand, choices, { ask: 'range', a, b, prompt: `What is the range of ${formula(fn, a, b, d, phase(c, q))}?`,
+      solution: [`${fn} of anything is from −1 to 1. The part inside the brackets does not change the range.`,
+        `Times ${signed(a)}: from ${signed(-A)} to ${A}.`,
+        `Then ${d < 0 ? 'subtract' : 'add'} ${Math.abs(d)}: from ${low} to ${top}.`, `So the range is ${choices[0][0]}.`] });
+  }
+
+  function shiftOf(rand) {
+    const fn = pick(rand, ['sin', 'cos']), a = pick(rand, [2, 3, 4, 5]), b = pick(rand, [2, 3, 4]);
+    const [n, q] = pick(rand, [[1, 2], [1, 3], [1, 4], [1, 6], [2, 3]]), c = pick(rand, [-1, 1]) * n;
+    const move = (p, r, left, hint) => [`${piFrac(p, r)} ${left ? 'left' : 'right'}`, (left ? 1 : -1) * p * Math.PI / r, hint];
+    const right = move(n, q * b, c > 0), wave = 2 * Math.PI / b;
+    // Moving by a whole number of periods looks the same, so such an option would also be true.
+    const same = v => Math.abs((v - right[1]) / wave - Math.round((v - right[1]) / wave)) < 1e-9;
+    const bracket = 'Take the number in front of x out of the bracket first, then read the shift.';
+    const choices = four([right, ...[
+      move(n, q * b, c < 0, 'The distance is right. Check the direction: x + 1 reaches every value one step earlier, so the graph goes left.'),
+      move(n, q, c > 0, bracket), move(n, q, c < 0, bracket),
+      move(n, 2 * q * b, c > 0, bracket), move(n, 2 * q * b, c < 0, bracket),
+    ].filter(o => !same(o[1]))]);
+    const x = formula(fn, a, b, 0, phase(c, q)).match(/\((.*)\)/)[1];
+    return pack(rand, choices, { ask: 'shift', a, b,
+      prompt: `How do you move the graph of ${formula(fn, a, b, 0)} to get ${formula(fn, a, b, 0, phase(c, q))}?`,
+      solution: [`Take ${b} out: ${x} = ${b}(x ${c < 0 ? '−' : '+'} ${piFrac(n, q * b)}).`,
+        `A ${c < 0 ? 'minus moves the graph right, a plus moves it left' : 'plus moves the graph left, a minus moves it right'}.`,
+        `So move it ${right[0]}.`] });
   }
 
   const W = 400, H = 240;
@@ -1721,13 +2073,17 @@ margin-right: 0; }
     return 'M' + points.join(' L');
   }
 
+  // Stacked fractions when frac.js is on the page.
+  const label = (text, x, y, size) => typeof window === 'object' && window.mathSvg ? window.mathSvg(text, x, y, size)
+    : `<text x="${x}" y="${y}">${text}</text>`;
+
   function graph({ a, b, c, d }) {
     let grid = '', labels = '';
     for (let k = -4; k <= 4; k++) {
       const x = W * (k + 4) / 8;
       grid += `M${x},0V${H}`;
       if (k && Math.abs(k) < 4) {
-        labels += `<text x="${x}" y="${H / 2 + 18}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+        labels += label((k < 0 ? '−' : '') + piFrac(Math.abs(k), 2), x, H / 2 + 18, 16);
       }
     }
     for (let y = -5; y <= 5; y++) {
@@ -1742,7 +2098,7 @@ margin-right: 0; }
       + `<g font-size="16" fill="#1b3a5c" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">${labels}</g></svg>`;
   }
 
-  const shape = p => ({ a: p.a, b: p.b, c: p.fn === 'cos' ? Math.PI / 2 : 0, d: p.d });
+  const shape = p => ({ a: p.a, b: p.b, c: (p.fn === 'cos' ? Math.PI / 2 : 0) + (p.c || 0) * Math.PI / 2, d: p.d });
   function gap(p, q) {
     const f = shape(p), g = shape(q);
     let max = 0;
@@ -1753,32 +2109,37 @@ margin-right: 0; }
     return max;
   }
 
-  function match(rand) {
+  // basic: stretch and squeeze only. medium: flips and a middle line. hard: a sideways shift c·π/2 as well.
+  function match(rand, level = 'medium') {
+    const basic = level === 'basic', hard = level === 'hard';
     const right = {
-      fn: pick(rand, ['sin', 'cos']), a: pick(rand, [-3, -2, -1, 1, 2, 3]),
-      b: pick(rand, [0.5, 1, 2, 3]), d: pick(rand, [-2, -1, 0, 1, 2]),
+      fn: hard ? 'sin' : pick(rand, ['sin', 'cos']), a: pick(rand, basic ? [1, 2, 3] : [-3, -2, -1, 1, 2, 3]),
+      b: pick(rand, basic || hard ? [1, 2] : [0.5, 1, 2, 3]), c: hard ? pick(rand, [-1, 1]) : 0, d: basic ? 0 : pick(rand, [-2, -1, 0, 1, 2]),
     };
-    const change = o => Object.assign({}, right, o);
+    const change = (o, hint) => [Object.assign({}, right, o), hint];
+    const START = 'Look at x = 0. Where does the curve start there, and does it go up or down?';
     const near = [
-      change({ a: -right.a }), change({ fn: right.fn === 'sin' ? 'cos' : 'sin' }),
-      ...[0.5, 1, 2, 3].map(b => change({ b })),
-      ...[-2, -1, 0, 1, 2].map(d => change({ d })),
-      ...[1, 2, 3].map(a => change({ a: a * Math.sign(right.a) })),
+      change({ a: -right.a }, START),
+      ...(hard ? [change({ c: -right.c }, START), change({ c: 0 }, START)] : [change({ fn: right.fn === 'sin' ? 'cos' : 'sin' }, START)]),
+      ...[0.5, 1, 2, 3].map(b => change({ b }, 'Check the period: how far along the x-axis is it from one top to the next?')),
+      ...(basic ? [] : [-2, -1, 0, 1, 2]).map(d => change({ d }, 'Check the middle line: it is halfway between the lowest and the highest points.')),
+      ...[1, 2, 3].map(a => change({ a: a * Math.sign(right.a) }, 'Check the height: how far does the curve go from its middle line?')),
     ];
-    const option = p => [formula(p.fn, p.a, p.b, p.d), p === right ? 0 : gap(p, right)];
+    const option = ([p, hint]) => [formula(p.fn, p.a, p.b, p.d, phase(p.c, 2)), gap(p, right), hint];
     // value is the gap to the right curve; four() keeps gaps distinct.
-    const choices = four([option(right), ...shuffle(rand, near).map(option).filter(o => o[1] > 0.5)]);
-    const drawn = shape(right);
+    const choices = four([[option([right])[0], 0], ...shuffle(rand, near).map(option).filter(o => o[1] > 0.5)]);
+    const drawn = shape(right), start = right.a * Math.sin(drawn.c), slope = right.a * right.b * Math.cos(drawn.c);
     const solution = [
       `The middle line is y = ${signed(right.d)}, so d = ${signed(right.d)}.`,
       `The curve goes ${Math.abs(right.a)} above and below it, so |a| = ${Math.abs(right.a)}.`,
       `One period is ${piFrac(right.b === 0.5 ? 4 : 2, right.b === 0.5 ? 1 : right.b)} long, so b = ${signed(right.b)}.`,
-      `The value and direction at x = 0 give ${choices[0][0]}.`,
+      `At x = 0 the curve is ${Math.abs(start) < 1e-9 ? `on the middle line and goes ${slope > 0 ? 'up' : 'down'}` : `at its ${start > 0 ? 'highest' : 'lowest'} point`}. This gives ${choices[0][0]}.`,
     ];
     return pack(rand, choices, { curve: drawn, figure: graph(drawn), prompt: 'Which formula matches this graph?', solution });
   }
 
   const generators = { exact, period, match };
+  for (const make of Object.values(generators)) make.levels = ['basic', 'medium', 'hard'];
 
   // One question per name, in mixed order, no two alike.
   function quizOf(rand, set, names) {
@@ -1791,7 +2152,8 @@ margin-right: 0; }
     }
     return quiz;
   }
-  const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
+  const QUIZ = { a: r => exact(r, 'basic'), b: exact, c: period, d: r => period(r, 'hard'), e: match };
+  const makeQuiz = rand => quizOf(rand, QUIZ, Object.keys(QUIZ));
 
   // tools: what the other topics' generators share.
   const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT, ANGLES } };
@@ -2017,6 +2379,9 @@ margin-right: 0; }
     return;
   }
   const { keepKeys, draggable } = window.interact;
+  // Real fractions when frac.js is on the page.
+  const put = (node, text) => { if (window.mathHtml) node.innerHTML = window.mathHtml(text); else node.textContent = text; };
+  const piLabel = (text, x, y, size) => window.mathSvg ? window.mathSvg(text, x, y, size) : `<text x="${x}" y="${y}">${text}</text>`;
   document.querySelectorAll('.widget').forEach(keepKeys);
 
   const svg = (box, w, h, label, body) =>
@@ -2030,7 +2395,7 @@ margin-right: 0; }
     let grid = '', text = '';
     for (let k = -4; k <= 4; k++) {
       grid += `M${X(k)},${top}v${h}`;
-      if (k && Math.abs(k) < 4) text += `<text x="${X(k)}" y="${Y(0) + 20}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+      if (k && Math.abs(k) < 4) text += piLabel((k < 0 ? '−' : '') + piFrac(Math.abs(k), 2), X(k), Y(0) + 20, 18);
     }
     for (let y = -Math.floor(r); y <= r; y++) {
       grid += `M0,${Y(y)}h${w}`;
@@ -2074,6 +2439,9 @@ margin-right: 0; }
   const knob = (x, y, color = NAVY) => `<circle cx="${x}" cy="${y}" r="18" fill="${color}" opacity=".2"/>`
     + `<circle cx="${x}" cy="${y}" r="8" fill="${color}"/>`;
 
+  // For trig_widgets.js.
+  window.widgetKit = { svg, line, plot, tanCurves, unitCircle, knob, put, R };
+
   for (const el of document.querySelectorAll('.circle-widget')) {
     const slider = el.querySelector('input');
     const sync = draggable(el.querySelector('.figure'), {
@@ -2087,10 +2455,12 @@ margin-right: 0; }
         unitCircle() + line(`M0,0L${x},${y}`, NAVY, 2) + line(`M0,0H${x}`, BLUE, 6) + line(`M${x},0V${y}`, ORANGE, 6)
         + knob(x, y));
       const angle = `${deg}° = ${piFrac(deg, 180)}`;
-      el.querySelector('output').textContent = angle;
+      put(el.querySelector('output'), angle);
       slider.setAttribute('aria-valuetext', angle);
-      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">sin θ = ${v.sin}</span> &emsp; `
-        + `<span style="color:${BLUE}">cos θ = ${v.cos}</span> &emsp; tan θ = ${v.tan}`;
+      // Before the definition the two lengths are only "height" and "side".
+      const early = el.dataset.names === 'plain';
+      el.querySelector('.readout').innerHTML = `<span style="color:${ORANGE}">${early ? 'height' : 'sin θ'} = ${v.sin}</span> &emsp; `
+        + `<span style="color:${BLUE}">${early ? 'side' : 'cos θ'} = ${v.cos}</span>` + (early ? '' : ` &emsp; tan θ = ${v.tan}`);
       sync();
     };
     slider.addEventListener('input', draw);
@@ -2102,13 +2472,13 @@ margin-right: 0; }
     const draw = () => {
       const [a, b, k, d] = sliders.map(s => +s.value), c = k * Math.PI / 6, f = waveFacts(a, b, k, d);
       const shown = [plain(a), plain(b), (k < 0 ? '−' : '') + piFrac(Math.abs(k), 6), plain(d)];
-      el.querySelectorAll('output').forEach((o, i) => { o.textContent = shown[i]; });
+      el.querySelectorAll('output').forEach((o, i) => { put(o, shown[i]); });
       sliders.forEach((s, i) => s.setAttribute('aria-valuetext', shown[i]));
       el.querySelector('.figure').innerHTML = plot(6, 800, 340, `Graph with a = ${a}, b = ${b}, c = ${shown[2]}, d = ${d}`,
         full => line(wavePath(1, 1, 0, 0, 800, full), MUTED, 2, 'stroke-dasharray="6 5"')
           + line(wavePath(a, b, c, d, 800, full), BLUE, 3));
-      el.querySelector('.readout').textContent = (a ? `Amplitude ${f.amplitude} · period ${f.period} · shift ${f.shift}` : 'a = 0: a flat line')
-        + ` · range ${f.range}`;
+      put(el.querySelector('.readout'), (a ? `Amplitude ${f.amplitude} · period ${f.period} · shift ${f.shift}` : 'a = 0: a flat line')
+        + ` · range ${f.range}`);
     };
     sliders.forEach(s => s.addEventListener('input', draw));
     draw();
@@ -2183,10 +2553,10 @@ margin-right: 0; }
       let ticks = '', labels = '', curve = `M${X(0)},${Y(0)}`;
       for (let k = 1; k <= 4; k++) {
         ticks += `M${X(90 * k)},20v240`;
-        labels += `<text x="${X(90 * k)}" y="275">${piFrac(k, 2)}</text>`;
+        labels += piLabel(piFrac(k, 2), X(90 * k), 270, 20);
       }
       for (let d = 2; d < deg; d += 2) curve += `L${X(d)},${Y(d)}`;
-      el.querySelector('.figure').innerHTML = svg('0 0 800 280', 800, 280,
+      el.querySelector('.figure').innerHTML = svg('0 0 800 300', 800, 300,
         `A point turning on the unit circle draws y = sin x, now at ${Math.round(deg)} degrees`,
         line(ticks + 'M300,30H780M300,250H780', GRID) + line('M15,140H790M140,15V265M300,15V265', MUTED, 2)
         + `<circle cx="140" cy="140" r="110" fill="none" stroke="${NAVY}" stroke-width="2"/>`
@@ -2294,7 +2664,7 @@ margin-right: 0; }
       round = pick;
       deg = 0;
       solved = false;
-      el.querySelector('.prompt').textContent = round.prompt;
+      put(el.querySelector('.prompt'), round.prompt);
       result.textContent = '';
       draw();
     };
@@ -2302,7 +2672,7 @@ margin-right: 0; }
       const r = checkAngle(round, deg);
       if (r.ok && !solved) { score++; solved = true; }
       el.querySelector('.score').textContent = `Solved: ${score}`;
-      result.textContent = r.message;
+      put(result, r.message);
     });
     next.addEventListener('click', start);
     start();
@@ -2771,6 +3141,167 @@ margin-right: 0; }
     next.addEventListener('click', start);
     start();
   }
+})();
+</script>
+<script>// "Guess, play, then read the rule" widgets of the trigonometry lesson. Needs widgets.js; the texts are require()-able.
+(function () {
+  const { wavePath, piFrac } = typeof module === 'object' ? require('./trig.js') : window;
+  const rad = deg => deg * Math.PI / 180;
+  const num = (v, places) => (Math.abs(v) < 0.5 * 10 ** -places ? 0 : v).toFixed(places).replace('-', '−');
+
+  const arcText = deg => `Angle ${deg}°. The arc is ${deg === 57 ? 'about 1 radius' : `${num(rad(deg), 2)} radii`} long.`;
+  // Moves by k·π/6. All graphs here repeat after 12 steps, tangent after 6; cosine is sine 3 steps to the left.
+  function shiftFits(fn, target, dir, k) {
+    const wave = fn === 'tan' ? 6 : 12, need = fn === target ? 0 : 3;
+    return ((dir === 'left' ? k : -k) - need) % wave === 0;
+  }
+  function shiftText(fn, target, dir, k) {
+    if (!k) return `Not moved yet. Drag the slider.`;
+    return `Slid ${piFrac(k, 6)} to the ${dir}. ` + (shiftFits(fn, target, dir, k) ? '✓ It lies exactly on the dashed graph.' : 'It does not match the dashed graph.');
+  }
+  function lineText(y) {
+    const size = Math.abs(y);
+    return `y = ${num(y, 1)}: the line ${size > 1 + 1e-9 ? 'misses the wave' : size > 1 - 1e-9 ? 'only touches the wave' : 'crosses the wave'}.`;
+  }
+  const wallText = deg => `θ = ${deg}°: the ray hits the wall at height ${num(Math.tan(rad(deg)), 3)}.`;
+  const verdict = (guess, answer) => !guess ? `Answer: ${answer}.`
+    : guess === answer ? `✓ Your guess was right: ${answer}.` : `You guessed: ${guess}. Answer: ${answer}.`;
+
+  if (typeof module === 'object') {
+    module.exports = { arcText, shiftFits, shiftText, lineText, wallText, verdict };
+    return;
+  }
+  const { draggable } = window.interact, { svg, line, plot, tanCurves, unitCircle, knob, put, R } = window.widgetKit;
+  const NAVY = '#1b3a5c', BLUE = '#2b6cb0', ORANGE = '#dd6b20', MUTED = '#52606d';
+  const each = (name, make) => document.querySelectorAll(name).forEach(el => make(el, el.querySelector('.figure'), el.querySelector('.readout')));
+
+  // A guess is only remembered here. The rule slide with data-for shows it next to the answer.
+  each('.guess', el => {
+    const { guess, answer } = el.dataset, buttons = [...el.querySelectorAll('button')];
+    const said = document.querySelector(`.verdict[data-for="${guess}"]`), note = el.querySelector('.note');
+    const show = text => put(said, verdict(text, answer));
+    buttons.forEach(b => {
+      const text = b.textContent;
+      put(b, text);
+      b.setAttribute('aria-label', text);
+      b.setAttribute('aria-pressed', false);
+      b.addEventListener('click', () => {
+        buttons.forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', o === b); });
+        note.textContent = 'Now test it below.';
+        show(text);
+      });
+    });
+    show('');
+  });
+
+  // How long is the arc, measured in radii?
+  each('.arc-widget', (el, figure, readout) => {
+    let deg = 30;
+    const sync = draggable(figure, {
+      label: 'Point on the circle', min: 0, max: 360, step: 1, wrap: true, get: () => deg, text: arcText,
+      at: (x, y) => (Math.atan2(-y, x) * 180 / Math.PI + 360) % 360, set: v => { deg = v; draw(); },
+    });
+    const at = t => `${R * Math.cos(t)},${-R * Math.sin(t)}`;
+    const draw = () => {
+      const t = rad(deg);
+      let marks = '';
+      for (let n = 1; n <= t; n++) {
+        marks += `<circle cx="${R * Math.cos(n)}" cy="${-R * Math.sin(n)}" r="5" fill="#fff" stroke="${ORANGE}" stroke-width="3"/>`
+          + `<text x="${1.2 * R * Math.cos(n)}" y="${-1.2 * R * Math.sin(n) + 6}">${n}</text>`;
+      }
+      figure.innerHTML = svg('-200 -200 400 400', 400, 400, `Circle with an arc of ${deg} degrees`,
+        `<circle r="${R}" fill="none" stroke="${NAVY}" stroke-width="2"/>` + line(`M0,0L${at(t)}`, NAVY, 2) + line(`M0,0H${R}`, BLUE, 7)
+        + line(`M${R},0A${R},${R} 0 ${deg > 180 ? 1 : 0} 0 ${at(t)}`, ORANGE, 7)
+        + `<g font-size="18" fill="${NAVY}" text-anchor="middle">${marks}<text x="${R / 2}" y="24">radius</text></g>`
+        + knob(R * Math.cos(t), -R * Math.sin(t)));
+      readout.textContent = arcText(deg);
+      sync();
+    };
+    draw();
+  });
+
+  // The points at θ and at −θ.
+  each('.pair-widget', (el, figure, readout) => {
+    // At 0 both points are the same, so nothing is given away yet.
+    let deg = 0;
+    const sync = draggable(figure, {
+      label: 'Angle θ', min: 0, max: 360, step: 5, wrap: true, get: () => deg, text: v => `${v} degrees`,
+      at: (x, y) => (Math.atan2(-y, x) * 180 / Math.PI + 360) % 360, set: v => { deg = v; draw(); },
+    });
+    const draw = () => {
+      const x = R * Math.cos(rad(deg)), y = -R * Math.sin(rad(deg));
+      const point = (py, color, dash, name) => line(`M0,0L${x},${py}`, NAVY, 2, dash) + line(`M${x},0V${py}`, color, 6, dash)
+        + knob(x, py, color) + (deg % 180 ? `<text x="${x * 1.17}" y="${py * 1.17 + 6}">${name}</text>` : '');
+      figure.innerHTML = svg('-200 -190 400 380', 400, 380, `Points at ${deg} and minus ${deg} degrees`, unitCircle()
+        + line(`M0,0H${x}`, BLUE, 6) + `<g font-size="20" fill="${NAVY}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">`
+        + point(-y, MUTED, 'stroke-dasharray="7 5"', '−θ') + point(y, ORANGE, '', 'θ') + '</g>');
+      const s = num(Math.sin(rad(deg)), 3), c = num(Math.cos(rad(deg)), 3), t = num(-Math.sin(rad(deg)), 3);
+      readout.innerHTML = `<span class="run">θ = ${deg}°: height ${s}, side ${c}</span> &emsp; <span class="run">−θ: height ${t}, side ${c}</span>`;
+      sync();
+    };
+    draw();
+  });
+
+  // Slide a graph until it covers the dashed one.
+  each('.shift-widget', (el, figure, readout) => {
+    const { fn, target, dir } = el.dataset, slider = el.querySelector('input'), W = 800;
+    const draw = () => {
+      const k = +slider.value, sign = dir === 'left' ? 1 : -1, move = -sign * k * W / 24;
+      // The drawing spans 4π, a whole number of periods, so a second copy fills the gap a slide leaves.
+      const slid = body => [0, -Math.sign(move) * W].map(x => `<g transform="translate(${move + x},0)">${body}</g>`).join('');
+      const text = shiftText(fn, target, dir, k);
+      figure.innerHTML = fn === 'tan'
+        ? plot(3, W, 320, text, (full, X, Y) => `<g opacity=".45" stroke-dasharray="7 6">${tanCurves(W)(full, X, Y).replaceAll(BLUE, NAVY)}</g>`
+          + slid(tanCurves(W)(full, X, Y).split('/>')[1] + '/>'))
+        : plot(1.5, W, 260, text, full => line(wavePath(1, 1, target === 'cos' ? Math.PI / 2 : 0, 0, W, full), NAVY, 3, 'stroke-dasharray="7 6"')
+          + slid(line(wavePath(1, 1, 0, 0, W, full), BLUE, 4)));
+      put(readout, text);
+      slider.setAttribute('aria-valuetext', text);
+    };
+    slider.addEventListener('input', draw);
+    draw();
+  });
+
+  // Where does the ray at θ hit the wall x = 1?
+  each('.wall-widget', (el, figure, readout) => {
+    let deg = 30;
+    const S = 100, TOP = 3.3;
+    const sync = draggable(figure, {
+      label: 'Angle of the ray', min: 0, max: 89, step: 1, get: () => deg, text: wallText, set: v => { deg = v; draw(); },
+      at: (x, y) => x <= 0 ? 89 : Math.atan2(-y, x) * 180 / Math.PI,
+    });
+    const draw = () => {
+      const t = rad(deg), h = Math.tan(t), end = Math.min(h, TOP), x = S * Math.cos(t), y = -S * Math.sin(t);
+      figure.innerHTML = svg('-130 -335 330 375', 330, 375, `Ray at ${deg} degrees and the wall at x = 1`,
+        line('M-115,0H190M0,30V-325', MUTED, 2) + `<path d="M${-S},0A${S},${S} 0 0 1 ${S},0" fill="none" stroke="${NAVY}" stroke-width="2"/>`
+        + line(`M${S},30V-335`, NAVY, 3) + line(`M0,0L${S * end / (h || 1)},${-S * end}`, NAVY, 2, 'stroke-dasharray="7 5"')
+        + (h ? line(`M${S},0V${-S * end}`, ORANGE, 7) : '') + knob(x, y)
+        + `<g font-size="17" fill="${NAVY}" paint-order="stroke" stroke="#fff" stroke-width="4">`
+        + [1, 2, 3].map(n => `<text x="${S + 12}" y="${-S * n + 6}">${n}</text>`).join('') + `<text x="${S + 8}" y="24">wall</text>`
+        + (h > TOP ? `<text x="${S + 30}" y="-312">↑ higher</text>` : '') + '</g>');
+      if (h === 0) figure.querySelector('path[stroke-dasharray]').setAttribute('d', `M0,0H${S}`);
+      readout.textContent = wallText(deg);
+      sync();
+    };
+    draw();
+  });
+
+  // Which heights does y = sin x reach?
+  each('.line-widget', (el, figure, readout) => {
+    let y = 0.5;
+    const W = 800, H = 260, r = 1.5;
+    const sync = draggable(figure, {
+      label: 'Height of the line', min: -1.4, max: 1.4, step: 0.1, get: () => y, text: lineText,
+      // plot() crops its viewBox, so measure from the middle of the picture.
+      at: (_, py) => r - (py - figure.querySelector('svg').viewBox.baseVal.y) * 2 * r / H, set: v => { y = Math.round(v * 10) / 10; draw(); },
+    });
+    const draw = () => {
+      figure.innerHTML = plot(r, W, H, lineText(y), (full, X, Y) => line(wavePath(1, 1, 0, 0, W, full), BLUE, 4) + line(`M0,${Y(y)}H${W}`, ORANGE, 5));
+      readout.textContent = lineText(y);
+      sync();
+    };
+    draw();
+  });
 })();
 </script>
 

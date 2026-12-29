@@ -7,15 +7,15 @@ const num = s => Function('return ' + s.replace(/−/g, '-').replace(/(\d)([π�
   .replace(/√(\d)/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI'))();
 // Reads "y = −2 cos(x/2) + 1" back into its parameters.
 function formula(s) {
-  const m = s.match(/y = (−?)(\(1\/2\)|\d*) ?(sin|cos)\((−?)(\d*)x(\/2)?\)(?: ([+−]) (\d+))?/);
+  const m = s.match(/y = (−?)(\(1\/2\)|\d*) ?(sin|cos)\((−?)(\d*)x(\/2)?(?: ([+−]) ([\dπ/]+))?\)(?: ([+−]) (\d+))?/);
   assert(m, 'unreadable formula: ' + s);
   return {
     a: (m[1] ? -1 : 1) * (m[2] === '(1/2)' ? 0.5 : Number(m[2] || 1)), fn: m[3],
     b: (m[4] ? -1 : 1) * Number(m[5] || 1) / (m[6] ? 2 : 1),
-    d: (m[7] === '−' ? -1 : 1) * Number(m[8] || 0),
+    c: (m[7] === '−' ? -1 : 1) * (m[8] ? num(m[8]) : 0), d: (m[9] === '−' ? -1 : 1) * Number(m[10] || 0),
   };
 }
-const curve = ({ fn, a, b, d }) => x => a * Math[fn](b * x) + d;
+const curve = ({ fn, a, b, c, d }) => x => a * Math[fn](b * x + c) + d;
 const distance = (f, g) => {
   let max = 0;
   for (let i = 0; i <= 720; i++) {
@@ -45,7 +45,23 @@ const checks = {
     assert(!(q.fn === 'tan' && q.deg % 180 === 90), label + ' tan is not defined there');
     const [, fn, angle] = q.prompt.match(/(sin|cos|tan)\((.+?)\)/);
     assert.strictEqual(fn, q.fn, label);
-    assert(near(num(angle), q.deg * Math.PI / 180), label + ' ' + q.prompt);
+    assert(near(angle.endsWith('°') ? num(angle.slice(0, -1)) * Math.PI / 180 : num(angle), q.deg * Math.PI / 180), label + ' ' + q.prompt);
+    assert(q.solution.at(-1).endsWith(`= ${q.options[q.answer]}.`), label);
+    assert((q.figure || q.solutionFigure).startsWith('<svg'), label);
+    // What each hint claims must be true of the option it answers.
+    q.hints.forEach((h, i) => {
+      if (i === q.answer) return;
+      const v = q.value[i], t = q.deg * Math.PI / 180, right = Math[q.fn](t), size = f => near(Math.abs(v), Math.abs(f(t)));
+      if (/sign/.test(h)) assert(near(v, -right), label + h);
+      if (/looks like cos/.test(h)) assert(q.fn === 'sin' && size(Math.cos), label + h);
+      if (/looks like sin/.test(h)) assert(q.fn === 'cos' && size(Math.sin), label + h);
+      if (/alone/.test(h)) assert(q.fn === 'tan' && (size(Math.sin) || size(Math.cos)), label + h);
+      if (/upside down/.test(h)) assert(q.fn === 'tan' && near(Math.abs(v * right), 1), label + h);
+      if (/never/.test(h)) assert(q.fn !== 'tan' && Math.abs(v) > 1, label + h);
+      if (/is 0 only/.test(h)) assert(v === 0, label + h);
+      if (/only at the/.test(h)) assert(q.fn !== 'tan' && Math.abs(v) === 1, label + h);
+      if (/lands on an axis/.test(h)) assert(q.deg % 90 === 0, label + h);
+    });
     assert(near(q.value[q.answer], Math[q.fn](q.deg * Math.PI / 180)), label + ' wrong key');
     q.options.forEach((o, i) => assert(near(num(o), q.value[i]), label + ' option text ' + o));
   },
@@ -53,6 +69,24 @@ const checks = {
     const f = formula(q.prompt);
     assert.strictEqual(f.a, q.a, label);
     assert.strictEqual(f.b, q.b, label);
+    const key = q.options[q.answer];
+    assert(q.solution.at(-1).includes(key), label);
+    if (q.ask === 'range') {
+      const ends = o => o.match(/^\[(.+), (.+)\]$/).slice(1).map(num), ys = Array.from({ length: 7201 }, (_, i) => curve(f)(i * Math.PI / 1800));
+      const [lo, hi] = ends(key);
+      assert(Math.abs(Math.min(...ys) - lo) < 1e-3 && Math.abs(Math.max(...ys) - hi) < 1e-3, label + ' wrong range');
+      q.options.forEach((o, i) => { const [p, r] = ends(o); assert(p < r, label + o); if (i !== q.answer) assert(p !== lo || r !== hi, label); });
+      return;
+    }
+    if (q.ask === 'shift') {
+      // Moving the plain graph by the keyed amount gives the new graph; by any other option it does not.
+      const [from, to] = q.prompt.match(/y = [^?]*?\)/g).map(formula);
+      q.options.forEach((o, i) => {
+        const s = num(o.split(' ')[0]) * (o.endsWith('left') ? 1 : -1);
+        assert.strictEqual(distance(x => curve(from)(x + s), curve(to)) < 1e-9, i === q.answer, label + ' ' + o);
+      });
+      return;
+    }
     assert(['period', 'amplitude'].includes(q.ask), label);
     assert(q.prompt.includes(q.ask), label);
     const want = q.ask === 'period' ? 2 * Math.PI / Math.abs(q.b) : Math.abs(q.a);
@@ -81,11 +115,17 @@ const checks = {
 };
 
 assert.deepStrictEqual(Object.keys(generators), ['exact', 'period', 'match']);
+for (const make of Object.values(generators)) assert.deepStrictEqual(make.levels, ['basic', 'medium', 'hard']);
 const seen = new Set();
 for (let seed = 1; seed <= 500; seed++) {
-  for (const [name, make] of Object.entries(generators)) {
-    const q = make(rng(seed)), label = `${name} seed ${seed}`;
+  for (const [name, make] of Object.entries(generators)) for (const level of make.levels) {
+    const q = make(rng(seed), level), label = `${name} ${level} seed ${seed} `;
     common(q, label);
+    // A hint for every wrong option, none for the right one, and no hint gives the answer away.
+    q.hints.forEach((h, i) => assert.strictEqual(!!h, i !== q.answer, label + 'hint ' + i));
+    q.hints.forEach(h => h && assert(!h.includes(q.options[q.answer]) || q.options[q.answer].length < 3, label + h));
+    if (name === 'exact') assert(level === 'basic' ? q.deg >= 0 && q.deg <= 90 : level === 'medium' ? q.deg >= 0 && q.deg < 360 : q.deg < 0 || q.deg > 360, label);
+    if (level === 'basic' && name !== 'exact') assert(formula(name === 'period' ? q.prompt : q.options[q.answer]).d === 0, label);
     checks[name](q, label);
     seen.add(q.fn).add(q.ask);
   }
@@ -94,7 +134,7 @@ for (let seed = 1; seed <= 500; seed++) {
   quiz.forEach((q, i) => common(q, `quiz seed ${seed} #${i}`));
   assert.strictEqual(new Set(quiz.map(q => q.prompt + q.figure)).size, 5, 'repeated quiz question ' + seed);
 }
-for (const k of ['sin', 'cos', 'tan', 'period', 'amplitude']) assert(seen.has(k), 'never asked ' + k);
+for (const k of ['sin', 'cos', 'tan', 'period', 'amplitude', 'range', 'shift']) assert(seen.has(k), 'never asked ' + k);
 
 const r = rng(7), first = [r(), r(), r()], again = rng(7);
 assert.deepStrictEqual([again(), again(), again()], first);
@@ -143,3 +183,26 @@ assert.match(checkAngle(ROUNDS.radians.find(r => r.deg === 30), 225).message, /2
 assert.match(checkAngle(ROUNDS.radians.find(r => r.deg === -30), 225).message, /−135° = −3π\/4/);
 console.log('trig widget interactions ok');
 assert.strictEqual(checkAngle(ROUNDS.radians.find(r => r.deg === -30), -30).message, '✓ Correct: −π/6 = −30°.');
+
+// Lesson discovery widgets.
+const { arcText, shiftFits, shiftText, lineText, wallText, verdict } = require('../assets/trig_widgets.js');
+assert.match(arcText(180), /3\.14/);
+assert.match(arcText(57), /about 1 radius/);
+assert(!/about 1 radius/.test(arcText(60)));
+// k counts steps of π/6. Compare with a direct look at the graphs.
+for (const [fn, target, dir] of [['sin', 'cos', 'left'], ['sin', 'sin', 'right'], ['tan', 'tan', 'right']]) {
+  for (let k = 0; k <= 12; k++) {
+    const s = (dir === 'left' ? 1 : -1) * k * Math.PI / 6;
+    const same = [0.1, 0.5, 1.1, 2.3, 4].every(x => near(Math[fn](x + s), Math[target](x)));
+    assert.strictEqual(shiftFits(fn, target, dir, k), same, [fn, target, k].join(' '));
+  }
+}
+assert.match(shiftText('sin', 'cos', 'left', 3), /^Slid π\/2 to the left\. ✓/);
+assert.match(lineText(1.2), /misses/);
+assert.match(lineText(-1), /touches/);
+assert.match(lineText(0.3), /crosses/);
+assert.match(wallText(45), /1\.000/);
+assert.strictEqual(verdict('', 'π/2'), 'Answer: π/2.');
+assert.strictEqual(verdict('π', 'π/2'), 'You guessed: π. Answer: π/2.');
+assert.strictEqual(verdict('π/2', 'π/2'), '✓ Your guess was right: π/2.');
+console.log('discovery widgets ok');

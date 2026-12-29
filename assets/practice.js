@@ -10,9 +10,18 @@
     node.append(...children);
     return node;
   }
-  const button = (text, onclick, props) => el('button', Object.assign({ type: 'button', textContent: text, onclick }, props));
+  // Real fractions when frac.js is on the page. Screen readers get the plain text of a button.
+  const put = (node, text) => {
+    if (!window.mathHtml) node.textContent = text;
+    else {
+      node.innerHTML = window.mathHtml(text);
+      if (node.matches('button')) node.setAttribute('aria-label', text);
+    }
+    return node;
+  };
+  const button = (text, onclick, props) => put(el('button', Object.assign({ type: 'button', onclick }, props)), text);
   const question = (q, prefix = '') => {
-    const box = el('div', {}, el('p', { textContent: prefix + q.prompt }));
+    const box = el('div', {}, put(el('p'), prefix + q.prompt));
     if (q.figure) box.insertAdjacentHTML('beforeend', q.figure);
     return box;
   };
@@ -31,8 +40,8 @@
   }
 
   function practice(root) {
-    const make = setOf(root).generators[root.dataset.practice];
-    let q;
+    const make = setOf(root).generators[root.dataset.practice], levels = make.levels || [];
+    let q, level = levels[0];
     const body = el('div');
     const status = el('div', { className: 'status' });
     status.setAttribute('role', 'status');
@@ -41,20 +50,40 @@
 
     function fresh() {
       const old = q;
-      do q = make(random()); while (old && old.prompt === q.prompt && old.figure === q.figure);
+      do q = make(random(), level); while (old && old.prompt === q.prompt && old.figure === q.figure);
       const options = q.options.map((text, i) => button(text, e => {
         const ok = i === q.answer;
-        e.target.className = ok ? 'right' : 'wrong';
-        e.target.textContent = (ok ? '✓ ' : '✗ ') + text;
-        status.textContent = ok ? 'Correct.' : 'Not correct. Try again.';
+        e.currentTarget.className = ok ? 'right' : 'wrong';
+        put(e.currentTarget, (ok ? '✓ ' : '✗ ') + text);
+        status.classList.toggle('good', ok);
+        put(status, ok ? 'Correct.' : q.hints ? `Not yet. Hint: ${q.hints[i]}` : 'Not correct. Try again.');
       }));
       body.replaceChildren(question(q), el('div', { className: 'opts' }, ...options));
+      if (levels.length) {
+        body.classList.toggle('beside', !!q.figure);
+        body.classList.toggle('short', q.options.every(o => o.length < 9));
+      }
       status.textContent = '';
-      solution.replaceChildren(...q.solution.map(line => el('li', { textContent: line })));
+      solution.replaceChildren(...q.solution.map(line => put(el('li'), line)));
+      if (q.solutionFigure) solution.insertAdjacentHTML('beforeend', `<li class="drawing">${q.solutionFigure}</li>`);
       solution.hidden = true;
     }
+    const tabs = levels.map(name => button(name[0].toUpperCase() + name.slice(1), () => { level = name; choose(); fresh(); }));
+    const choose = () => tabs.forEach((b, i) => {
+      b.classList.toggle('act', levels[i] === level);
+      b.setAttribute('aria-pressed', levels[i] === level);
+    });
+    choose();
     fresh();
-    root.append(body, el('div', { className: 'ctl' }, button('New variant', fresh), show, status), solution);
+    const ctl = el('div', { className: 'ctl' }, button('New variant', fresh), show);
+    if (levels.length) {
+      const bar = el('div', { className: 'levels' }, 'Level:', ...tabs);
+      root.append(bar, body, status, ctl, solution);
+      status.classList.add('hint');
+    } else {
+      ctl.append(status);
+      root.append(body, ctl, solution);
+    }
   }
 
   function quiz(root) {
@@ -128,8 +157,9 @@
         const given = answers[i] === undefined ? 'no answer' : q.options[answers[i]];
         const li = el('li', { className: ok ? 'right' : 'wrong' },
           el('b', { textContent: ok ? '✓ Correct. ' : '✗ Wrong. ' }),
-          `${q.prompt} Your answer: ${given}.` + (ok ? '' : ` Correct answer: ${q.options[q.answer]}.`));
-        if (q.figure) li.insertAdjacentHTML('beforeend', q.figure);
+          put(el('span'), `${q.prompt} Your answer: ${given}.` + (ok ? '' : ` Correct answer: ${q.options[q.answer]}.`
+            + (q.hints && q.hints[answers[i]] ? ` ${q.hints[answers[i]]}` : ''))));
+        if (q.figure) li.insertAdjacentHTML(q.hints ? 'afterbegin' : 'beforeend', q.figure);
         return li;
       });
       const again = button('Try again', start, { className: 'act' });
@@ -137,7 +167,7 @@
       heading.setAttribute('role', 'status');
       // Focus lands on the score, not "Try again": a stray Enter must not wipe the results.
       heading.tabIndex = -1;
-      root.replaceChildren(heading, el('ol', { className: 'results' }, ...rows), el('div', { className: 'ctl' }, again));
+      root.replaceChildren(heading, el('ol', { className: questions.some(q => q.hints) ? 'results tight' : 'results' }, ...rows), el('div', { className: 'ctl' }, again));
       // Do not pull focus to a slide the student has left.
       if (!root.closest('section').hidden) heading.focus();
     }

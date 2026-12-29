@@ -15,7 +15,7 @@ format:
 [2. Graphs of sin, cos and tan](#graphs)
 :::
 ::: {.box}
-[3. Properties: domain, range, period, parity](#properties)
+[3. Properties: range, period, parity](#properties)
 :::
 ::: {.box}
 [4. Shifts and stretches](#shifts-and-stretches)
@@ -24,13 +24,36 @@ format:
 
 # Unit circle {.section-slide}
 
-One circle that gives sine, cosine and tangent for any angle.
+Guess first. Then play. Then read the rule.
+
+## One radius along the circle
+
+::: {.guess data-guess="radian" data-answer="about 57°" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">Walk along the circle exactly as far as its radius. What angle do you turn?</p>
+<div class="ctl"><button type="button">45°</button><button type="button">about 57°</button><button type="button">60°</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .arc-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Drag the point, or focus the picture and use the arrow keys. Then try half a turn.
+:::
 
 ## Degrees and radians
 
+::: {.verdict data-for="radian"}
+:::
+
 ::: {.box}
 [Definition]{.tag}
-**1 radian** is the central angle whose arc is as long as the radius. A full turn is $2\pi$ radians, so $180^\circ = \pi$.
+**1 radian** is the central angle whose arc is as long as the radius. A full turn is $2\pi$ radians, so $180^\circ = \pi$ and 1 radian is about $57.3^\circ$.
 :::
 
 ::: {.box .key .fragment}
@@ -43,25 +66,88 @@ Degrees to radians: multiply by $\dfrac{\pi}{180}$. Radians to degrees: multiply
 $120^\circ = 120 \cdot \dfrac{\pi}{180} = \dfrac{2\pi}{3}$ and $\dfrac{5\pi}{4} = \dfrac{5 \cdot 180^\circ}{4} = 225^\circ$.
 :::
 
-## Sine, cosine, tangent
+## How high is the point?
+
+::: {.guess data-guess="height" data-answer="1/2" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">The radius is 1. At 90° the point is at height 1. How high is it at 30°?</p>
+<div class="ctl"><button type="button">1/3</button><button type="button">1/2</button><button type="button">2/3</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .circle-widget data-names="plain" data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Angle <input type="range" min="0" max="360" step="5" value="90"></label><output></output></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Where is the height equal to the side? Where is it below zero?
+:::
+
+## Sine and cosine
+
+::: {.verdict data-for="height"}
+:::
 
 ::: {.box}
 [Definition]{.tag}
-Turn the point $(1, 0)$ by the angle $\theta$ around the origin: counterclockwise if $\theta > 0$, clockwise if $\theta < 0$. If it lands at $P(x, y)$ on the circle $x^2 + y^2 = 1$, then
-$$\cos\theta = x, \qquad \sin\theta = y, \qquad \tan\theta = \frac{y}{x} = \frac{\sin\theta}{\cos\theta}.$$
+Turn the point $(1, 0)$ by the angle $\theta$ around the origin: counterclockwise if $\theta > 0$, clockwise if $\theta < 0$. If it lands at $P(x, y)$ on the circle $x^2 + y^2 = 1$, then the side is the cosine and the height is the sine:
+$$\cos\,\theta = x, \qquad \sin\,\theta = y.$$
 :::
 
 ::: {.box .key .fragment}
 [Main identity]{.tag}
-$\sin^2\theta + \cos^2\theta = 1$ for every $\theta$, because $P$ is on the circle.
+$\sin^2\,\theta + \cos^2\,\theta = 1$ for every $\theta$, because $P$ is on the circle.
+:::
+
+## A ray and a wall
+
+::: {.guess data-guess="wall" data-answer="it grows without limit" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">The ray turns up towards 90°. What happens to its height on the wall x = 1?</p>
+<div class="ctl"><button type="button">it stops at 1</button><button type="button">it grows without limit</button><button type="button">it comes back down</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .wall-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Drag the ray. Try 45°, then 80°, then 89°.
+:::
+
+## Tangent
+
+::: {.verdict data-for="wall"}
+:::
+
+::: {.box}
+[Definition]{.tag}
+The ray through $P(x, y)$ hits the wall at a height called the **tangent**:
+$$\tan\,\theta = \frac{y}{x} = \frac{\sin\,\theta}{\cos\,\theta}, \qquad \cos\,\theta \ne 0.$$
+On the left half of the circle, extend the ray back through the centre to the wall.
 :::
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}
-$\tan\theta$ is undefined when $\cos\theta = 0$, that is at $90^\circ + 180^\circ \cdot n$, where $n$ is any integer.
+$\tan\,\theta$ is undefined when $\cos\,\theta = 0$, that is at $90^\circ + 180^\circ \cdot n$, where $n$ is any integer. The ray is parallel to the wall there.
 :::
 
-## Move the point
+## Hunt for signs
+
+::: {.guess data-guess="signs" data-answer="I and III" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">In which quadrants is the tangent positive?</p>
+<div class="ctl"><button type="button">only I</button><button type="button">I and II</button><button type="button">I and III</button><span class="note" role="status"></span></div>
+```
+:::
 
 ::: {.widget .circle-widget data-prevent-swipe="true"}
 ```{=html}
@@ -71,8 +157,48 @@ $\tan\theta$ is undefined when $\cos\theta = 0$, that is at $90^\circ + 180^\cir
 ```
 :::
 
-::: {style="font-size:.6em; text-align:center"}
-Drag the point round the circle, or focus it and use the arrow keys.
+::: {.try}
+Visit all four quadrants and watch the signs.
+:::
+
+## Signs
+
+::: {.verdict data-for="signs"}
+:::
+
+Signs in quadrants I, II, III, IV:
+
+| | I | II | III | IV |
+|---|:-:|:-:|:-:|:-:|
+| $\sin$ | + | + | − | − |
+| $\cos$ | + | − | − | + |
+| $\tan$ | + | − | + | − |
+
+::: {.box .key .fragment}
+Tangent is $y$ divided by $x$, so it is positive exactly where $x$ and $y$ have the same sign.
+:::
+
+## Special angles
+
+| $\theta$ | $0$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{3}$ | $\dfrac{\pi}{2}$ |
+|---|:-:|:-:|:-:|:-:|:-:|
+| $\sin\,\theta$ | $0$ | $\dfrac12$ | $\dfrac{\sqrt2}{2}$ | $\dfrac{\sqrt3}{2}$ | $1$ |
+| $\cos\,\theta$ | $1$ | $\dfrac{\sqrt3}{2}$ | $\dfrac{\sqrt2}{2}$ | $\dfrac12$ | $0$ |
+| $\tan\,\theta$ | $0$ | $\dfrac{\sqrt3}{3}$ | $1$ | $\sqrt3$ | undefined |
+
+::: {.box .fragment}
+In quadrants II, III and IV use the same numbers with the sign of the quadrant.
+:::
+
+## Worked example
+
+Find $\cos\,225^\circ$.
+
+::: {.incremental}
+1. $225^\circ$ is between $180^\circ$ and $270^\circ$: quadrant III.
+2. Cosine is negative there.
+3. The reference angle (to the x-axis) is $225^\circ - 180^\circ = 45^\circ$.
+4. So $\cos\,225^\circ = -\cos\,45^\circ = -\dfrac{\sqrt2}{2}$.
 :::
 
 ## Game: find the angle
@@ -86,40 +212,18 @@ Drag the point round the circle, or focus it and use the arrow keys.
 ```
 :::
 
-## Signs and special angles
-
-Signs in quadrants I, II, III, IV:
-
-| | I | II | III | IV |
-|---|:-:|:-:|:-:|:-:|
-| $\sin$ | + | + | − | − |
-| $\cos$ | + | − | − | + |
-| $\tan$ | + | − | + | − |
-
-::: {.fragment}
-| $\theta$ | $0$ | $\pi/6$ | $\pi/4$ | $\pi/3$ | $\pi/2$ |
-|---|:-:|:-:|:-:|:-:|:-:|
-| $\sin\theta$ | $0$ | $1/2$ | $\sqrt2/2$ | $\sqrt3/2$ | $1$ |
-| $\cos\theta$ | $1$ | $\sqrt3/2$ | $\sqrt2/2$ | $1/2$ | $0$ |
-| $\tan\theta$ | $0$ | $\sqrt3/3$ | $1$ | $\sqrt3$ | undefined |
-:::
-
-## Worked example
-
-Find $\cos 225^\circ$.
-
-::: {.incremental}
-1. $225^\circ$ is between $180^\circ$ and $270^\circ$: quadrant III.
-2. Cosine is negative there.
-3. The reference angle (to the x-axis) is $225^\circ - 180^\circ = 45^\circ$.
-4. So $\cos 225^\circ = -\cos 45^\circ = -\dfrac{\sqrt2}{2}$.
-:::
-
 # Graphs {.section-slide}
 
-Plot the value against the angle $x$, in radians.
+What does the turning point draw?
 
 ## From circle to wave
+
+::: {.guess data-guess="wave" data-answer="a smooth wave" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">The point turns evenly. We draw its height at every angle. What comes out?</p>
+<div class="ctl"><button type="button">a zigzag of straight lines</button><button type="button">half-circles in a row</button><button type="button">a smooth wave</button><span class="note" role="status"></span></div>
+```
+:::
 
 ::: {.widget .trace-widget data-prevent-swipe="true"}
 ```{=html}
@@ -129,11 +233,14 @@ Plot the value against the angle $x$, in radians.
 ```
 :::
 
-::: {style="font-size:.6em; text-align:center"}
+::: {.try}
 The orange height on the circle is the height of the blue graph at the same angle.
 :::
 
 ## y = sin x
+
+::: {.verdict data-for="wave"}
+:::
 
 ::: {.plot data-fn="sin"}
 :::
@@ -143,7 +250,31 @@ The orange height on the circle is the height of the blue graph at the same angl
 Zeros at $x = \pi n$. Maximum $1$ at $x = \dfrac{\pi}{2} + 2\pi n$, minimum $-1$ at $x = -\dfrac{\pi}{2} + 2\pi n$, where $n$ is any integer.
 :::
 
-## y = cos x
+## Turn sine into cosine
+
+::: {.guess data-guess="cosine" data-answer="π/2" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">How far to the left must the sine graph go to become the cosine graph?</p>
+<div class="ctl"><button type="button">π/4</button><button type="button">π/2</button><button type="button">π</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .shift-widget data-fn="sin" data-target="cos" data-dir="left" data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Slide left <input type="range" min="0" max="12" step="1" value="0"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Blue: the moving graph of sin. Dashed: y = cos x.
+:::
+
+## y = cos x {.snug}
+
+::: {.verdict data-for="cosine"}
+:::
 
 ::: {.plot data-fn="cos"}
 :::
@@ -154,7 +285,7 @@ Zeros at $x = \dfrac{\pi}{2} + \pi n$. Maximum $1$ at $x = 2\pi n$, minimum $-1$
 :::
 
 ::: {.box .good .fragment}
-The cosine graph is the sine graph moved $\pi/2$ to the left: $\cos x = \sin\left(x + \dfrac{\pi}{2}\right)$.
+The cosine graph is the sine graph moved $\dfrac{\pi}{2}$ to the left: $\cos\,x = \sin\left(x + \dfrac{\pi}{2}\right)$.
 :::
 
 ## y = tan x
@@ -169,9 +300,32 @@ The dashed lines $x = \dfrac{\pi}{2} + \pi n$ are not part of the graph: tan is 
 
 # Properties {.section-slide}
 
-Domain, range, period and parity.
+What stays the same, and what can never happen?
 
-## Domain and range
+## Can the line miss the wave?
+
+::: {.guess data-guess="range" data-answer="no" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">Is there an angle whose sine is 1.2?</p>
+<div class="ctl"><button type="button">yes, one</button><button type="button">yes, many</button><button type="button">no</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .line-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Drag the orange line up and down. When does it lose the wave?
+:::
+
+## Domain and range {.snug}
+
+::: {.verdict data-for="range"}
+:::
 
 ::: {.box}
 [Definition]{.tag}
@@ -180,16 +334,40 @@ The **domain** is the set of allowed $x$. The **range** is the set of values $y$
 
 | Function | Domain | Range |
 |---|---|---|
-| $\sin x$ | all real $x$ | $[-1, 1]$ |
-| $\cos x$ | all real $x$ | $[-1, 1]$ |
-| $\tan x$ | $x \ne \dfrac{\pi}{2} + \pi n$, $n \in \mathbb{Z}$ | all real numbers |
+| $\sin\,x$ | all real $x$ | $[-1, 1]$ |
+| $\cos\,x$ | all real $x$ | $[-1, 1]$ |
+| $\tan\,x$ | $x \ne \dfrac{\pi}{2} + \pi n$, $n \in \mathbb{Z}$ | all real numbers |
 
 ::: {.box .good .fragment}
 [Example]{.tag}
-$y = 3\cos x + 1$: since $-1 \le \cos x \le 1$, we get $-2 \le y \le 4$.
+$y = 3\,\cos\,x + 1$: since $-1 \le \cos\,x \le 1$, we get $-2 \le y \le 4$.
+:::
+
+## Slide the tangent
+
+::: {.guess data-guess="period" data-answer="π" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">How far to the right must the tangent graph go to cover itself?</p>
+<div class="ctl"><button type="button">π/2</button><button type="button">π</button><button type="button">2π</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .shift-widget data-fn="tan" data-target="tan" data-dir="right" data-prevent-swipe="true"}
+```{=html}
+<div class="ctl"><label>Slide right <input type="range" min="0" max="12" step="1" value="0"></label></div>
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Blue: the moving graph. Dashed: y = tan x where it started. Is there more than one answer?
 :::
 
 ## Period
+
+::: {.verdict data-for="period"}
+:::
 
 ::: {.box}
 [Definition]{.tag}
@@ -202,62 +380,72 @@ $\sin$ and $\cos$ have period $2\pi$. $\tan$ has period $\pi$.
 
 ::: {.box .good .fragment}
 [Example]{.tag}
-$\sin\dfrac{13\pi}{6} = \sin\left(\dfrac{\pi}{6} + 2\pi\right) = \sin\dfrac{\pi}{6} = \dfrac12$.
+$\sin\,\dfrac{13\pi}{6} = \sin\left(\dfrac{\pi}{6} + 2\pi\right) = \sin\,\dfrac{\pi}{6} = \dfrac12$.
 :::
 
-## Parity
+## Turn the other way
+
+::: {.guess data-guess="parity" data-answer="only the height" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">Turn by −θ in place of θ. What changes its sign?</p>
+<div class="ctl"><button type="button">only the height</button><button type="button">only the side</button><button type="button">both</button><span class="note" role="status"></span></div>
+```
+:::
+
+::: {.widget .pair-widget data-prevent-swipe="true"}
+```{=html}
+<div class="figure"></div>
+<div class="readout" aria-live="polite"></div>
+```
+:::
+
+::: {.try}
+Drag the point, or focus the picture and use the arrow keys.
+:::
+
+## Parity {.snug}
+
+::: {.verdict data-for="parity"}
+:::
 
 ::: {.cards}
 ::: {.box}
 [Even]{.tag}
 $f(-x) = f(x)$. Graph is symmetric about the y-axis.
 
-$\cos(-x) = \cos x$
+$\cos(-x) = \cos\,x$
 :::
 ::: {.box .key}
 [Odd]{.tag}
 $f(-x) = -f(x)$. Graph is symmetric about the origin.
 
-$\sin(-x) = -\sin x$<br>
-$\tan(-x) = -\tan x$
+$\sin(-x) = -\sin\,x$<br>
+$\tan(-x) = -\tan\,x$
 :::
 :::
 
 ::: {.box .good .fragment}
 [Example]{.tag}
-$\sin(-30^\circ) = -\dfrac12$, while $\cos(-60^\circ) = \cos 60^\circ = \dfrac12$.
+$\sin(-30^\circ) = -\dfrac12$, while $\cos(-60^\circ) = \cos\,60^\circ = \dfrac12$.
 :::
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}
-A function can be neither: $f(x) = \sin x + 1$ is not even and not odd.
+A function can be neither: $f(x) = \sin\,x + 1$ is not even and not odd.
 :::
 
 # Shifts and stretches {.section-slide}
 
-The graph of $y = a\sin(bx + c) + d$.
+The graph of $y = a\,\sin(bx + c) + d$.
 
-## What a, b, c, d do
+## Four sliders
 
-Here $a \ne 0$ and $b \ne 0$.
-
-::: {.box}
-$|a|$ is the **amplitude** (vertical stretch). If $a < 0$, the wave is also flipped over its middle line.
+::: {.guess data-guess="sliders" data-answer="b" data-prevent-swipe="true"}
+```{=html}
+<p class="prompt">Which slider changes how long one wave is?</p>
+<div class="ctl"><button type="button">a</button><button type="button">b</button><button type="button">c</button><button type="button">d</button><span class="note" role="status"></span></div>
+```
 :::
-
-::: {.box .key .fragment}
-$b$ squeezes it horizontally: the **period** is $\dfrac{2\pi}{|b|}$ (for $\sin(-2x)$ it is $\pi$).
-:::
-
-::: {.box .good .fragment}
-$c$ moves it sideways. For $b > 0$ the **shift** is $\dfrac{|c|}{b}$, left if $c > 0$, right if $c < 0$.
-:::
-
-::: {.box .fragment}
-$d$ moves it up or down: the **middle line** is $y = d$ and the **range** is $[d - |a|,\; d + |a|]$.
-:::
-
-## Try the sliders
 
 ::: {.widget .wave-widget data-prevent-swipe="true"}
 ```{=html}
@@ -272,13 +460,34 @@ $d$ moves it up or down: the **middle line** is $y = d$ and the **range** is $[d
 ```
 :::
 
-::: {style="font-size:.6em; text-align:center"}
-Blue: $y = a\sin(bx + c) + d$. Dashed: $y = \sin x$.
+::: {.try}
+Blue: $y = a\,\sin(bx + c) + d$. Dashed: $y = \sin\,x$.
+:::
+
+## What a, b, c, d do {.snug}
+
+::: {.verdict data-for="sliders"}
+:::
+
+::: {.box}
+Take $a \ne 0$, $b \ne 0$. $|a|$ is the **amplitude** (vertical stretch). If $a < 0$, the wave is also flipped over its middle line.
+:::
+
+::: {.box .key .fragment}
+$b$ squeezes it horizontally: the **period** is $\dfrac{2\pi}{|b|}$ (for $\sin(-2x)$ it is $\pi$).
+:::
+
+::: {.box .good .fragment}
+$c$ moves it sideways. For $b > 0$ the **shift** is $\dfrac{|c|}{b}$, left if $c > 0$, right if $c < 0$.
+:::
+
+::: {.box .fragment}
+$d$ moves it up or down: the **middle line** is $y = d$ and the **range** is $[d - |a|,\; d + |a|]$.
 :::
 
 ## Worked example
 
-Describe $y = 3\sin\left(2x + \dfrac{\pi}{3}\right) - 1$.
+Describe $y = 3\,\sin\left(2x + \dfrac{\pi}{3}\right) - 1$.
 
 ::: {.incremental}
 1. Amplitude: $|a| = 3$.
@@ -289,11 +498,13 @@ Describe $y = 3\sin\left(2x + \dfrac{\pi}{3}\right) - 1$.
 
 ::: {.box .warn .fragment}
 [Warning]{.tag}
-The shift is $c/b$, not $c$. Take $b$ out of the bracket first.
+The shift is $\dfrac{c}{b}$, not $c$. Take $b$ out of the bracket first.
 :::
 
 ```{=html}
+<script src="../assets/frac.js"></script>
 <script src="../assets/trig.js"></script>
 <script src="../assets/interact.js"></script>
 <script src="../assets/widgets.js"></script>
+<script src="../assets/trig_widgets.js"></script>
 ```

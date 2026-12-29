@@ -771,6 +771,44 @@ color:var(--ink); padding:.3em .8em; cursor:pointer; }
 @media (max-width:600px) and (orientation:portrait) {
 .reveal .solid-widget svg { max-height:640px; }
 }
+
+.reveal .run { white-space:nowrap; }
+.reveal .run :is(mi, mn) { font-family:var(--r-main-font); text-transform:none; }
+.reveal .snug { font-size:.88em; }
+.reveal .snug .plot svg { max-height:215px; }
+.reveal .verdict ~ .box p { line-height:1.5; }
+.reveal .verdict ~ .box math[display=block] { margin-block:.35em; }
+.reveal .levels { display:flex; justify-content:center; align-items:center; gap:.6em; margin-block-end:.2em; font-size:.75em; color:var(--muted); }
+.reveal .quiz .status.hint:not(:empty) { margin:.2em auto .5em; padding:.35em .8em; border-radius:10px; background:var(--orange-soft); font-size:.74em; }
+.reveal .quiz .status.good:not(:empty) { background:var(--green-soft); }
+.reveal .quiz .short .opts { grid-template-columns:repeat(4, 1fr); }
+.reveal .quiz .solution { position:relative; }
+.reveal .quiz .solution:has(.drawing) { padding-inline-end:190px; min-block-size:165px; }
+.reveal .quiz .solution .drawing { position:absolute; inset:0 0 auto auto; list-style:none; margin:0; }
+.reveal .guess .prompt { margin-block:0 .3em; text-align:center; }
+.reveal .guess .note { min-inline-size:8.5em; font-size:.9em; color:var(--muted); }
+.reveal .guess .ctl { margin-block-end:.4em; }
+.reveal .guess + .widget svg { max-height:350px; }
+.reveal .guess + .circle-widget svg { max-height:300px; }
+.reveal .guess + .widget .readout { margin-block:.2em 0; }
+
+.reveal .quiz .beside { display:grid; grid-template-columns:auto 1fr; gap:1.4em; align-items:start; }
+.reveal .quiz .beside .opts { grid-template-columns:1fr; gap:.3em; margin-block:0 .4em; }
+.reveal .quiz .beside .opts button { padding-block:.12em; }
+.reveal .quiz .beside.short .opts { grid-template-columns:1fr 1fr; }
+
+.reveal .quiz ol.tight { font-size:.58em; }
+.reveal .tight li { display:flow-root list-item; }
+.reveal .quiz .tight svg { float:right; max-height:96px; width:auto; }
+.reveal .quiz .beside svg { margin-inline:0; max-height:185px; }
+.reveal .verdict { margin-block:0 .4em; font-weight:700; color:var(--navy); }
+.reveal .try { margin-block:.3em 0; font-size:.62em; text-align:center; }
+@media (max-width:600px) and (orientation:portrait) {
+.reveal .quiz .short .opts { grid-template-columns:1fr 1fr; }
+.reveal .quiz .beside { grid-template-columns:1fr; gap:.2em; }
+.reveal .quiz .beside svg { margin-inline:auto; }
+.reveal :is(.shift-widget, .line-widget) :is(.figure, svg) { width:100%; }
+}
 </style>
   <style type="text/css">.reveal
 div.sourceCode
@@ -1321,12 +1359,12 @@ margin-right: 0; }
     }
     return out;
   }
-  // choices are [text, value]; the first one is correct.
+  // choices are [text, value] or [text, value, hint for this mistake]; the first one is correct.
   function pack(rand, choices, rest) {
     const mixed = shuffle(rand, choices);
     return Object.assign(rest, {
       options: mixed.map(c => c[0]), value: mixed.map(c => c[1]), answer: mixed.indexOf(choices[0]),
-    });
+    }, choices[1][2] && { hints: mixed.map(c => c[2]) });
   }
   // Keeps the first four choices with different values.
   function four(choices) {
@@ -1345,11 +1383,13 @@ margin-right: 0; }
     q /= x;
     return p === 0 ? '0' : (p === 1 ? '' : p) + 'π' + (q === 1 ? '' : '/' + q);
   }
-  function formula(fn, a, b, d) {
+  // The part of the bracket after x: + or − c·π/q.
+  const phase = (c, q) => c ? (c < 0 ? ' − ' : ' + ') + piFrac(Math.abs(c), q) : '';
+  function formula(fn, a, b, d, inside = '') {
     const k = Math.abs(a) === 1 ? '' : Math.abs(a) === 0.5 ? '(1/2) ' : Math.abs(a) + ' ';
     const x = (b < 0 ? '−' : '') + (Math.abs(b) === 0.5 ? 'x/2' : (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x');
     const shift = d ? (d < 0 ? ' − ' : ' + ') + Math.abs(d) : '';
-    return `y = ${a < 0 ? '−' : ''}${k}${fn}(${x})${shift}`;
+    return `y = ${a < 0 ? '−' : ''}${k}${fn}(${x}${inside})${shift}`;
   }
 
   // Exact values that occur at multiples of 30° and 45°: one spelling per number.
@@ -1359,51 +1399,137 @@ margin-right: 0; }
   const ANGLES = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
   const exactOf = v => EXACT.find(e => Math.abs(e[1] - v) < 1e-9);
 
-  function exact(rand) {
-    const fn = pick(rand, ['sin', 'cos', 'tan']);
-    const deg = pick(rand, ANGLES.filter(t => fn !== 'tan' || t % 180 !== 90));
-    const angle = piFrac(deg, 180);
-    const right = exactOf(Math[fn](deg * Math.PI / 180));
-    const opposite = exactOf(-right[1]);
-    // The sign slip is the common mistake, so offer it first.
-    const choices = four([right, opposite, ...shuffle(rand, EXACT)]);
-    const head = `${angle} = ${deg}°.`;
-    let solution;
-    if (deg % 90 === 0) {
-      const point = ['(1, 0)', '(0, 1)', '(−1, 0)', '(0, −1)'][deg / 90];
-      const rule = { sin: 'sin is the y-coordinate', cos: 'cos is the x-coordinate', tan: 'tan is y divided by x' }[fn];
-      solution = [head, `On the unit circle this angle is the point ${point}.`, `${rule}, so ${fn}(${angle}) = ${right[0]}.`];
-    } else {
-      const ref = Math.min(deg % 180, 180 - deg % 180);
-      const quadrant = ['I', 'II', 'III', 'IV'][Math.floor(deg / 90)];
-      const base = exactOf(Math[fn](ref * Math.PI / 180));
-      solution = [head, `It is in quadrant ${quadrant}, where ${fn} is ${right[1] > 0 ? 'positive' : 'negative'}.`,
-        `The reference angle is ${ref}°, and ${fn} ${ref}° = ${base[0]}.`, `So ${fn}(${angle}) = ${right[0]}.`];
-    }
-    return pack(rand, choices, { fn, deg, prompt: `Find the exact value of ${fn}(${angle}).`, solution });
+  // The unit circle with the point at deg, its height in orange and its side in blue.
+  function circleFigure(deg) {
+    const t = deg * Math.PI / 180, x = Math.round(80 * Math.cos(t)), y = -Math.round(80 * Math.sin(t));
+    const stroke = (d, color, width) => `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none"/>`;
+    return `<svg viewBox="-110 -110 220 220" width="220" height="220" role="img" aria-label="Unit circle with a point at ${String(deg).replace('-', '−')} degrees">`
+      + stroke('M-105,0H105M0,-105V105', '#52606d', 1.5) + '<circle r="80" fill="none" stroke="#1b3a5c" stroke-width="2"/>'
+      + stroke(`M0,0L${x},${y}`, '#1b3a5c', 2) + stroke(`M0,0H${x}`, '#2b6cb0', 5) + stroke(`M${x},0V${y}`, '#dd6b20', 5)
+      + `<circle cx="${x}" cy="${y}" r="6" fill="#1b3a5c"/>`
+      + '<g font-size="16" fill="#1b3a5c"><text x="86" y="17">1</text><text x="7" y="-87">1</text></g></svg>';
   }
 
-  function period(rand) {
+  const RULE = { sin: 'sin is the height y', cos: 'cos is the side x', tan: 'tan is y divided by x' };
+  // What to check after picking the value v for fn at deg.
+  function exactHint(fn, deg, v) {
+    const t = deg * Math.PI / 180, right = Math[fn](t), size = f => Math.abs(Math.abs(v) - Math.abs(f(t))) < 1e-9;
+    if (fn !== 'tan' && Math.abs(v) > 1) return `${fn} is never above 1 or below −1: the circle has radius 1.`;
+    if (Math.abs(v + right) < 1e-9) return `The size is right. Check the sign: where on the circle is the point, and what does that say about ${fn}?`;
+    if (fn === 'sin' && size(Math.cos)) return 'This looks like cos. Which one is the height of the point, and which one is the side?';
+    if (fn === 'cos' && size(Math.sin)) return 'This looks like sin. Which one is the height of the point, and which one is the side?';
+    if (fn === 'tan' && right && Math.abs(Math.abs(v * right) - 1) < 1e-9) return 'The fraction is upside down: tan is y/x, not x/y.';
+    if (fn === 'tan' && (size(Math.sin) || size(Math.cos))) return 'This is sin or cos alone. For tan, divide y by x.';
+    if (deg % 90 === 0) return `The point lands on an axis. Read its two coordinates: ${RULE[fn]}.`;
+    if (v === 0) return `${fn} is 0 only when the point is on ${fn === 'cos' ? 'the y-axis' : 'the x-axis'}. Is it there?`;
+    if (fn !== 'tan' && Math.abs(v) === 1) return `${fn} is 1 or −1 only at the ${fn === 'sin' ? 'top or the bottom' : 'far right or the far left'} of the circle.`;
+    return 'Find the reference angle first: how many degrees is it from the point to the x-axis?';
+  }
+
+  // basic: first quadrant, in degrees. medium: one turn, in radians. hard: negative or more than one turn.
+  function exact(rand, level = 'medium') {
+    const fn = pick(rand, ['sin', 'cos', 'tan']);
+    const at = pick(rand, ANGLES.filter(t => (fn !== 'tan' || t % 180 !== 90) && (level !== 'basic' || t <= 90) && (level !== 'hard' || t % 90)));
+    const deg = level === 'hard' ? at + pick(rand, [-360, 360, 720]) : at;
+    const plain = `${deg < 0 ? '−' : ''}${Math.abs(deg)}°`;
+    const angle = level === 'basic' ? plain : (deg < 0 ? '−' : '') + piFrac(Math.abs(deg), 180);
+    const value = (f, d) => exactOf(Math[f](d * Math.PI / 180));
+    const right = value(fn, at);
+    const other = fn === 'tan' ? value('sin', at) : value(fn === 'sin' ? 'cos' : 'sin', at);
+    // The sign slip and the sin-cos mix-up are the common mistakes, so offer them first.
+    const choices = four([right, exactOf(-right[1]), other, ...shuffle(rand, EXACT)])
+      .map(([text, v], i) => i ? [text, v, exactHint(fn, at, v)] : [text, v]);
+    const solution = level === 'basic' ? [] : [`${angle} = ${plain}.`];
+    if (level === 'hard') {
+      solution.push(`A full turn changes nothing: ${plain} ${deg < 0 ? '+ 360°' : deg > 720 ? '− 720°' : '− 360°'} = ${at}°.`);
+    }
+    if (level === 'basic' || at % 90 === 0) {
+      solution.push(`On the unit circle ${at}° is the point (${value('cos', at)[0]}, ${value('sin', at)[0]}).`,
+        `${RULE[fn]}, so ${fn}(${angle}) = ${right[0]}.`);
+    } else {
+      const ref = Math.min(at % 180, 180 - at % 180);
+      const quadrant = ['I', 'II', 'III', 'IV'][Math.floor(at / 90)];
+      solution.push(`${at}° is in quadrant ${quadrant}, where ${fn} is ${right[1] > 0 ? 'positive' : 'negative'}.`,
+        `The reference angle is ${ref}°, and ${fn} ${ref}° = ${value(fn, ref)[0]}.`, `So ${fn}(${angle}) = ${right[0]}.`);
+    }
+    return pack(rand, choices, {
+      fn, deg, prompt: `Find the exact value of ${fn}(${angle}).`, solution,
+      [level === 'basic' ? 'figure' : 'solutionFigure']: circleFigure(at),
+    });
+  }
+
+  // [text, number] for (p/q)·π and for a plain number.
+  const turns = (p, q, hint) => [piFrac(p, q), p * Math.PI / q, hint];
+  const plain = (n, hint) => [signed(n), n, hint];
+
+  // basic: whole positive a and b. medium: signs, halves and a middle line. hard: range and sideways shift.
+  function period(rand, level = 'medium') {
+    if (level === 'hard') return pick(rand, [range, shiftOf])(rand);
+    const basic = level === 'basic', sizes = basic ? [2, 3, 4, 5] : [0.5, 2, 3, 4, 5], signs = basic ? [1] : [-1, 1];
     const ask = pick(rand, ['period', 'amplitude']);
     const fn = pick(rand, ['sin', 'cos']);
-    const a = pick(rand, [-1, 1]) * pick(rand, [0.5, 2, 3, 4, 5]);
-    const b = pick(rand, [-1, 1]) * pick(rand, [0.5, 2, 3, 4, 5]);
-    const d = pick(rand, [-4, -3, -2, -1, 1, 2, 3, 4]);
+    const a = pick(rand, signs) * pick(rand, sizes);
+    const b = pick(rand, signs) * pick(rand, sizes);
+    const d = basic ? 0 : pick(rand, [-4, -3, -2, -1, 1, 2, 3, 4]);
     const A = Math.abs(a), B = Math.abs(b);
-    // [text, number] for (p/q)·π and for a plain number.
-    const turns = (p, q) => [piFrac(p, q), p * Math.PI / q];
-    const plain = n => [signed(n), n];
+    const divide = `Divide the full turn by the number in front of x, without its sign.`;
     // 2π/B with whole numbers on top and bottom (B may be 1/2).
     const right = B === 0.5 ? turns(4, 1) : turns(2, B);
     const [choices, solution] = ask === 'period'
-      ? [[right, turns(B === 0.5 ? 1 : 2 * B, 1), turns(B === 0.5 ? 2 : 1, B === 0.5 ? 1 : B), plain(B), turns(2, 1), turns(4, 1)],
-        [`For y = a·${fn}(bx) + d the period is 2π/|b|.`, `Here |b| = ${signed(B)}.`]]
-      : [[plain(A), plain(-A), plain(2 * A), plain(B), plain(Math.abs(d)), plain(A + Math.abs(d)), plain(3 * A)],
-        [`For y = a·${fn}(bx) + d the amplitude is |a|.`, `Here a = ${signed(a)}. d only moves the graph up or down.`]];
+      ? [[right,
+        turns(B === 0.5 ? 1 : 2 * B, 1, 'You multiplied. A bigger number in front of x squeezes the wave, so its period gets shorter.'),
+        turns(B === 0.5 ? 2 : 1, B === 0.5 ? 1 : B, 'This is half of the period. A full turn is 2π, not π.'),
+        plain(B, 'This counts how many waves fit in 2π. The question asks how long one wave is.'),
+        turns(2, 1, `This is the period of ${fn} x alone. How does the number in front of x change it?`),
+        turns(4, 1, divide)],
+      [`For y = a ${fn}(bx) + d the period is 2π/|b|.`, `Here |b| = ${signed(B)}.`]]
+      : [[plain(A), plain(-A, 'Amplitude is a distance, so it is never negative.'),
+        plain(2 * A, 'This is the distance from the lowest point to the highest. Amplitude is measured from the middle line.'),
+        plain(B, 'This number stands in front of x: it squeezes the wave sideways.'),
+        ...(basic ? [] : [plain(Math.abs(d), 'This number moves the whole wave up or down. It does not stretch it.'),
+          plain(A + Math.abs(d), 'You added the shift up or down. Amplitude is measured from the middle line, not from the x-axis.')]),
+        plain(3 * A, `Look only at the number in front of ${fn}.`)],
+      [`For y = a ${fn}(bx) + d the amplitude is |a|.`, `Here a = ${signed(a)}.` + (basic ? '' : ' d only moves the graph up or down.')]];
     solution.push(`So the ${ask} is ${choices[0][0]}.`);
     return pack(rand, four(choices), {
       ask, a, b, prompt: `What is the ${ask} of ${formula(fn, a, b, d)}?`, solution,
     });
+  }
+
+  function range(rand) {
+    const fn = pick(rand, ['sin', 'cos']), a = pick(rand, [-5, -4, -3, -2, 2, 3, 4, 5]), b = pick(rand, [2, 3, 4]);
+    const d = pick(rand, [-4, -3, -2, -1, 1, 2, 3, 4]), [c, q] = pick(rand, [[1, 3], [-1, 3], [1, 4], [-1, 4], [1, 6]]), A = Math.abs(a);
+    const span = (lo, hi, hint) => [`[${signed(lo)}, ${signed(hi)}]`, 100 * lo + hi, hint];
+    const choices = [span(d - A, d + A),
+      span(-A, A, 'You found the stretch, but the last number also moves the whole wave up or down.'),
+      span(-d - A, -d + A, 'Check the direction: does the last number move the wave up or down?'),
+      span(d - 1, d + 1, `You used the middle line, but the wave goes further than 1 from it. Look at the number in front of ${fn}.`)];
+    const top = `${signed(d + A)}`, low = `${signed(d - A)}`;
+    return pack(rand, choices, { ask: 'range', a, b, prompt: `What is the range of ${formula(fn, a, b, d, phase(c, q))}?`,
+      solution: [`${fn} of anything is from −1 to 1. The part inside the brackets does not change the range.`,
+        `Times ${signed(a)}: from ${signed(-A)} to ${A}.`,
+        `Then ${d < 0 ? 'subtract' : 'add'} ${Math.abs(d)}: from ${low} to ${top}.`, `So the range is ${choices[0][0]}.`] });
+  }
+
+  function shiftOf(rand) {
+    const fn = pick(rand, ['sin', 'cos']), a = pick(rand, [2, 3, 4, 5]), b = pick(rand, [2, 3, 4]);
+    const [n, q] = pick(rand, [[1, 2], [1, 3], [1, 4], [1, 6], [2, 3]]), c = pick(rand, [-1, 1]) * n;
+    const move = (p, r, left, hint) => [`${piFrac(p, r)} ${left ? 'left' : 'right'}`, (left ? 1 : -1) * p * Math.PI / r, hint];
+    const right = move(n, q * b, c > 0), wave = 2 * Math.PI / b;
+    // Moving by a whole number of periods looks the same, so such an option would also be true.
+    const same = v => Math.abs((v - right[1]) / wave - Math.round((v - right[1]) / wave)) < 1e-9;
+    const bracket = 'Take the number in front of x out of the bracket first, then read the shift.';
+    const choices = four([right, ...[
+      move(n, q * b, c < 0, 'The distance is right. Check the direction: x + 1 reaches every value one step earlier, so the graph goes left.'),
+      move(n, q, c > 0, bracket), move(n, q, c < 0, bracket),
+      move(n, 2 * q * b, c > 0, bracket), move(n, 2 * q * b, c < 0, bracket),
+    ].filter(o => !same(o[1]))]);
+    const x = formula(fn, a, b, 0, phase(c, q)).match(/\((.*)\)/)[1];
+    return pack(rand, choices, { ask: 'shift', a, b,
+      prompt: `How do you move the graph of ${formula(fn, a, b, 0)} to get ${formula(fn, a, b, 0, phase(c, q))}?`,
+      solution: [`Take ${b} out: ${x} = ${b}(x ${c < 0 ? '−' : '+'} ${piFrac(n, q * b)}).`,
+        `A ${c < 0 ? 'minus moves the graph right, a plus moves it left' : 'plus moves the graph left, a minus moves it right'}.`,
+        `So move it ${right[0]}.`] });
   }
 
   const W = 400, H = 240;
@@ -1419,13 +1545,17 @@ margin-right: 0; }
     return 'M' + points.join(' L');
   }
 
+  // Stacked fractions when frac.js is on the page.
+  const label = (text, x, y, size) => typeof window === 'object' && window.mathSvg ? window.mathSvg(text, x, y, size)
+    : `<text x="${x}" y="${y}">${text}</text>`;
+
   function graph({ a, b, c, d }) {
     let grid = '', labels = '';
     for (let k = -4; k <= 4; k++) {
       const x = W * (k + 4) / 8;
       grid += `M${x},0V${H}`;
       if (k && Math.abs(k) < 4) {
-        labels += `<text x="${x}" y="${H / 2 + 18}">${k < 0 ? '−' : ''}${piFrac(Math.abs(k), 2)}</text>`;
+        labels += label((k < 0 ? '−' : '') + piFrac(Math.abs(k), 2), x, H / 2 + 18, 16);
       }
     }
     for (let y = -5; y <= 5; y++) {
@@ -1440,7 +1570,7 @@ margin-right: 0; }
       + `<g font-size="16" fill="#1b3a5c" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">${labels}</g></svg>`;
   }
 
-  const shape = p => ({ a: p.a, b: p.b, c: p.fn === 'cos' ? Math.PI / 2 : 0, d: p.d });
+  const shape = p => ({ a: p.a, b: p.b, c: (p.fn === 'cos' ? Math.PI / 2 : 0) + (p.c || 0) * Math.PI / 2, d: p.d });
   function gap(p, q) {
     const f = shape(p), g = shape(q);
     let max = 0;
@@ -1451,32 +1581,37 @@ margin-right: 0; }
     return max;
   }
 
-  function match(rand) {
+  // basic: stretch and squeeze only. medium: flips and a middle line. hard: a sideways shift c·π/2 as well.
+  function match(rand, level = 'medium') {
+    const basic = level === 'basic', hard = level === 'hard';
     const right = {
-      fn: pick(rand, ['sin', 'cos']), a: pick(rand, [-3, -2, -1, 1, 2, 3]),
-      b: pick(rand, [0.5, 1, 2, 3]), d: pick(rand, [-2, -1, 0, 1, 2]),
+      fn: hard ? 'sin' : pick(rand, ['sin', 'cos']), a: pick(rand, basic ? [1, 2, 3] : [-3, -2, -1, 1, 2, 3]),
+      b: pick(rand, basic || hard ? [1, 2] : [0.5, 1, 2, 3]), c: hard ? pick(rand, [-1, 1]) : 0, d: basic ? 0 : pick(rand, [-2, -1, 0, 1, 2]),
     };
-    const change = o => Object.assign({}, right, o);
+    const change = (o, hint) => [Object.assign({}, right, o), hint];
+    const START = 'Look at x = 0. Where does the curve start there, and does it go up or down?';
     const near = [
-      change({ a: -right.a }), change({ fn: right.fn === 'sin' ? 'cos' : 'sin' }),
-      ...[0.5, 1, 2, 3].map(b => change({ b })),
-      ...[-2, -1, 0, 1, 2].map(d => change({ d })),
-      ...[1, 2, 3].map(a => change({ a: a * Math.sign(right.a) })),
+      change({ a: -right.a }, START),
+      ...(hard ? [change({ c: -right.c }, START), change({ c: 0 }, START)] : [change({ fn: right.fn === 'sin' ? 'cos' : 'sin' }, START)]),
+      ...[0.5, 1, 2, 3].map(b => change({ b }, 'Check the period: how far along the x-axis is it from one top to the next?')),
+      ...(basic ? [] : [-2, -1, 0, 1, 2]).map(d => change({ d }, 'Check the middle line: it is halfway between the lowest and the highest points.')),
+      ...[1, 2, 3].map(a => change({ a: a * Math.sign(right.a) }, 'Check the height: how far does the curve go from its middle line?')),
     ];
-    const option = p => [formula(p.fn, p.a, p.b, p.d), p === right ? 0 : gap(p, right)];
+    const option = ([p, hint]) => [formula(p.fn, p.a, p.b, p.d, phase(p.c, 2)), gap(p, right), hint];
     // value is the gap to the right curve; four() keeps gaps distinct.
-    const choices = four([option(right), ...shuffle(rand, near).map(option).filter(o => o[1] > 0.5)]);
-    const drawn = shape(right);
+    const choices = four([[option([right])[0], 0], ...shuffle(rand, near).map(option).filter(o => o[1] > 0.5)]);
+    const drawn = shape(right), start = right.a * Math.sin(drawn.c), slope = right.a * right.b * Math.cos(drawn.c);
     const solution = [
       `The middle line is y = ${signed(right.d)}, so d = ${signed(right.d)}.`,
       `The curve goes ${Math.abs(right.a)} above and below it, so |a| = ${Math.abs(right.a)}.`,
       `One period is ${piFrac(right.b === 0.5 ? 4 : 2, right.b === 0.5 ? 1 : right.b)} long, so b = ${signed(right.b)}.`,
-      `The value and direction at x = 0 give ${choices[0][0]}.`,
+      `At x = 0 the curve is ${Math.abs(start) < 1e-9 ? `on the middle line and goes ${slope > 0 ? 'up' : 'down'}` : `at its ${start > 0 ? 'highest' : 'lowest'} point`}. This gives ${choices[0][0]}.`,
     ];
     return pack(rand, choices, { curve: drawn, figure: graph(drawn), prompt: 'Which formula matches this graph?', solution });
   }
 
   const generators = { exact, period, match };
+  for (const make of Object.values(generators)) make.levels = ['basic', 'medium', 'hard'];
 
   // One question per name, in mixed order, no two alike.
   function quizOf(rand, set, names) {
@@ -1489,7 +1624,8 @@ margin-right: 0; }
     }
     return quiz;
   }
-  const makeQuiz = rand => quizOf(rand, generators, ['exact', 'exact', 'period', 'period', 'match']);
+  const QUIZ = { a: r => exact(r, 'basic'), b: exact, c: period, d: r => period(r, 'hard'), e: match };
+  const makeQuiz = rand => quizOf(rand, QUIZ, Object.keys(QUIZ));
 
   // tools: what the other topics' generators share.
   const api = { rng, generators, makeQuiz, wavePath, piFrac, tools: { pick, shuffle, pack, four, quizOf, EXACT, ANGLES } };
@@ -1589,9 +1725,18 @@ margin-right: 0; }
     node.append(...children);
     return node;
   }
-  const button = (text, onclick, props) => el('button', Object.assign({ type: 'button', textContent: text, onclick }, props));
+  // Real fractions when frac.js is on the page. Screen readers get the plain text of a button.
+  const put = (node, text) => {
+    if (!window.mathHtml) node.textContent = text;
+    else {
+      node.innerHTML = window.mathHtml(text);
+      if (node.matches('button')) node.setAttribute('aria-label', text);
+    }
+    return node;
+  };
+  const button = (text, onclick, props) => put(el('button', Object.assign({ type: 'button', onclick }, props)), text);
   const question = (q, prefix = '') => {
-    const box = el('div', {}, el('p', { textContent: prefix + q.prompt }));
+    const box = el('div', {}, put(el('p'), prefix + q.prompt));
     if (q.figure) box.insertAdjacentHTML('beforeend', q.figure);
     return box;
   };
@@ -1610,8 +1755,8 @@ margin-right: 0; }
   }
 
   function practice(root) {
-    const make = setOf(root).generators[root.dataset.practice];
-    let q;
+    const make = setOf(root).generators[root.dataset.practice], levels = make.levels || [];
+    let q, level = levels[0];
     const body = el('div');
     const status = el('div', { className: 'status' });
     status.setAttribute('role', 'status');
@@ -1620,20 +1765,40 @@ margin-right: 0; }
 
     function fresh() {
       const old = q;
-      do q = make(random()); while (old && old.prompt === q.prompt && old.figure === q.figure);
+      do q = make(random(), level); while (old && old.prompt === q.prompt && old.figure === q.figure);
       const options = q.options.map((text, i) => button(text, e => {
         const ok = i === q.answer;
-        e.target.className = ok ? 'right' : 'wrong';
-        e.target.textContent = (ok ? '✓ ' : '✗ ') + text;
-        status.textContent = ok ? 'Correct.' : 'Not correct. Try again.';
+        e.currentTarget.className = ok ? 'right' : 'wrong';
+        put(e.currentTarget, (ok ? '✓ ' : '✗ ') + text);
+        status.classList.toggle('good', ok);
+        put(status, ok ? 'Correct.' : q.hints ? `Not yet. Hint: ${q.hints[i]}` : 'Not correct. Try again.');
       }));
       body.replaceChildren(question(q), el('div', { className: 'opts' }, ...options));
+      if (levels.length) {
+        body.classList.toggle('beside', !!q.figure);
+        body.classList.toggle('short', q.options.every(o => o.length < 9));
+      }
       status.textContent = '';
-      solution.replaceChildren(...q.solution.map(line => el('li', { textContent: line })));
+      solution.replaceChildren(...q.solution.map(line => put(el('li'), line)));
+      if (q.solutionFigure) solution.insertAdjacentHTML('beforeend', `<li class="drawing">${q.solutionFigure}</li>`);
       solution.hidden = true;
     }
+    const tabs = levels.map(name => button(name[0].toUpperCase() + name.slice(1), () => { level = name; choose(); fresh(); }));
+    const choose = () => tabs.forEach((b, i) => {
+      b.classList.toggle('act', levels[i] === level);
+      b.setAttribute('aria-pressed', levels[i] === level);
+    });
+    choose();
     fresh();
-    root.append(body, el('div', { className: 'ctl' }, button('New variant', fresh), show, status), solution);
+    const ctl = el('div', { className: 'ctl' }, button('New variant', fresh), show);
+    if (levels.length) {
+      const bar = el('div', { className: 'levels' }, 'Level:', ...tabs);
+      root.append(bar, body, status, ctl, solution);
+      status.classList.add('hint');
+    } else {
+      ctl.append(status);
+      root.append(body, ctl, solution);
+    }
   }
 
   function quiz(root) {
@@ -1707,8 +1872,9 @@ margin-right: 0; }
         const given = answers[i] === undefined ? 'no answer' : q.options[answers[i]];
         const li = el('li', { className: ok ? 'right' : 'wrong' },
           el('b', { textContent: ok ? '✓ Correct. ' : '✗ Wrong. ' }),
-          `${q.prompt} Your answer: ${given}.` + (ok ? '' : ` Correct answer: ${q.options[q.answer]}.`));
-        if (q.figure) li.insertAdjacentHTML('beforeend', q.figure);
+          put(el('span'), `${q.prompt} Your answer: ${given}.` + (ok ? '' : ` Correct answer: ${q.options[q.answer]}.`
+            + (q.hints && q.hints[answers[i]] ? ` ${q.hints[answers[i]]}` : ''))));
+        if (q.figure) li.insertAdjacentHTML(q.hints ? 'afterbegin' : 'beforeend', q.figure);
         return li;
       });
       const again = button('Try again', start, { className: 'act' });
@@ -1716,7 +1882,7 @@ margin-right: 0; }
       heading.setAttribute('role', 'status');
       // Focus lands on the score, not "Try again": a stray Enter must not wipe the results.
       heading.tabIndex = -1;
-      root.replaceChildren(heading, el('ol', { className: 'results' }, ...rows), el('div', { className: 'ctl' }, again));
+      root.replaceChildren(heading, el('ol', { className: questions.some(q => q.hints) ? 'results tight' : 'results' }, ...rows), el('div', { className: 'ctl' }, again));
       // Do not pull focus to a slide the student has left.
       if (!root.closest('section').hidden) heading.focus();
     }
